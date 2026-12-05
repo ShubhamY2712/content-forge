@@ -1,0 +1,32 @@
+# secrets
+.env
+auth.json
+*.token.json
+
+# runs: working files and downloads (they live in FORGE_DATA_DIR\runs anyway)
+runs/*/
+
+# models, caches and anything downloaded
+models/
+*.gguf
+*.safetensors
+*.pt
+*.pth
+*.onnx
+
+# per-machine copies made from setup/
+.claude/
+.mcp.json
+opencode.jsonc
+.codex/
+.gemini/
+
+# third-party agent skills (restored from skills-lock.json with: npx skills install)
+.agents/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.archify/
