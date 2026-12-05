@@ -1,0 +1,29 @@
+# Copied to .codex/config.toml by tools/setup_check.py --fix. Codex reads it once the folder is trusted.
+
+[mcp_servers.pixabay]
+command = "{FORGE_DATA_DIR}\\venv\\Scripts\\python.exe"
+args = ["{FORGE_ROOT}\\tools\\mcp\\pixabay_mcp.py"]
+
+[mcp_servers.freesound]
+command = "{FORGE_DATA_DIR}\\venv\\Scripts\\python.exe"
+args = ["{FORGE_ROOT}\\tools\\mcp\\freesound_mcp.py"]
+
+[mcp_servers.browser1]
+command = "cmd"
+args = ["/c", "npx", "-y", "@playwright/mcp@latest", "--isolated", "--output-dir", "{FORGE_DATA_DIR}\\cache\\playwright"]
+env = { npm_config_cache = "{FORGE_DATA_DIR}\\cache\\npm" }
+
+[mcp_servers.browser2]
+command = "cmd"
+args = ["/c", "npx", "-y", "@playwright/mcp@latest", "--isolated", "--output-dir", "{FORGE_DATA_DIR}\\cache\\playwright"]
+env = { npm_config_cache = "{FORGE_DATA_DIR}\\cache\\npm" }
+
+[mcp_servers.browser3]
+command = "cmd"
+args = ["/c", "npx", "-y", "@playwright/mcp@latest", "--isolated", "--output-dir", "{FORGE_DATA_DIR}\\cache\\playwright"]
+env = { npm_config_cache = "{FORGE_DATA_DIR}\\cache\\npm" }
+
+[mcp_servers.browser4]
+command = "cmd"
+args = ["/c", "npx", "-y", "@playwright/mcp@latest", "--isolated", "--output-dir", "{FORGE_DATA_DIR}\\cache\\playwright"]
+env = { npm_config_cache = "{FORGE_DATA_DIR}\\cache\\npm" }

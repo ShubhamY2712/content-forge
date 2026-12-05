@@ -1,0 +1,48 @@
+{
+ "audience": {
+  "who": "People who travel 6+ hours by train for work or home visits and pack their own chai to save money and avoid vendor tea.",
+  "moment": "Mid-journey, opening the flask after hours, hoping it is still hot.",
+  "awareness": "Problem-aware: they know home chai goes lukewarm.",
+  "funnel_stage": "Action"
+ },
+ "insight": "The chai you made with care at dawn is the one thing from home on a long journey, and it is usually cold by the time you want it.",
+ "proposition": "Pack it at 6 am, pour it hot at 6 pm.",
+ "hook_direction": "Open on the dawn pour with a time stamp on screen, so the 12-hour gap is clear before any product appears; sound off works because the clock carries the story.",
+ "proof_points": [
+  {
+   "point": "Keeps drinks hot for 12 hours",
+   "source_url": "https://example.com/tapri-flask"
+  },
+  {
+   "point": "Double-wall vacuum steel",
+   "source_url": "https://example.com/tapri-flask"
+  }
+ ],
+ "mandatories": [
+  "Show '12 hours' with the product page as source in the plan facts",
+  "Logo on the end card"
+ ],
+ "evidence": [
+  {
+   "choice": "Time-stamp hook (problem call-out)",
+   "radar_refs": [
+    "B02",
+    "C1-2"
+   ]
+  },
+  {
+   "choice": "Hook, context, demo, proof, CTA structure",
+   "radar_refs": [
+    "B28"
+   ]
+  },
+  {
+   "choice": "Action-stage CTA with button and spoken line",
+   "radar_refs": [
+    "B10",
+    "B23",
+    "C0-3"
+   ]
+  }
+ ]
+}

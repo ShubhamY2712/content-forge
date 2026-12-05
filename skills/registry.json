@@ -1,0 +1,309 @@
+{
+ "agent": "content-forge",
+ "order": [
+  "run-control",
+  "brief-intake",
+  "strategy",
+  "concept-script",
+  "shot-plan",
+  "stock-probe",
+  "storyboard",
+  "plan-review"
+ ],
+ "skills": [
+  {
+   "name": "run-control",
+   "version": "1.1.1",
+   "part": "all",
+   "order": 0,
+   "used_by": "executive-producer",
+   "depends_on": [],
+   "inputs": [
+    "Content Radar run folder",
+    "user answers"
+   ],
+   "outputs": [
+    "state.json",
+    "log.md"
+   ],
+   "schemas": [
+    "state.schema.json"
+   ],
+   "knowledge": [
+    "examples/README.md"
+   ],
+   "tools": [
+    "tools/validate.py",
+    "tools/model_profile.py",
+    "tools/scorecard.py"
+   ],
+   "permissions": [
+    "file_write_run"
+   ],
+   "human_approval": true,
+   "description": "Start, steer, stop and resume a Content Forge run as the Executive Producer - setup check, pick the Content Radar run and idea, ask the run settings, keep state.json and log.md, hand each step to its owner, run Approval 1 and resume after any stop. Use at the start of every run, after every step, and whenever the user says \"Resume runs/<folder>\".",
+   "path": "skills/run-control/SKILL.md"
+  },
+  {
+   "name": "brief-intake",
+   "version": "1.1.0",
+   "part": 1,
+   "order": 1,
+   "used_by": "strategist",
+   "depends_on": [
+    "run-control"
+   ],
+   "inputs": [
+    "state.json",
+    "Content Radar run"
+   ],
+   "outputs": [
+    "brief.json",
+    "kit/"
+   ],
+   "schemas": [
+    "brief.schema.json"
+   ],
+   "knowledge": [
+    "examples/README.md"
+   ],
+   "tools": [
+    "tools/fetch_kit.py",
+    "tools/kit_check.py",
+    "tools/validate.py",
+    "web_fetch"
+   ],
+   "permissions": [
+    "internet_read",
+    "file_write_run"
+   ],
+   "human_approval": true,
+   "description": "Step 1 of Content Forge Part 1 (Strategist) - read the finished Content Radar run, copy the chosen idea, pre-fill the short brief (objective, audience, key message, CTA, length, platforms), collect and check the brand kit (logo, packshots, colours) in the run folder. Use when a new run has its settings and needs brief.json.",
+   "path": "skills/brief-intake/SKILL.md"
+  },
+  {
+   "name": "strategy",
+   "version": "1.1.0",
+   "part": 1,
+   "order": 2,
+   "used_by": "strategist",
+   "depends_on": [
+    "brief-intake"
+   ],
+   "inputs": [
+    "brief.json",
+    "Content Radar run"
+   ],
+   "outputs": [
+    "strategy.json"
+   ],
+   "schemas": [
+    "strategy.schema.json"
+   ],
+   "knowledge": [
+    "radar/parameters.md",
+    "examples/README.md"
+   ],
+   "tools": [
+    "tools/validate.py",
+    "web_fetch"
+   ],
+   "permissions": [
+    "internet_read",
+    "file_write_run"
+   ],
+   "human_approval": false,
+   "description": "Step 2 of Content Forge Part 1 (Strategist) - turn the confirmed brief and the Content Radar evidence into audience and moment, insight, proposition, hook direction, sourced proof points and mandatories, every choice traced to creative IDs or parameter codes. Use after brief-intake is confirmed, to write strategy.json.",
+   "path": "skills/strategy/SKILL.md"
+  },
+  {
+   "name": "concept-script",
+   "version": "1.1.0",
+   "part": 1,
+   "order": 3,
+   "used_by": "copywriter",
+   "depends_on": [
+    "strategy"
+   ],
+   "inputs": [
+    "brief.json",
+    "strategy.json",
+    "Content Radar run"
+   ],
+   "outputs": [
+    "concept.json"
+   ],
+   "schemas": [
+    "concept.schema.json"
+   ],
+   "knowledge": [
+    "writing_guide.md",
+    "radar/breakdown.json",
+    "examples/README.md"
+   ],
+   "tools": [
+    "tools/validate.py"
+   ],
+   "permissions": [
+    "file_write_run"
+   ],
+   "human_approval": false,
+   "description": "Step 3 of Content Forge Part 1 (Copywriter) - write three distinct concepts, 2-3 sound-off hooks, a timed script (visual, voiceover, on-screen text per beat) that fits its seconds, the language plan and ad copy, using only sourced facts. Use after strategy.json is written, to produce concept.json.",
+   "path": "skills/concept-script/SKILL.md"
+  },
+  {
+   "name": "shot-plan",
+   "version": "1.1.1",
+   "part": 1,
+   "order": 4,
+   "used_by": "shot-planner",
+   "depends_on": [
+    "concept-script"
+   ],
+   "inputs": [
+    "brief.json",
+    "strategy.json",
+    "concept.json",
+    "state.json"
+   ],
+   "outputs": [
+    "plan.json"
+   ],
+   "schemas": [
+    "plan.schema.json"
+   ],
+   "knowledge": [
+    "truth_tags.md",
+    "layer_roles.md",
+    "platforms.md",
+    "sources.md",
+    "radar/breakdown.json",
+    "examples/README.md"
+   ],
+   "tools": [
+    "tools/validate.py",
+    "web_fetch"
+   ],
+   "permissions": [
+    "internet_read",
+    "file_write_run"
+   ],
+   "human_approval": false,
+   "description": "Step 4 of Content Forge Part 1 (Shot planner) - cut the chosen script into a shot x layer x asset production plan with timings, direction per shot, truth tags and routes, production notes, short search briefs with tags and context, sourced facts and placement specs with safe zones. Use after the concept gate, to write plan.json.",
+   "path": "skills/shot-plan/SKILL.md"
+  },
+  {
+   "name": "stock-probe",
+   "version": "1.1.1",
+   "part": 1,
+   "order": 5,
+   "used_by": "shot-planner",
+   "depends_on": [
+    "shot-plan"
+   ],
+   "inputs": [
+    "plan.json"
+   ],
+   "outputs": [
+    "plan.json (probe)",
+    "probe/"
+   ],
+   "schemas": [
+    "plan.schema.json"
+   ],
+   "knowledge": [
+    "truth_tags.md",
+    "sources.md"
+   ],
+   "tools": [
+    "tools/probe.py",
+    "tools/validate.py",
+    "browser1"
+   ],
+   "permissions": [
+    "internet_read",
+    "file_write_run"
+   ],
+   "human_approval": false,
+   "description": "Step 5 of Content Forge Part 1 (Shot planner) - a quick availability check of every stock-route asset before the plan is locked - short API searches with a tag filter, CLIP ranking with a setting score, a frame check of the top thumbnails, a few browser searches for Pexels and music - then rewrite or re-route assets with nothing usable. Use after plan.json validates.",
+   "path": "skills/stock-probe/SKILL.md"
+  },
+  {
+   "name": "storyboard",
+   "version": "1.1.0",
+   "part": 1,
+   "order": 6,
+   "used_by": "shot-planner",
+   "depends_on": [
+    "stock-probe"
+   ],
+   "inputs": [
+    "plan.json",
+    "brief.json",
+    "state.json"
+   ],
+   "outputs": [
+    "storyboard/",
+    "plan.json (storyboard)"
+   ],
+   "schemas": [
+    "plan.schema.json"
+   ],
+   "knowledge": [
+    "examples/README.md"
+   ],
+   "tools": [
+    "tools/storyboard.py",
+    "tools/validate.py"
+   ],
+   "permissions": [
+    "file_write_run",
+    "local_gpu"
+   ],
+   "human_approval": false,
+   "description": "Step 6 of Content Forge Part 1 (Shot planner) - one rough frame per shot so the plan can be approved by looking - SDXL marker sketches through ComfyUI on the Full level, probe thumbnails, brand kit images or layout sketches on Lite - plus one storyboard board image. Use after the stock probe passes.",
+   "path": "skills/storyboard/SKILL.md"
+  },
+  {
+   "name": "plan-review",
+   "version": "1.1.0",
+   "part": 1,
+   "order": 7,
+   "used_by": "creative-director",
+   "depends_on": [
+    "storyboard"
+   ],
+   "inputs": [
+    "concept.json",
+    "plan.json",
+    "storyboard/board.jpg"
+   ],
+   "outputs": [
+    "concept.json (chosen)",
+    "plan.json (review)",
+    "plan.md"
+   ],
+   "schemas": [
+    "concept.schema.json",
+    "plan.schema.json"
+   ],
+   "knowledge": [
+    "review_rubric.md",
+    "writing_guide.md",
+    "truth_tags.md",
+    "platforms.md",
+    "examples/README.md"
+   ],
+   "tools": [
+    "tools/render_plan.py",
+    "tools/validate.py"
+   ],
+   "permissions": [
+    "file_write_run"
+   ],
+   "human_approval": true,
+   "description": "Creative Director's two gates in Content Forge Part 1 - the concept gate (confirm the concept and pick the hook after concept-script) and the plan review (script checks, a quality read of plan and storyboard scored on the six-criterion rubric, verdict ready or changes with owner notes, plan.md rendered for Approval 1). Use after concept-script and again after the storyboard.",
+   "path": "skills/plan-review/SKILL.md"
+  }
+ ]
+}

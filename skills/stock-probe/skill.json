@@ -1,0 +1,34 @@
+{
+ "name": "stock-probe",
+ "version": "1.1.1",
+ "part": 1,
+ "order": 5,
+ "used_by": "shot-planner",
+ "depends_on": [
+  "shot-plan"
+ ],
+ "inputs": [
+  "plan.json"
+ ],
+ "outputs": [
+  "plan.json (probe)",
+  "probe/"
+ ],
+ "schemas": [
+  "plan.schema.json"
+ ],
+ "knowledge": [
+  "truth_tags.md",
+  "sources.md"
+ ],
+ "tools": [
+  "tools/probe.py",
+  "tools/validate.py",
+  "browser1"
+ ],
+ "permissions": [
+  "internet_read",
+  "file_write_run"
+ ],
+ "human_approval": false
+}

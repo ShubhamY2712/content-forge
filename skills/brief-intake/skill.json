@@ -1,0 +1,35 @@
+{
+ "name": "brief-intake",
+ "version": "1.1.0",
+ "part": 1,
+ "order": 1,
+ "used_by": "strategist",
+ "depends_on": [
+  "run-control"
+ ],
+ "inputs": [
+  "state.json",
+  "Content Radar run"
+ ],
+ "outputs": [
+  "brief.json",
+  "kit/"
+ ],
+ "schemas": [
+  "brief.schema.json"
+ ],
+ "knowledge": [
+  "examples/README.md"
+ ],
+ "tools": [
+  "tools/fetch_kit.py",
+  "tools/kit_check.py",
+  "tools/validate.py",
+  "web_fetch"
+ ],
+ "permissions": [
+  "internet_read",
+  "file_write_run"
+ ],
+ "human_approval": true
+}

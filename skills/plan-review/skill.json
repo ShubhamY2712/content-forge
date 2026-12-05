@@ -1,0 +1,39 @@
+{
+ "name": "plan-review",
+ "version": "1.1.0",
+ "part": 1,
+ "order": 7,
+ "used_by": "creative-director",
+ "depends_on": [
+  "storyboard"
+ ],
+ "inputs": [
+  "concept.json",
+  "plan.json",
+  "storyboard/board.jpg"
+ ],
+ "outputs": [
+  "concept.json (chosen)",
+  "plan.json (review)",
+  "plan.md"
+ ],
+ "schemas": [
+  "concept.schema.json",
+  "plan.schema.json"
+ ],
+ "knowledge": [
+  "review_rubric.md",
+  "writing_guide.md",
+  "truth_tags.md",
+  "platforms.md",
+  "examples/README.md"
+ ],
+ "tools": [
+  "tools/render_plan.py",
+  "tools/validate.py"
+ ],
+ "permissions": [
+  "file_write_run"
+ ],
+ "human_approval": true
+}

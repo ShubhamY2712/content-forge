@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Stock search candidate",
+  "description": "One search result from any source (our MCPs and search adapters all return this shape).",
+  "type": "object",
+  "required": ["source", "source_id", "media_type", "page_url", "creator", "licence", "download_url"],
+  "properties": {
+    "source": {"type": "string", "examples": ["pexels", "pixabay", "freesound", "unsplash", "openverse"]},
+    "source_id": {"type": "string"},
+    "media_type": {"enum": ["video", "photo", "audio"]},
+    "title": {"type": "string"},
+    "tags": {"type": "array", "items": {"type": "string"}},
+    "page_url": {"type": "string", "format": "uri"},
+    "creator": {"type": "string"},
+    "creator_url": {"type": "string"},
+    "duration_s": {"type": ["number", "null"]},
+    "width": {"type": ["integer", "null"]},
+    "height": {"type": ["integer", "null"]},
+    "fps": {"type": ["number", "null"]},
+    "orientation": {"enum": ["landscape", "portrait", "square", null]},
+    "preview_url": {"type": "string"},
+    "download_url": {"type": "string"},
+    "files": {"type": "array", "items": {"type": "object"}},
+    "licence": {
+      "type": "object",
+      "required": ["name", "url", "ads_ok", "credit"],
+      "properties": {
+        "name": {"type": "string"},
+        "url": {"type": "string"},
+        "ads_ok": {"type": "boolean"},
+        "credit": {"enum": ["none", "optional", "required", "n/a"]},
+        "group": {"enum": ["A", "B", "C"]},
+        "limits": {"type": "string"}
+      }
+    }
+  }
+}

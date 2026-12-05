@@ -1,0 +1,13 @@
+{
+ "tiers": {
+  "strong": {"claude": "opus", "opencode": "openai/gpt-6.1-sol"},
+  "balanced": {"claude": "sonnet", "opencode": "openai/gpt-6.1-terra"},
+  "fast": {"claude": "haiku", "opencode": "google/gemini-flash-latest"}
+ },
+ "profiles": {
+  "A": {"executive-producer": "balanced", "creative-director": "strong", "strategist": "strong",
+        "copywriter": "strong", "shot-planner": "balanced"},
+  "B": {"executive-producer": "balanced", "creative-director": "balanced", "strategist": "balanced",
+        "copywriter": "balanced", "shot-planner": "balanced"}
+ }
+}

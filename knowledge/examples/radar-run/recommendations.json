@@ -1,0 +1,67 @@
+{
+ "recommendations": [
+  {
+   "idea": "Proven pattern - the long-journey test: open on chai poured at dawn before a long train ride, show what usually happens to it by evening, then the flask keeping it hot, close with a clear buy step.",
+   "audience": "Long-distance train travellers who pack home chai.",
+   "format_platform": "Film with demo (S01), 9:16 Reels and Shorts (S19), 15-25 s (S23)",
+   "hook": "Time-stamp problem line at 0 s (B01, B02)",
+   "message_proof": "Hot after 12 hours, product page claim (B05, B16)",
+   "offer_cta": "Shop now button + spoken (B23)",
+   "style_layers": "L1 real train and home settings; L2 product in use + packshot; L5 time stamps",
+   "parameters": [
+    "B01",
+    "B02",
+    "B05",
+    "B10",
+    "B23",
+    "B28"
+   ],
+   "based_on": [
+    "C1-2",
+    "C0-3"
+   ]
+  },
+  {
+   "idea": "Second example idea.",
+   "audience": "Long-distance train travellers who pack home chai.",
+   "format_platform": "Film with demo (S01), 9:16 Reels and Shorts (S19), 15-25 s (S23)",
+   "hook": "Time-stamp problem line at 0 s (B01, B02)",
+   "message_proof": "Hot after 12 hours, product page claim (B05, B16)",
+   "offer_cta": "Shop now button + spoken (B23)",
+   "style_layers": "L1 real train and home settings; L2 product in use + packshot; L5 time stamps",
+   "parameters": [
+    "B01",
+    "B02",
+    "B05",
+    "B10",
+    "B23",
+    "B28"
+   ],
+   "based_on": [
+    "C1-2",
+    "C0-3"
+   ]
+  },
+  {
+   "idea": "Third example idea.",
+   "audience": "Long-distance train travellers who pack home chai.",
+   "format_platform": "Film with demo (S01), 9:16 Reels and Shorts (S19), 15-25 s (S23)",
+   "hook": "Time-stamp problem line at 0 s (B01, B02)",
+   "message_proof": "Hot after 12 hours, product page claim (B05, B16)",
+   "offer_cta": "Shop now button + spoken (B23)",
+   "style_layers": "L1 real train and home settings; L2 product in use + packshot; L5 time stamps",
+   "parameters": [
+    "B01",
+    "B02",
+    "B05",
+    "B10",
+    "B23",
+    "B28"
+   ],
+   "based_on": [
+    "C1-2",
+    "C0-3"
+   ]
+  }
+ ]
+}

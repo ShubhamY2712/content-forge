@@ -1,0 +1,21 @@
+{
+  "enableAllProjectMcpServers": true,
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "additionalDirectories": ["{FORGE_DATA_DIR}\\runs"],
+    "allow": [
+      "Bash({PY} tools/*)",
+      "Bash(\"{PY}\" tools/*)",
+      "Bash(ffmpeg *)",
+      "Bash(ffprobe *)",
+      "WebSearch",
+      "WebFetch",
+      "mcp__pixabay__*",
+      "mcp__freesound__*",
+      "mcp__browser1__*",
+      "mcp__browser2__*",
+      "mcp__browser3__*",
+      "mcp__browser4__*"
+    ]
+  }
+}

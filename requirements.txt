@@ -1,0 +1,28 @@
+# Core (tools, MCPs, checks). PyTorch is installed first from the CUDA index, see setup/.
+mcp>=2.3,<3
+httpx
+python-dotenv
+pydantic
+jsonschema
+requests
+numpy
+opencv-python
+Pillow
+jinja2
+yt-dlp
+faster-whisper
+pyloudnorm
+soundfile
+edge-tts
+huggingface-hub
+# Treatment and scoring
+open_clip_torch
+rembg[gpu]
+sam2
+hydra-core
+iopath
+fire
+# Voice (main venv); Indic Parler-TTS and Dia2 have their own venvs
+kokoro
+misaki[en]
+snac

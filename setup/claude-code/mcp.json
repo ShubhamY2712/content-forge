@@ -1,0 +1,76 @@
+{
+  "mcpServers": {
+    "pixabay": {
+      "command": "{FORGE_DATA_DIR}\\venv\\Scripts\\python.exe",
+      "args": [
+        "{FORGE_ROOT}\\tools\\mcp\\pixabay_mcp.py"
+      ]
+    },
+    "freesound": {
+      "command": "{FORGE_DATA_DIR}\\venv\\Scripts\\python.exe",
+      "args": [
+        "{FORGE_ROOT}\\tools\\mcp\\freesound_mcp.py"
+      ]
+    },
+    "browser1": {
+      "command": "cmd",
+      "args": [
+        "/c",
+        "npx",
+        "-y",
+        "@playwright/mcp@latest",
+        "--isolated",
+        "--output-dir",
+        "{FORGE_DATA_DIR}\\cache\\playwright"
+      ],
+      "env": {
+        "npm_config_cache": "{FORGE_DATA_DIR}\\cache\\npm"
+      }
+    },
+    "browser2": {
+      "command": "cmd",
+      "args": [
+        "/c",
+        "npx",
+        "-y",
+        "@playwright/mcp@latest",
+        "--isolated",
+        "--output-dir",
+        "{FORGE_DATA_DIR}\\cache\\playwright"
+      ],
+      "env": {
+        "npm_config_cache": "{FORGE_DATA_DIR}\\cache\\npm"
+      }
+    },
+    "browser3": {
+      "command": "cmd",
+      "args": [
+        "/c",
+        "npx",
+        "-y",
+        "@playwright/mcp@latest",
+        "--isolated",
+        "--output-dir",
+        "{FORGE_DATA_DIR}\\cache\\playwright"
+      ],
+      "env": {
+        "npm_config_cache": "{FORGE_DATA_DIR}\\cache\\npm"
+      }
+    },
+    "browser4": {
+      "command": "cmd",
+      "args": [
+        "/c",
+        "npx",
+        "-y",
+        "@playwright/mcp@latest",
+        "--isolated",
+        "--output-dir",
+        "{FORGE_DATA_DIR}\\cache\\playwright"
+      ],
+      "env": {
+        "npm_config_cache": "{FORGE_DATA_DIR}\\cache\\npm"
+      }
+    }
+  }
+}

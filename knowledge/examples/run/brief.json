@@ -1,0 +1,68 @@
+{
+ "radar_run": "knowledge/examples/radar-run",
+ "idea_number": 1,
+ "idea": "Proven pattern - the long-journey test: open on chai poured at dawn before a long train ride, show what usually happens to it by evening, then the flask keeping it hot, close with a clear buy step.",
+ "brand": "Garam Bottle Co. (made-up example brand)",
+ "product": "Tapri Steel Flask 750 ml",
+ "product_page": "https://example.com/tapri-flask",
+ "market": "India",
+ "short_brief": {
+  "objective": "Get people who travel long distances to buy the flask from the website (action stage).",
+  "audience": "Working people and students who take long train journeys and carry home-made chai.",
+  "key_message": "Chai you pack at 6 am is still hot at 6 pm.",
+  "cta": "Shop now on the website",
+  "length_s": 20,
+  "platforms": [
+   "Instagram Reels",
+   "YouTube Shorts"
+  ]
+ },
+ "avoid": [
+  "no slow-motion steam clichés over 2 s",
+  "no comparison with any named brand"
+ ],
+ "brand_kit": [
+  {
+   "id": "K01",
+   "type": "logo",
+   "description": "Garam Bottle wordmark, terracotta on transparent",
+   "file": "kit/K01_logo.png",
+   "source_url": "https://example.com/press",
+   "status": "test only, needs brand approval"
+  },
+  {
+   "id": "K02",
+   "type": "packshot",
+   "description": "Tapri flask 750 ml, steel with terracotta cap, front view, white background",
+   "file": "kit/K02_flask_front.png",
+   "source_url": "https://example.com/tapri-flask",
+   "status": "test only, needs brand approval"
+  },
+  {
+   "id": "K03",
+   "type": "product image",
+   "description": "Flask pouring into a steel cup, side view, white background",
+   "file": "kit/K03_flask_pour.png",
+   "source_url": "https://example.com/tapri-flask",
+   "status": "test only, needs brand approval"
+  },
+  {
+   "id": "K04",
+   "type": "colour",
+   "description": "Terracotta, logo colour",
+   "value": "#B5502F",
+   "source_url": "https://example.com",
+   "status": "test only, needs brand approval"
+  },
+  {
+   "id": "K05",
+   "type": "colour",
+   "description": "Warm off-white, site background",
+   "value": "#F7F1E8",
+   "source_url": "https://example.com",
+   "status": "test only, needs brand approval"
+  }
+ ],
+ "confirmed_by_user": true,
+ "notes": "No product footage on the brand site; demo shot uses stock + real pack."
+}

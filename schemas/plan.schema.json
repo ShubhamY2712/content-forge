@@ -1,0 +1,533 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "plan",
+ "description": "Shot x layer x asset production plan (shot-plan, stock-probe, storyboard, plan-review skills).",
+ "type": "object",
+ "properties": {
+  "version": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "concept": {
+   "enum": [
+    "A",
+    "B",
+    "C"
+   ]
+  },
+  "hook": {
+   "type": "string",
+   "pattern": "^H[1-3]$"
+  },
+  "length_s": {
+   "type": "number",
+   "minimum": 3
+  },
+  "master_format": {
+   "enum": [
+    "9:16",
+    "1:1",
+    "4:5",
+    "16:9"
+   ]
+  },
+  "shots": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^SH[0-9]{2}$"
+     },
+     "beat": {
+      "type": "string",
+      "description": "A shot name from knowledge/radar/breakdown.json, e.g. 'SH4 Demo / benefit'"
+     },
+     "start_s": {
+      "type": "number",
+      "minimum": 0
+     },
+     "end_s": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "summary": {
+      "type": "string"
+     },
+     "direction": {
+      "type": "string",
+      "description": "Framing, action, light, sound and transition for this shot"
+     },
+     "footage_type": {
+      "type": "string",
+      "description": "An L12 Footage type asset name"
+     },
+     "main_asset": {
+      "type": "string",
+      "pattern": "^A[0-9]{2}$"
+     },
+     "storyboard": {
+      "type": "object",
+      "properties": {
+       "frame": {
+        "type": "string",
+        "description": "Path in the run folder, e.g. storyboard/SH01.png"
+       },
+       "kind": {
+        "enum": [
+         "sdxl",
+         "reference",
+         "sketch"
+        ]
+       },
+       "prompt": {
+        "type": "string"
+       },
+       "source": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "frame",
+       "kind"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "required": [
+     "id",
+     "beat",
+     "start_s",
+     "end_s",
+     "summary",
+     "direction",
+     "footage_type",
+     "main_asset"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "assets": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^A[0-9]{2}$"
+     },
+     "shot": {
+      "type": "string",
+      "pattern": "^(SH[0-9]{2}|ALL)$"
+     },
+     "layer": {
+      "type": "string"
+     },
+     "asset": {
+      "type": "string",
+      "description": "An asset name of that layer in breakdown.json ('Full frame' for the full-frame layer)"
+     },
+     "description": {
+      "type": "string"
+     },
+     "truth_tag": {
+      "enum": [
+       "Exact",
+       "Demo",
+       "Mood",
+       "Text/graphics"
+      ]
+     },
+     "route": {
+      "enum": [
+       "brand kit",
+       "stock as-is",
+       "stock edited",
+       "stock + real pack",
+       "made in edit",
+       "AI from reference",
+       "fully AI"
+      ]
+     },
+     "representative": {
+      "type": "boolean"
+     },
+     "kit_ref": {
+      "type": "string",
+      "pattern": "^K[0-9]{2}$"
+     },
+     "fact_refs": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^F[0-9]{2}$"
+      }
+     },
+     "production_note": {
+      "type": "string"
+     },
+     "search": {
+      "type": "object",
+      "properties": {
+       "media": {
+        "enum": [
+         "video",
+         "photo",
+         "audio",
+         "music"
+        ]
+       },
+       "queries": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 6,
+        "items": {
+         "type": "string"
+        }
+       },
+       "tags": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "At least one must appear in a result's tags or title"
+       },
+       "avoid": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "orientation": {
+        "enum": [
+         "portrait",
+         "landscape",
+         "square",
+         "any"
+        ]
+       },
+       "min_duration_s": {
+        "type": "number",
+        "minimum": 0
+       },
+       "sources": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "context": {
+        "type": "string",
+        "description": "Setting the shot must show, e.g. 'Indian city street, Indian people'; the probe ranks matches higher"
+       }
+      },
+      "required": [
+       "media",
+       "queries",
+       "tags",
+       "avoid",
+       "orientation"
+      ],
+      "additionalProperties": false
+     },
+     "probe": {
+      "type": "object",
+      "properties": {
+       "status": {
+        "enum": [
+         "likely",
+         "weak",
+         "none"
+        ]
+       },
+       "searched": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "source": {
+           "type": "string"
+          },
+          "query": {
+           "type": "string"
+          },
+          "total": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "kept": {
+           "type": "integer",
+           "minimum": 0
+          }
+         },
+         "required": [
+          "source",
+          "query",
+          "total",
+          "kept"
+         ],
+         "additionalProperties": false
+        }
+       },
+       "top": {
+        "type": "array",
+        "maxItems": 6,
+        "items": {
+         "type": "object",
+         "properties": {
+          "source": {
+           "type": "string"
+          },
+          "source_id": {
+           "type": "string"
+          },
+          "page_url": {
+           "type": "string",
+           "pattern": "^https?://"
+          },
+          "thumb": {
+           "type": "string"
+          },
+          "clip_score": {
+           "type": [
+            "number",
+            "null"
+           ]
+          },
+          "frame_check": {
+           "type": "string"
+          },
+          "context_score": {
+           "type": [
+            "number",
+            "null"
+           ]
+          }
+         },
+         "required": [
+          "source",
+          "source_id",
+          "page_url",
+          "thumb"
+         ],
+         "additionalProperties": false
+        }
+       },
+       "note": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "status",
+       "searched",
+       "top"
+      ],
+      "additionalProperties": false
+     },
+     "radar_refs": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^(C[0-9]+-[0-9]+|[BS][0-9]{2})$"
+      },
+      "description": "Content Radar creative IDs (C2-5) or parameter codes (B28) this choice is based on"
+     }
+    },
+    "required": [
+     "id",
+     "shot",
+     "layer",
+     "asset",
+     "description",
+     "truth_tag",
+     "route",
+     "production_note"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "facts": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^F[0-9]{2}$"
+     },
+     "text": {
+      "type": "string"
+     },
+     "source_url": {
+      "type": "string",
+      "pattern": "^https?://"
+     },
+     "checked_on": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "text",
+     "source_url",
+     "checked_on"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "placements": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "properties": {
+     "platform": {
+      "type": "string",
+      "description": "e.g. Instagram Reels, YouTube Shorts"
+     },
+     "format": {
+      "enum": [
+       "9:16",
+       "1:1",
+       "4:5",
+       "16:9"
+      ]
+     },
+     "size_px": {
+      "type": "string",
+      "pattern": "^[0-9]+x[0-9]+$"
+     },
+     "max_length_s": {
+      "type": "number"
+     },
+     "safe_zone": {
+      "type": "string",
+      "description": "Where text and CTA must stay, e.g. 'keep 250 px top, 340 px bottom, 60 px sides clear'"
+     },
+     "notes": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "platform",
+     "format",
+     "size_px",
+     "safe_zone"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "rewrites": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "shot": {
+      "type": "string"
+     },
+     "asset": {
+      "type": "string"
+     },
+     "change": {
+      "type": "string"
+     },
+     "reason": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "change",
+     "reason"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "review": {
+   "type": "object",
+   "properties": {
+    "verdict": {
+     "enum": [
+      "ready",
+      "changes"
+     ]
+    },
+    "notes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "at": {
+     "type": "string"
+    },
+    "scores": {
+     "type": "object",
+     "description": "1-5 per criterion of knowledge/review_rubric.md",
+     "properties": {
+      "hook": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 5
+      },
+      "story": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 5
+      },
+      "truth": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 5
+      },
+      "sourceability": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 5
+      },
+      "craft": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 5
+      },
+      "brand_fit": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 5
+      }
+     },
+     "required": [
+      "hook",
+      "story",
+      "truth",
+      "sourceability",
+      "craft",
+      "brand_fit"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "verdict",
+    "scores",
+    "notes",
+    "at"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "required": [
+  "version",
+  "concept",
+  "hook",
+  "length_s",
+  "master_format",
+  "shots",
+  "assets",
+  "facts",
+  "placements"
+ ],
+ "additionalProperties": false
+}

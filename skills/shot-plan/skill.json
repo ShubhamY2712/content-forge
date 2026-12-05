@@ -1,0 +1,39 @@
+{
+ "name": "shot-plan",
+ "version": "1.1.1",
+ "part": 1,
+ "order": 4,
+ "used_by": "shot-planner",
+ "depends_on": [
+  "concept-script"
+ ],
+ "inputs": [
+  "brief.json",
+  "strategy.json",
+  "concept.json",
+  "state.json"
+ ],
+ "outputs": [
+  "plan.json"
+ ],
+ "schemas": [
+  "plan.schema.json"
+ ],
+ "knowledge": [
+  "truth_tags.md",
+  "layer_roles.md",
+  "platforms.md",
+  "sources.md",
+  "radar/breakdown.json",
+  "examples/README.md"
+ ],
+ "tools": [
+  "tools/validate.py",
+  "web_fetch"
+ ],
+ "permissions": [
+  "internet_read",
+  "file_write_run"
+ ],
+ "human_approval": false
+}

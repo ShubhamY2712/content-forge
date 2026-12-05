@@ -1,0 +1,33 @@
+{
+ "name": "strategy",
+ "version": "1.1.0",
+ "part": 1,
+ "order": 2,
+ "used_by": "strategist",
+ "depends_on": [
+  "brief-intake"
+ ],
+ "inputs": [
+  "brief.json",
+  "Content Radar run"
+ ],
+ "outputs": [
+  "strategy.json"
+ ],
+ "schemas": [
+  "strategy.schema.json"
+ ],
+ "knowledge": [
+  "radar/parameters.md",
+  "examples/README.md"
+ ],
+ "tools": [
+  "tools/validate.py",
+  "web_fetch"
+ ],
+ "permissions": [
+  "internet_read",
+  "file_write_run"
+ ],
+ "human_approval": false
+}

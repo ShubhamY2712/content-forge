@@ -1,0 +1,33 @@
+{
+ "name": "concept-script",
+ "version": "1.1.0",
+ "part": 1,
+ "order": 3,
+ "used_by": "copywriter",
+ "depends_on": [
+  "strategy"
+ ],
+ "inputs": [
+  "brief.json",
+  "strategy.json",
+  "Content Radar run"
+ ],
+ "outputs": [
+  "concept.json"
+ ],
+ "schemas": [
+  "concept.schema.json"
+ ],
+ "knowledge": [
+  "writing_guide.md",
+  "radar/breakdown.json",
+  "examples/README.md"
+ ],
+ "tools": [
+  "tools/validate.py"
+ ],
+ "permissions": [
+  "file_write_run"
+ ],
+ "human_approval": false
+}

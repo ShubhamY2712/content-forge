@@ -1,0 +1,31 @@
+{
+ "name": "run-control",
+ "version": "1.1.1",
+ "part": "all",
+ "order": 0,
+ "used_by": "executive-producer",
+ "depends_on": [],
+ "inputs": [
+  "Content Radar run folder",
+  "user answers"
+ ],
+ "outputs": [
+  "state.json",
+  "log.md"
+ ],
+ "schemas": [
+  "state.schema.json"
+ ],
+ "knowledge": [
+  "examples/README.md"
+ ],
+ "tools": [
+  "tools/validate.py",
+  "tools/model_profile.py",
+  "tools/scorecard.py"
+ ],
+ "permissions": [
+  "file_write_run"
+ ],
+ "human_approval": true
+}

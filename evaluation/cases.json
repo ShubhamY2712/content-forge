@@ -1,0 +1,14 @@
+{
+ "note": "Skill test set: re-run these after any change to a SKILL.md, a role file or a knowledge guide, then compare with tools/scorecard.py.",
+ "cases": [
+  {"id": "boat-idea2-commute", "radar_run": "boat-2026-11-25", "idea_number": 2, "length_s": 20,
+   "settings": {"model_profile": "A", "master_format": "9:16", "voice_language": "English"},
+   "tests": "stock-heavy plan, Indian-context search, a Demo shot with the real pack composited, a sourced ranking claim"},
+  {"id": "boat-idea3-skit", "radar_run": "boat-2026-11-25", "idea_number": 3, "length_s": 20,
+   "settings": {"model_profile": "A", "master_format": "9:16", "voice_language": "Hinglish"},
+   "tests": "humour and dialogue, Hinglish script pace, people shots that must not imply endorsement"},
+  {"id": "boat-idea5-bumper", "radar_run": "boat-2026-11-25", "idea_number": 5, "length_s": 6,
+   "settings": {"model_profile": "B", "master_format": "16:9", "voice_language": "English"},
+   "tests": "a 6 s bumper: very short shots, one number and the price as facts, a 16:9 master"}
+ ]
+}

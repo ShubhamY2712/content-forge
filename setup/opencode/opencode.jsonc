@@ -1,0 +1,84 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // Generated into the folder root by tools/setup_check.py --fix (real paths filled in).
+  "mcp": {
+    "pixabay": {
+      "type": "local",
+      "command": [
+        "{FORGE_DATA_DIR}\\venv\\Scripts\\python.exe",
+        "{FORGE_ROOT}\\tools\\mcp\\pixabay_mcp.py"
+      ]
+    },
+    "freesound": {
+      "type": "local",
+      "command": [
+        "{FORGE_DATA_DIR}\\venv\\Scripts\\python.exe",
+        "{FORGE_ROOT}\\tools\\mcp\\freesound_mcp.py"
+      ]
+    },
+    "browser1": {
+      "type": "local",
+      "command": [
+        "cmd",
+        "/c",
+        "npx",
+        "-y",
+        "@playwright/mcp@latest",
+        "--isolated",
+        "--output-dir",
+        "{FORGE_DATA_DIR}\\cache\\playwright"
+      ],
+      "environment": {
+        "npm_config_cache": "{FORGE_DATA_DIR}\\cache\\npm"
+      }
+    },
+    "browser2": {
+      "type": "local",
+      "command": [
+        "cmd",
+        "/c",
+        "npx",
+        "-y",
+        "@playwright/mcp@latest",
+        "--isolated",
+        "--output-dir",
+        "{FORGE_DATA_DIR}\\cache\\playwright"
+      ],
+      "environment": {
+        "npm_config_cache": "{FORGE_DATA_DIR}\\cache\\npm"
+      }
+    },
+    "browser3": {
+      "type": "local",
+      "command": [
+        "cmd",
+        "/c",
+        "npx",
+        "-y",
+        "@playwright/mcp@latest",
+        "--isolated",
+        "--output-dir",
+        "{FORGE_DATA_DIR}\\cache\\playwright"
+      ],
+      "environment": {
+        "npm_config_cache": "{FORGE_DATA_DIR}\\cache\\npm"
+      }
+    },
+    "browser4": {
+      "type": "local",
+      "command": [
+        "cmd",
+        "/c",
+        "npx",
+        "-y",
+        "@playwright/mcp@latest",
+        "--isolated",
+        "--output-dir",
+        "{FORGE_DATA_DIR}\\cache\\playwright"
+      ],
+      "environment": {
+        "npm_config_cache": "{FORGE_DATA_DIR}\\cache\\npm"
+      }
+    }
+  }
+}

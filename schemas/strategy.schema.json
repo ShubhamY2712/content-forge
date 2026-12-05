@@ -1,0 +1,106 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "strategy",
+ "description": "Audience, insight and hook direction, traced to the Radar run (strategy skill).",
+ "type": "object",
+ "properties": {
+  "audience": {
+   "type": "object",
+   "properties": {
+    "who": {
+     "type": "string"
+    },
+    "moment": {
+     "type": "string"
+    },
+    "awareness": {
+     "type": "string"
+    },
+    "funnel_stage": {
+     "type": "string",
+     "description": "An option of parameter B10"
+    }
+   },
+   "required": [
+    "who",
+    "moment",
+    "awareness",
+    "funnel_stage"
+   ],
+   "additionalProperties": false
+  },
+  "insight": {
+   "type": "string"
+  },
+  "proposition": {
+   "type": "string",
+   "description": "The one thing the video must make the viewer believe"
+  },
+  "hook_direction": {
+   "type": "string"
+  },
+  "proof_points": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "properties": {
+     "point": {
+      "type": "string"
+     },
+     "source_url": {
+      "type": "string",
+      "pattern": "^https?://"
+     }
+    },
+    "required": [
+     "point",
+     "source_url"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "mandatories": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "evidence": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "properties": {
+     "choice": {
+      "type": "string"
+     },
+     "radar_refs": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^(C[0-9]+-[0-9]+|[BS][0-9]{2})$"
+      },
+      "description": "Content Radar creative IDs (C2-5) or parameter codes (B28) this choice is based on",
+      "minItems": 1
+     }
+    },
+    "required": [
+     "choice",
+     "radar_refs"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": [
+  "audience",
+  "insight",
+  "proposition",
+  "hook_direction",
+  "proof_points",
+  "mandatories",
+  "evidence"
+ ],
+ "additionalProperties": false
+}

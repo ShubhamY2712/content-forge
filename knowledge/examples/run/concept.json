@@ -1,0 +1,120 @@
+{
+ "concepts": [
+  {
+   "id": "A",
+   "title": "6 am to 6 pm",
+   "summary": "Chai poured into the flask at dawn, a long train day passes in three quick beats, and at 6 pm it pours steaming into a cup. A clock on screen carries the story.",
+   "why": "The time gap is the product promise; the clock makes it readable with the sound off and matches the hook pattern that ran longest in the market.",
+   "radar_refs": [
+    "B02",
+    "C1-2"
+   ]
+  },
+  {
+   "id": "B",
+   "title": "The vendor test",
+   "summary": "A fellow passenger buys lukewarm vendor tea; our traveller pours hot home chai from the flask and offers him a cup.",
+   "why": "Social moment, warm humour; but needs two actors in one stock clip, which is hard to source.",
+   "radar_refs": [
+    "C0-3"
+   ]
+  },
+  {
+   "id": "C",
+   "title": "Steam check",
+   "summary": "Four quick stops (6 am, 10 am, 2 pm, 6 pm), the cap opens each time and steam rises every time.",
+   "why": "Very simple to source, but repetitive and weaker on emotion.",
+   "radar_refs": [
+    "B28"
+   ]
+  }
+ ],
+ "chosen": "A",
+ "chosen_hook": "H1",
+ "hooks": [
+  {
+   "id": "H1",
+   "on_screen": "Packed at 6 am.",
+   "visual": "Hands pour chai into a steel flask, dawn light, clock '6:00' corner",
+   "radar_refs": [
+    "B02"
+   ]
+  },
+  {
+   "id": "H2",
+   "on_screen": "Will it last till Pune?",
+   "visual": "Train window at dawn, flask on the ledge"
+  },
+  {
+   "id": "H3",
+   "on_screen": "12 hours. Still hot.",
+   "visual": "Steam rising from a steel cup at dusk"
+  }
+ ],
+ "script": [
+  {
+   "beat": "SH1 Hook",
+   "start_s": 0,
+   "end_s": 2.5,
+   "visual": "Chai poured at dawn, clock 6:00",
+   "voiceover": "Packed at six.",
+   "on_screen_text": "Packed at 6 am."
+  },
+  {
+   "beat": "SH2 Context / problem",
+   "start_s": 2.5,
+   "end_s": 6,
+   "visual": "Long train day: window, fields, a man checking the time",
+   "voiceover": "Ten hours later, chai goes lukewarm.",
+   "on_screen_text": "10 hours later..."
+  },
+  {
+   "beat": "SH3 Product reveal",
+   "start_s": 6,
+   "end_s": 8.5,
+   "visual": "Tapri flask on the train table",
+   "voiceover": "Not in this one.",
+   "on_screen_text": ""
+  },
+  {
+   "beat": "SH4 Demo / benefit",
+   "start_s": 8.5,
+   "end_s": 12.5,
+   "visual": "Steaming pour into a steel cup at dusk",
+   "voiceover": "Six pm. Still steaming.",
+   "on_screen_text": "6 pm. Still steaming.",
+   "fact_refs": [
+    "F01"
+   ]
+  },
+  {
+   "beat": "SH5 Proof",
+   "start_s": 12.5,
+   "end_s": 16,
+   "visual": "Proof card",
+   "voiceover": "Hot for twelve hours. Double-wall steel.",
+   "on_screen_text": "Hot for 12 hours · Double-wall steel",
+   "fact_refs": [
+    "F01",
+    "F02"
+   ]
+  },
+  {
+   "beat": "SH7 CTA / end card",
+   "start_s": 16,
+   "end_s": 20,
+   "visual": "Packshot, logo, Shop now",
+   "voiceover": "Tapri flask. Shop now.",
+   "on_screen_text": "Shop now"
+  }
+ ],
+ "language_plan": {
+  "voiceover": "English",
+  "on_screen": "English",
+  "notes": "Times written as numerals on screen, spoken as words."
+ },
+ "ad_copy": {
+  "primary_text": "Packed at 6 am, still hot at 6 pm. The Tapri flask keeps chai hot for 12 hours. Shop now.",
+  "headline": "Hot chai, all journey long"
+ }
+}

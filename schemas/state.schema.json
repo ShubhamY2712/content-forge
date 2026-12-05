@@ -1,0 +1,153 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "state",
+ "description": "Run control: settings, progress and approvals (run-control skill).",
+ "type": "object",
+ "properties": {
+  "run": {
+   "type": "string"
+  },
+  "radar_run": {
+   "type": "string",
+   "description": "Absolute path of the finished Content Radar run folder"
+  },
+  "idea_number": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "settings": {
+   "type": "object",
+   "properties": {
+    "model_profile": {
+     "enum": [
+      "A",
+      "B"
+     ]
+    },
+    "master_format": {
+     "enum": [
+      "9:16",
+      "1:1",
+      "4:5",
+      "16:9"
+     ]
+    },
+    "voice_language": {
+     "enum": [
+      "English",
+      "Hindi",
+      "Hinglish",
+      "None"
+     ]
+    },
+    "level": {
+     "enum": [
+      "full",
+      "lite"
+     ]
+    },
+    "run_type": {
+     "enum": [
+      "test",
+      "client"
+     ]
+    },
+    "budget_inr": {
+     "type": "number",
+     "minimum": 0
+    }
+   },
+   "required": [
+    "model_profile",
+    "master_format",
+    "voice_language",
+    "level",
+    "run_type",
+    "budget_inr"
+   ],
+   "additionalProperties": false
+  },
+  "part": {
+   "enum": [
+    1,
+    2,
+    3
+   ]
+  },
+  "step": {
+   "type": "string",
+   "description": "Last step finished, e.g. 'storyboard'"
+  },
+  "status": {
+   "enum": [
+    "running",
+    "awaiting_approval_1",
+    "approved_1",
+    "stopped"
+   ]
+  },
+  "plan_version": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "approvals": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "part": {
+      "enum": [
+       1,
+       2,
+       3
+      ]
+     },
+     "plan_version": {
+      "type": "integer"
+     },
+     "verdict": {
+      "enum": [
+       "approved",
+       "changes"
+      ]
+     },
+     "notes": {
+      "type": "string"
+     },
+     "at": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "part",
+     "verdict",
+     "at"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "started_at": {
+   "type": "string"
+  },
+  "updated_at": {
+   "type": "string"
+  },
+  "notes": {
+   "type": "string"
+  }
+ },
+ "required": [
+  "run",
+  "radar_run",
+  "idea_number",
+  "settings",
+  "part",
+  "step",
+  "status",
+  "plan_version",
+  "approvals",
+  "started_at",
+  "updated_at"
+ ],
+ "additionalProperties": false
+}
