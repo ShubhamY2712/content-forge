@@ -1,0 +1,112 @@
+{% extends "base.html.j2" %}
+{% from "components.html.j2" import section_head, stat_strip, table %}
+{% macro file_card(f, role) %}
+<div class="rk-card" style="padding:14px">
+  <h4 style="margin-top:0">{{ role }}</h4>
+  {% if f %}
+  {% if f.frames %}<div class="rk-frames" style="padding-top:4px">{% for img in f.frames %}<figure><img src="{{ img }}" alt="" style="height:150px;border-radius:6px"></figure>{% endfor %}</div>{% endif %}
+  <p><a href="{{ f.page_url }}" target="_blank" rel="noopener"><b>{{ f.key }}</b> {{ icon("arrow-up-right") }}</a><br><small title="{{ f.title }}">{{ f.title | truncate(90) }}{% if f.creator %} · by {{ f.creator }}{% endif %}</small></p>
+  <div class="rk-tile-tags"><span class="rk-tag rk-tag-{{ f.group_cls }}">{{ f.licence }}</span>{% if f.score %}<span class="rk-tag rk-tag-range">{{ f.score }}/5</span>{% endif %}{% for t in f.tags %}<span class="rk-tag rk-tag-format">{{ t }}</span>{% endfor %}</div>
+  {% if f.note %}<p style="margin-top:8px"><small>{{ f.note }}</small></p>{% endif %}
+  {% if f.credit %}<p><small><b>Credit:</b> {{ f.credit }}</small></p>{% endif %}
+  {% else %}<p><small>No pick: see the gap below.</small></p>{% endif %}
+</div>
+{% endmacro %}
+{% block main %}
+<header class="rk-cover">
+  <p class="rk-eyebrow">{{ cover.eyebrow }}</p>
+  <h1 class="rk-title">{{ cover.title }}</h1>
+  <p class="rk-dek">{{ cover.dek }}</p>
+  <div class="rk-meta">{% for m in cover.meta %}<span>{{ icon(m.icon) }}{{ m.text }}</span>{% endfor %}</div>
+</header>
+
+<section class="rk-section" id="{{ S.summary.id }}">
+  {{ section_head(S.summary) }}
+  <div class="rk-body">
+    {{ stat_strip(summary.stats) }}
+    <div class="rk-chart" data-anim style="margin-top:18px">
+      <p class="rk-chart-title">Where the {{ summary.length }} seconds come from</p>
+      <p class="rk-chart-sub">Seconds of the video by source, after sourcing; no ratio is targeted</p>
+      <div class="rk-stack-bar">{% for p in summary.split %}<i class="rk-bar-fill{% if p.light %} is-light{% endif %}" style="width:{{ p.pct }}%;background:{{ p.color }}" title="{{ p.label }}: {{ p.s }} s">{{ p.s }} s</i>{% endfor %}</div>
+      <div class="rk-legend">{% for p in summary.split %}<span><i style="background:{{ p.color }}"></i>{{ p.label }} ({{ p.s }} s)</span>{% endfor %}</div>
+    </div>
+    {% for n in summary.notes %}<div class="rk-note" style="margin-top:12px">{{ icon(n.icon) }}<span>{{ n.text }}</span></div>{% endfor %}
+  </div>
+</section>
+
+<section class="rk-section" id="{{ S.picks.id }}">
+  {{ section_head(S.picks, picks.lede) }}
+  <div class="rk-body">
+    {% for a in picks["items"] %}
+    <details class="rk-creative" id="asset-{{ a.id }}"{% if loop.first %} open{% endif %}>
+      <summary>
+        {% if a.thumb %}<img src="{{ a.thumb }}" alt="">{% else %}<span class="rk-icon-badge">{{ icon(a.media_icon) }}</span>{% endif %}
+        <div><h3>{{ a.id }} · {{ a.shot }}</h3>
+          <span class="rk-tile-tags"><span class="rk-tag rk-tag-{{ 'lead' if a.status == 'picked' else 'gap' }}">{{ a.status }}</span><span class="rk-tag rk-tag-format">{{ a.media }}</span><span class="rk-tag rk-tag-range">{{ a.truth }}</span></span>
+          <div style="font-size:14px;color:var(--ink-2);margin-top:4px">{{ a.description }}</div></div>
+        <span class="rk-caret">{{ icon("caret-down") }}</span>
+      </summary>
+      <div class="rk-creative-body">
+        {% if a.why %}<p style="margin-top:14px">{{ icon("lightbulb") }} {{ a.why }}</p>{% endif %}
+        <div class="rk-two" style="margin-top:12px">
+          {{ file_card(a.pick, "Pick") }}
+          <div class="rk-card" style="padding:14px">
+            <h4 style="margin-top:0">Backup</h4>
+            {% if a.backup %}
+            {% if a.backup.frames %}<div class="rk-frames" style="padding-top:4px">{% for img in a.backup.frames %}<figure><img src="{{ img }}" alt="" style="height:150px;border-radius:6px"></figure>{% endfor %}</div>{% endif %}
+            <p><a href="{{ a.backup.page_url }}" target="_blank" rel="noopener"><b>{{ a.backup.key }}</b> {{ icon("arrow-up-right") }}</a><br><small title="{{ a.backup.title }}">{{ a.backup.title | truncate(90) }}{% if a.backup.creator %} · by {{ a.backup.creator }}{% endif %}</small></p>
+            <div class="rk-tile-tags"><span class="rk-tag rk-tag-{{ a.backup.group_cls }}">{{ a.backup.licence }}</span>{% if a.backup.score %}<span class="rk-tag rk-tag-range">{{ a.backup.score }}/5</span>{% endif %}</div>
+            {% if a.backup.note %}<p style="margin-top:8px"><small>{{ a.backup.note }}</small></p>{% endif %}
+            {% if a.backup.credit %}<p><small><b>Credit:</b> {{ a.backup.credit }}</small></p>{% endif %}
+            {% else %}<p><small>{{ a.backup_note or "No backup." }}</small></p>{% endif %}
+          </div>
+        </div>
+        {% if a.gap %}<div class="rk-note">{{ icon("warning-circle") }}<span>{{ a.gap }}</span></div>{% endif %}
+        {% if a.candidates %}
+        <h3 class="rk-sub">Every candidate found ({{ a.candidates | length }})</h3>
+        {% call table(["Candidate", "Source", "Size / length", "CLIP", "Rights", "Looked at"]) %}
+          {% for c in a.candidates %}
+          <tr><td><a href="{{ c.url }}" target="_blank" rel="noopener" title="{{ c.title }}">{{ c.title | truncate(70) }}</a><br><small>{{ c.key }}{% if c.creator %} · {{ c.creator }}{% endif %}</small></td>
+            <td>{{ c.source }}<br><small>{{ c.licence }}</small></td><td><small>{{ c.size }}</small></td><td>{{ c.clip }}</td>
+            <td>{% if c.rejected %}<span class="rk-tag rk-tag-gap">Rejected</span><br><small>{{ c.reasons }}</small>{% else %}<span class="rk-tag rk-tag-lead">Passed</span>{% endif %}</td>
+            <td>{% if c.verdict %}<span class="rk-tag rk-tag-{{ 'lead' if c.verdict == 'ok' else 'gap' }}">{{ c.verdict }} {{ c.score }}</span><br><small>{{ c.note }}</small>{% endif %}</td></tr>
+          {% endfor %}
+        {% endcall %}
+        {% endif %}
+        <p style="font-size:13px;color:var(--ink-3)">Searches: {{ a.searches }}</p>
+      </div>
+    </details>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="rk-section" id="{{ S.rights.id }}">
+  {{ section_head(S.rights, rights.lede) }}
+  <div class="rk-body">
+    {% call table(["Asset", "Role", "File", "Source", "Licence", "SHA-256", "Snapshot"]) %}
+      {% for r in rights.rows %}
+      <tr><td>{{ r.asset }}</td><td>{{ r.role }}</td><td><small>{{ r.file }}</small></td><td><a href="{{ r.page_url }}" target="_blank" rel="noopener">{{ r.source }}</a>{% if r.creator %}<br><small>{{ r.creator }}</small>{% endif %}</td>
+        <td>{% if r.licence_url %}<a href="{{ r.licence_url }}" target="_blank" rel="noopener">{{ r.licence }}</a>{% else %}{{ r.licence }}{% endif %}<br><span class="rk-tag rk-tag-{{ r.group_cls }}">Group {{ r.group }}</span></td>
+        <td><code style="font-size:12px">{{ r.sha }}</code></td><td><small>{{ r.snapshot }}</small></td></tr>
+      {% endfor %}
+    {% endcall %}
+    {% if rights.credits %}
+    <h3 class="rk-sub">Credit lines (CC BY)</h3>
+    <ul class="rk-not">{% for c in rights.credits %}<li>{{ icon("quotes") }}<span>{{ c }}</span></li>{% endfor %}</ul>
+    {% endif %}
+    <div class="rk-note" style="margin-top:12px">{{ icon("info") }}<span>{{ rights.note }}</span></div>
+  </div>
+</section>
+
+<section class="rk-section" id="{{ S.review.id }}">
+  {{ section_head(S.review, review.lede) }}
+  <div class="rk-body">
+    {% if review.changes %}
+    <h3 class="rk-sub" style="margin-top:0">Plan changes made for gaps</h3>
+    <ul class="rk-not">{% for c in review.changes %}<li>{{ icon("arrow-up-right") }}<span>{{ c }}</span></li>{% endfor %}</ul>
+    {% endif %}
+    <h3 class="rk-sub">Producer's notes ({{ review.verdict }})</h3>
+    <ul class="rk-not">{% for n in review.notes %}<li>{{ icon("check-circle") }}<span>{{ n }}</span></li>{% endfor %}</ul>
+  </div>
+</section>
+{% endblock %}

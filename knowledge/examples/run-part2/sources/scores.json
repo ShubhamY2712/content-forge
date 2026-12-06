@@ -1,0 +1,457 @@
+{
+ "A01": {
+  "media": null,
+  "passed": 5,
+  "ranked": [
+   {
+    "key": "pexels:ex-104",
+    "clip": 0.312,
+    "context": 0.274,
+    "rank": 0.586
+   },
+   {
+    "key": "pexels:ex-105",
+    "clip": 0.298,
+    "context": 0.281,
+    "rank": 0.579
+   },
+   {
+    "key": "pixabay:ex-101",
+    "clip": 0.305,
+    "context": 0.262,
+    "rank": 0.567
+   },
+   {
+    "key": "pixabay:ex-102",
+    "clip": 0.271,
+    "context": 0.24,
+    "rank": 0.511
+   },
+   {
+    "key": "pixabay:ex-103",
+    "clip": 0.233,
+    "context": 0.198,
+    "rank": 0.431
+   }
+  ],
+  "no_thumb": [],
+  "top": [
+   {
+    "key": "pexels:ex-104",
+    "review": {
+     "verdict": "ok",
+     "score": 5,
+     "note": "Hands pour from a steel pan into a steel flask, dawn window light, no marks; crops to 9:16 with the pour centred.",
+     "reason": "",
+     "at": "2026-12-06T11:32:46"
+    },
+    "frames": [
+     "sources/frames/A01/pexels_ex-104_1.png",
+     "sources/frames/A01/pexels_ex-104_2.png",
+     "sources/frames/A01/pexels_ex-104_3.png",
+     "sources/frames/A01/pexels_ex-104_4.png",
+     "sources/frames/A01/pexels_ex-104_5.png"
+    ],
+    "flags": {
+     "watermark": 0.08,
+     "text": 0.12,
+     "logo": 0.1,
+     "faces": 0,
+     "largest_face": 0.0,
+     "look_for": []
+    }
+   },
+   {
+    "key": "pexels:ex-105",
+    "review": {
+     "verdict": "ok",
+     "score": 4,
+     "note": "Same action, wider; a steel tumbler instead of a flask, needs a tighter crop.",
+     "reason": "",
+     "at": "2026-12-06T11:32:46"
+    },
+    "frames": [
+     "sources/frames/A01/pexels_ex-105_1.png",
+     "sources/frames/A01/pexels_ex-105_2.png",
+     "sources/frames/A01/pexels_ex-105_3.png",
+     "sources/frames/A01/pexels_ex-105_4.png",
+     "sources/frames/A01/pexels_ex-105_5.png"
+    ],
+    "flags": {
+     "watermark": 0.08,
+     "text": 0.12,
+     "logo": 0.1,
+     "faces": 0,
+     "largest_face": 0.0,
+     "look_for": []
+    }
+   },
+   {
+    "key": "pixabay:ex-101",
+    "review": {
+     "verdict": "reject",
+     "score": 2,
+     "note": "Small stock-site watermark bottom right in every frame.",
+     "reason": "watermark",
+     "at": "2026-12-06T11:32:46"
+    },
+    "frames": [
+     "sources/frames/A01/pixabay_ex-101_1.png",
+     "sources/frames/A01/pixabay_ex-101_2.png",
+     "sources/frames/A01/pixabay_ex-101_3.png",
+     "sources/frames/A01/pixabay_ex-101_4.png",
+     "sources/frames/A01/pixabay_ex-101_5.png"
+    ],
+    "flags": {
+     "watermark": 0.08,
+     "text": 0.12,
+     "logo": 0.1,
+     "faces": 0,
+     "largest_face": 0.0,
+     "look_for": []
+    }
+   }
+  ],
+  "clip": true,
+  "at": "2026-12-06T10:40:00"
+ },
+ "A04": {
+  "media": null,
+  "passed": 4,
+  "ranked": [
+   {
+    "key": "pexels:ex-203",
+    "clip": 0.301,
+    "context": 0.296,
+    "rank": 0.597
+   },
+   {
+    "key": "pexels:ex-204",
+    "clip": 0.287,
+    "context": 0.29,
+    "rank": 0.577
+   },
+   {
+    "key": "pixabay:ex-202",
+    "clip": 0.262,
+    "context": 0.301,
+    "rank": 0.563
+   },
+   {
+    "key": "pixabay:ex-201",
+    "clip": 0.258,
+    "context": 0.214,
+    "rank": 0.472
+   }
+  ],
+  "no_thumb": [],
+  "top": [
+   {
+    "key": "pexels:ex-203",
+    "review": {
+     "verdict": "ok",
+     "score": 4,
+     "note": "Indian man 30s at a sleeper-coach window checks his watch, fields passing; portrait, face upper third.",
+     "reason": "",
+     "at": "2026-12-06T11:32:46"
+    },
+    "frames": [
+     "sources/frames/A04/pexels_ex-203_1.png",
+     "sources/frames/A04/pexels_ex-203_2.png",
+     "sources/frames/A04/pexels_ex-203_3.png",
+     "sources/frames/A04/pexels_ex-203_4.png",
+     "sources/frames/A04/pexels_ex-203_5.png"
+    ],
+    "flags": {
+     "watermark": 0.08,
+     "text": 0.12,
+     "logo": 0.1,
+     "faces": 0,
+     "largest_face": 0.0,
+     "look_for": []
+    }
+   },
+   {
+    "key": "pexels:ex-204",
+    "review": {
+     "verdict": "ok",
+     "score": 3,
+     "note": "Right setting and man; he looks into the lens for half a second at 0:06, trim before it.",
+     "reason": "",
+     "at": "2026-12-06T11:32:46"
+    },
+    "frames": [
+     "sources/frames/A04/pexels_ex-204_1.png",
+     "sources/frames/A04/pexels_ex-204_2.png",
+     "sources/frames/A04/pexels_ex-204_3.png",
+     "sources/frames/A04/pexels_ex-204_4.png",
+     "sources/frames/A04/pexels_ex-204_5.png"
+    ],
+    "flags": {
+     "watermark": 0.08,
+     "text": 0.12,
+     "logo": 0.1,
+     "faces": 0,
+     "largest_face": 0.0,
+     "look_for": []
+    }
+   },
+   {
+    "key": "pixabay:ex-202",
+    "review": {
+     "verdict": "reject",
+     "score": 2,
+     "note": "No passenger: an exterior shot of the train, not the moment the shot needs.",
+     "reason": "content",
+     "at": "2026-12-06T11:32:46"
+    },
+    "frames": [
+     "sources/frames/A04/pixabay_ex-202_1.png",
+     "sources/frames/A04/pixabay_ex-202_2.png",
+     "sources/frames/A04/pixabay_ex-202_3.png",
+     "sources/frames/A04/pixabay_ex-202_4.png",
+     "sources/frames/A04/pixabay_ex-202_5.png"
+    ],
+    "flags": {
+     "watermark": 0.08,
+     "text": 0.12,
+     "logo": 0.1,
+     "faces": 0,
+     "largest_face": 0.0,
+     "look_for": []
+    }
+   }
+  ],
+  "clip": true,
+  "at": "2026-12-06T10:40:00"
+ },
+ "A07": {
+  "media": null,
+  "passed": 3,
+  "ranked": [
+   {
+    "key": "unsplash:ex-301",
+    "clip": 0.288,
+    "context": 0.241,
+    "rank": 0.529
+   },
+   {
+    "key": "unsplash:ex-302",
+    "clip": 0.266,
+    "context": 0.252,
+    "rank": 0.518
+   },
+   {
+    "key": "pixabay:ex-303",
+    "clip": 0.23,
+    "context": 0.201,
+    "rank": 0.431
+   }
+  ],
+  "no_thumb": [],
+  "top": [
+   {
+    "key": "unsplash:ex-301",
+    "review": {
+     "verdict": "ok",
+     "score": 4,
+     "note": "Clean table by the window, warm light, room for the flask on the left third.",
+     "reason": "",
+     "at": "2026-12-06T11:32:46"
+    },
+    "frames": [
+     "sources/frames/A07/unsplash_ex-301_1.png",
+     "sources/frames/A07/unsplash_ex-301_2.png",
+     "sources/frames/A07/unsplash_ex-301_3.png",
+     "sources/frames/A07/unsplash_ex-301_4.png",
+     "sources/frames/A07/unsplash_ex-301_5.png"
+    ],
+    "flags": {
+     "watermark": 0.08,
+     "text": 0.12,
+     "logo": 0.1,
+     "faces": 0,
+     "largest_face": 0.0,
+     "look_for": []
+    }
+   },
+   {
+    "key": "unsplash:ex-302",
+    "review": {
+     "verdict": "ok",
+     "score": 3,
+     "note": "Usable, busier background; needs a blur behind the pack.",
+     "reason": "",
+     "at": "2026-12-06T11:32:46"
+    },
+    "frames": [
+     "sources/frames/A07/unsplash_ex-302_1.png",
+     "sources/frames/A07/unsplash_ex-302_2.png",
+     "sources/frames/A07/unsplash_ex-302_3.png",
+     "sources/frames/A07/unsplash_ex-302_4.png",
+     "sources/frames/A07/unsplash_ex-302_5.png"
+    ],
+    "flags": {
+     "watermark": 0.08,
+     "text": 0.12,
+     "logo": 0.1,
+     "faces": 0,
+     "largest_face": 0.0,
+     "look_for": []
+    }
+   }
+  ],
+  "clip": true,
+  "at": "2026-12-06T10:40:00"
+ },
+ "A08": {
+  "media": null,
+  "passed": 3,
+  "ranked": [
+   {
+    "key": "pixabay:ex-401",
+    "clip": 0.319,
+    "context": null,
+    "rank": 0.319
+   },
+   {
+    "key": "pixabay:ex-402",
+    "clip": 0.296,
+    "context": null,
+    "rank": 0.296
+   },
+   {
+    "key": "pexels:ex-404",
+    "clip": 0.29,
+    "context": null,
+    "rank": 0.29
+   }
+  ],
+  "no_thumb": [],
+  "top": [
+   {
+    "key": "pixabay:ex-401",
+    "review": {
+     "verdict": "ok",
+     "score": 4,
+     "note": "Steel flask pour with steam at dusk; flask has no brand mark, the real pack is composited over it.",
+     "reason": "",
+     "at": "2026-12-06T11:32:46"
+    },
+    "frames": [
+     "sources/frames/A08/pixabay_ex-401_1.png",
+     "sources/frames/A08/pixabay_ex-401_2.png",
+     "sources/frames/A08/pixabay_ex-401_3.png",
+     "sources/frames/A08/pixabay_ex-401_4.png",
+     "sources/frames/A08/pixabay_ex-401_5.png"
+    ],
+    "flags": {
+     "watermark": 0.08,
+     "text": 0.12,
+     "logo": 0.1,
+     "faces": 0,
+     "largest_face": 0.0,
+     "look_for": []
+    }
+   },
+   {
+    "key": "pixabay:ex-402",
+    "review": {
+     "verdict": "ok",
+     "score": 3,
+     "note": "Good steam, landscape: crops tight but keeps the pour.",
+     "reason": "",
+     "at": "2026-12-06T11:32:46"
+    },
+    "frames": [
+     "sources/frames/A08/pixabay_ex-402_1.png",
+     "sources/frames/A08/pixabay_ex-402_2.png",
+     "sources/frames/A08/pixabay_ex-402_3.png",
+     "sources/frames/A08/pixabay_ex-402_4.png",
+     "sources/frames/A08/pixabay_ex-402_5.png"
+    ],
+    "flags": {
+     "watermark": 0.08,
+     "text": 0.12,
+     "logo": 0.1,
+     "faces": 0,
+     "largest_face": 0.0,
+     "look_for": []
+    }
+   },
+   {
+    "key": "pexels:ex-404",
+    "review": {
+     "verdict": "reject",
+     "score": 2,
+     "note": "The flask shows another bottle brand's logo in focus (same category).",
+     "reason": "competitor",
+     "at": "2026-12-06T11:32:46"
+    },
+    "frames": [
+     "sources/frames/A08/pexels_ex-404_1.png",
+     "sources/frames/A08/pexels_ex-404_2.png",
+     "sources/frames/A08/pexels_ex-404_3.png",
+     "sources/frames/A08/pexels_ex-404_4.png",
+     "sources/frames/A08/pexels_ex-404_5.png"
+    ],
+    "flags": {
+     "watermark": 0.08,
+     "text": 0.12,
+     "logo": 0.1,
+     "faces": 0,
+     "largest_face": 0.0,
+     "look_for": []
+    }
+   }
+  ],
+  "clip": true,
+  "at": "2026-12-06T10:40:00"
+ },
+ "A18": {
+  "media": "audio",
+  "passed": 2,
+  "ranked": [
+   {
+    "key": "freesound:ex-501",
+    "clip": null,
+    "context": null,
+    "rank": null
+   },
+   {
+    "key": "freesound:ex-502",
+    "clip": null,
+    "context": null,
+    "rank": null
+   }
+  ],
+  "no_thumb": [],
+  "top": [
+   {
+    "key": "freesound:ex-501",
+    "frames": [],
+    "flags": {},
+    "review": {
+     "verdict": "ok",
+     "score": 4,
+     "note": "62 s, steady train interior with fan hum, no voices or announcements; CC0.",
+     "reason": "",
+     "at": "2026-12-06T11:32:46"
+    }
+   },
+   {
+    "key": "freesound:ex-502",
+    "frames": [],
+    "flags": {},
+    "review": {
+     "verdict": "ok",
+     "score": 3,
+     "note": "45 s, lower rumble; CC BY, so the credit line must show.",
+     "reason": "",
+     "at": "2026-12-06T11:32:46"
+    }
+   }
+  ],
+  "clip": false
+ }
+}

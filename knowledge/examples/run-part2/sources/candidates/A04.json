@@ -1,0 +1,179 @@
+{
+ "asset": "A04",
+ "media": "video",
+ "searched": [
+  {
+   "source": "pixabay",
+   "query": "train window",
+   "total": 300,
+   "kept": 6,
+   "by": "api"
+  },
+  {
+   "source": "pixabay",
+   "query": "indian train",
+   "total": 80,
+   "kept": 3,
+   "by": "api"
+  },
+  {
+   "source": "pixabay",
+   "query": "train journey",
+   "total": 210,
+   "kept": 4,
+   "by": "api"
+  },
+  {
+   "source": "pexels",
+   "query": "indian train window",
+   "total": 36,
+   "kept": 2,
+   "by": "browser"
+  },
+  {
+   "source": "pexels",
+   "query": "man train window",
+   "total": 50,
+   "kept": 1,
+   "by": "browser"
+  }
+ ],
+ "candidates": [
+  {
+   "source": "pixabay",
+   "source_id": "ex-201",
+   "media_type": "video",
+   "title": "passenger looking out of train window",
+   "tags": [
+    "train",
+    "window",
+    "travel"
+   ],
+   "page_url": "https://example.com/pixabay/ex-201",
+   "creator": "railframes",
+   "creator_url": "",
+   "duration_s": 16,
+   "width": 1920,
+   "height": 1080,
+   "fps": 25,
+   "orientation": "landscape",
+   "preview_url": "",
+   "download_url": "https://example.com/pixabay/ex-201/file",
+   "files": [],
+   "licence": {
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "ads_ok": true,
+    "credit": "optional",
+    "group": "A",
+    "limits": "No implied endorsement by people shown; do not sell unaltered copies; check trademarks, logos and recognisable people."
+   },
+   "key": "pixabay:ex-201",
+   "query": "train window",
+   "found_by": "api",
+   "thumb": ""
+  },
+  {
+   "source": "pixabay",
+   "source_id": "ex-202",
+   "media_type": "video",
+   "title": "indian express train passing fields",
+   "tags": [
+    "train",
+    "india",
+    "fields"
+   ],
+   "page_url": "https://example.com/pixabay/ex-202",
+   "creator": "desirail",
+   "creator_url": "",
+   "duration_s": 20,
+   "width": 3840,
+   "height": 2160,
+   "fps": 25,
+   "orientation": "landscape",
+   "preview_url": "",
+   "download_url": "https://example.com/pixabay/ex-202/file",
+   "files": [],
+   "licence": {
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "ads_ok": true,
+    "credit": "optional",
+    "group": "A",
+    "limits": "No implied endorsement by people shown; do not sell unaltered copies; check trademarks, logos and recognisable people."
+   },
+   "key": "pixabay:ex-202",
+   "query": "indian train",
+   "found_by": "api",
+   "thumb": ""
+  },
+  {
+   "source": "pexels",
+   "source_id": "ex-203",
+   "media_type": "video",
+   "title": "man at train window checking watch",
+   "tags": [
+    "train"
+   ],
+   "page_url": "https://example.com/pexels/ex-203",
+   "creator": "Kabir T",
+   "creator_url": "",
+   "duration_s": 11,
+   "width": 1080,
+   "height": 1920,
+   "fps": 25,
+   "orientation": "portrait",
+   "preview_url": "",
+   "download_url": "https://example.com/pexels/ex-203/file",
+   "files": [],
+   "licence": {
+    "name": "Pexels License",
+    "url": "https://www.pexels.com/license/",
+    "ads_ok": true,
+    "credit": "optional",
+    "group": "A",
+    "limits": "No implied endorsement by people shown; trademarks and logos not in focus."
+   },
+   "key": "pexels:ex-203",
+   "query": "indian train window",
+   "found_by": "browser",
+   "thumb": "sources/thumbs/A04/pexels_ex-203.png"
+  },
+  {
+   "source": "pexels",
+   "source_id": "ex-204",
+   "media_type": "video",
+   "title": "traveller by sleeper train window",
+   "tags": [
+    "train"
+   ],
+   "page_url": "https://example.com/pexels/ex-204",
+   "creator": "Nikhil R",
+   "creator_url": "",
+   "duration_s": 13,
+   "width": 1080,
+   "height": 1920,
+   "fps": 25,
+   "orientation": "portrait",
+   "preview_url": "",
+   "download_url": "https://example.com/pexels/ex-204/file",
+   "files": [],
+   "licence": {
+    "name": "Pexels License",
+    "url": "https://www.pexels.com/license/",
+    "ads_ok": true,
+    "credit": "optional",
+    "group": "A",
+    "limits": "No implied endorsement by people shown; trademarks and logos not in focus."
+   },
+   "key": "pexels:ex-204",
+   "query": "man train window",
+   "found_by": "browser",
+   "thumb": "sources/thumbs/A04/pexels_ex-204.png"
+  }
+ ],
+ "dropped": {
+  "no tag match": 31
+ },
+ "updated_at": "2026-12-06T10:20:00"
+}

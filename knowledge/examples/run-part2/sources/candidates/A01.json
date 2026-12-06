@@ -1,0 +1,215 @@
+{
+ "asset": "A01",
+ "media": "video",
+ "searched": [
+  {
+   "source": "pixabay",
+   "query": "pouring chai",
+   "total": 40,
+   "kept": 5,
+   "by": "api"
+  },
+  {
+   "source": "pixabay",
+   "query": "making tea",
+   "total": 120,
+   "kept": 4,
+   "by": "api"
+  },
+  {
+   "source": "pixabay",
+   "query": "chai kitchen",
+   "total": 18,
+   "kept": 2,
+   "by": "api"
+  },
+  {
+   "source": "pixabay",
+   "query": "indian pouring chai",
+   "total": 9,
+   "kept": 2,
+   "by": "api"
+  },
+  {
+   "source": "pexels",
+   "query": "chai pouring steel",
+   "total": 24,
+   "kept": 2,
+   "by": "browser"
+  }
+ ],
+ "candidates": [
+  {
+   "source": "pixabay",
+   "source_id": "ex-101",
+   "media_type": "video",
+   "title": "pouring chai into flask kitchen",
+   "tags": [
+    "chai",
+    "tea",
+    "kitchen",
+    "india"
+   ],
+   "page_url": "https://example.com/pixabay/ex-101",
+   "creator": "Meera K",
+   "creator_url": "",
+   "duration_s": 12,
+   "width": 1920,
+   "height": 1080,
+   "fps": 25,
+   "orientation": "landscape",
+   "preview_url": "",
+   "download_url": "https://example.com/pixabay/ex-101/file",
+   "files": [],
+   "licence": {
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "ads_ok": true,
+    "credit": "optional",
+    "group": "A",
+    "limits": "No implied endorsement by people shown; do not sell unaltered copies; check trademarks, logos and recognisable people."
+   },
+   "key": "pixabay:ex-101",
+   "query": "pouring chai",
+   "found_by": "api",
+   "thumb": ""
+  },
+  {
+   "source": "pixabay",
+   "source_id": "ex-102",
+   "media_type": "video",
+   "title": "masala tea boiling in steel pan",
+   "tags": [
+    "tea",
+    "chai",
+    "pan"
+   ],
+   "page_url": "https://example.com/pixabay/ex-102",
+   "creator": "tea_frames",
+   "creator_url": "",
+   "duration_s": 18,
+   "width": 3840,
+   "height": 2160,
+   "fps": 25,
+   "orientation": "landscape",
+   "preview_url": "",
+   "download_url": "https://example.com/pixabay/ex-102/file",
+   "files": [],
+   "licence": {
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "ads_ok": true,
+    "credit": "optional",
+    "group": "A",
+    "limits": "No implied endorsement by people shown; do not sell unaltered copies; check trademarks, logos and recognisable people."
+   },
+   "key": "pixabay:ex-102",
+   "query": "making tea",
+   "found_by": "api",
+   "thumb": ""
+  },
+  {
+   "source": "pixabay",
+   "source_id": "ex-103",
+   "media_type": "video",
+   "title": "tea poured into glass cup",
+   "tags": [
+    "tea",
+    "glass"
+   ],
+   "page_url": "https://example.com/pixabay/ex-103",
+   "creator": "cuppa",
+   "creator_url": "",
+   "duration_s": 9,
+   "width": 1280,
+   "height": 720,
+   "fps": 25,
+   "orientation": "landscape",
+   "preview_url": "",
+   "download_url": "https://example.com/pixabay/ex-103/file",
+   "files": [],
+   "licence": {
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "ads_ok": true,
+    "credit": "optional",
+    "group": "A",
+    "limits": "No implied endorsement by people shown; do not sell unaltered copies; check trademarks, logos and recognisable people."
+   },
+   "key": "pixabay:ex-103",
+   "query": "making tea",
+   "found_by": "api",
+   "thumb": ""
+  },
+  {
+   "source": "pexels",
+   "source_id": "ex-104",
+   "media_type": "video",
+   "title": "hands pouring chai from steel pan",
+   "tags": [
+    "chai",
+    "tea"
+   ],
+   "page_url": "https://example.com/pexels/ex-104",
+   "creator": "Arjun S",
+   "creator_url": "",
+   "duration_s": 10,
+   "width": 1080,
+   "height": 1920,
+   "fps": 25,
+   "orientation": "portrait",
+   "preview_url": "",
+   "download_url": "https://example.com/pexels/ex-104/file",
+   "files": [],
+   "licence": {
+    "name": "Pexels License",
+    "url": "https://www.pexels.com/license/",
+    "ads_ok": true,
+    "credit": "optional",
+    "group": "A",
+    "limits": "No implied endorsement by people shown; trademarks and logos not in focus."
+   },
+   "key": "pexels:ex-104",
+   "query": "chai pouring steel",
+   "found_by": "browser",
+   "thumb": "sources/thumbs/A01/pexels_ex-104.png"
+  },
+  {
+   "source": "pexels",
+   "source_id": "ex-105",
+   "media_type": "video",
+   "title": "morning chai in an Indian kitchen",
+   "tags": [
+    "tea",
+    "chai"
+   ],
+   "page_url": "https://example.com/pexels/ex-105",
+   "creator": "Ritu P",
+   "creator_url": "",
+   "duration_s": 14,
+   "width": 2160,
+   "height": 3840,
+   "fps": 25,
+   "orientation": "portrait",
+   "preview_url": "",
+   "download_url": "https://example.com/pexels/ex-105/file",
+   "files": [],
+   "licence": {
+    "name": "Pexels License",
+    "url": "https://www.pexels.com/license/",
+    "ads_ok": true,
+    "credit": "optional",
+    "group": "A",
+    "limits": "No implied endorsement by people shown; trademarks and logos not in focus."
+   },
+   "key": "pexels:ex-105",
+   "query": "chai pouring steel",
+   "found_by": "browser",
+   "thumb": "sources/thumbs/A01/pexels_ex-105.png"
+  }
+ ],
+ "dropped": {
+  "no tag match": 31
+ },
+ "updated_at": "2026-12-06T10:20:00"
+}

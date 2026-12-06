@@ -1,0 +1,359 @@
+{
+ "client": "Garam Bottle Co. (made-up example brand)",
+ "category": "tapri steel flask 750 ml",
+ "competitors": [],
+ "checked_at": "2026-12-06T11:32:46",
+ "assets": {
+  "A01": {
+   "pixabay:ex-101": {
+    "verdict": "reject",
+    "reasons": [
+     "frame: watermark: Small stock-site watermark bottom right in every frame."
+    ],
+    "flags": [],
+    "group": "A",
+    "licence": {
+     "name": "Pixabay Content License",
+     "url": "https://pixabay.com/service/license-summary/",
+     "ads_ok": true,
+     "credit": "optional",
+     "group": "A",
+     "limits": "No implied endorsement by people shown; do not sell unaltered copies; check trademarks, logos and recognisable people."
+    },
+    "credit_line": ""
+   },
+   "pixabay:ex-102": {
+    "verdict": "pass",
+    "reasons": [],
+    "flags": [],
+    "group": "A",
+    "licence": {
+     "name": "Pixabay Content License",
+     "url": "https://pixabay.com/service/license-summary/",
+     "ads_ok": true,
+     "credit": "optional",
+     "group": "A",
+     "limits": "No implied endorsement by people shown; do not sell unaltered copies; check trademarks, logos and recognisable people."
+    },
+    "credit_line": ""
+   },
+   "pixabay:ex-103": {
+    "verdict": "reject",
+    "reasons": [
+     "low resolution: 1280x720 (short side under 1080 px)"
+    ],
+    "flags": [],
+    "group": "A",
+    "licence": {
+     "name": "Pixabay Content License",
+     "url": "https://pixabay.com/service/license-summary/",
+     "ads_ok": true,
+     "credit": "optional",
+     "group": "A",
+     "limits": "No implied endorsement by people shown; do not sell unaltered copies; check trademarks, logos and recognisable people."
+    },
+    "credit_line": ""
+   },
+   "pexels:ex-104": {
+    "verdict": "pass",
+    "reasons": [],
+    "flags": [],
+    "group": "A",
+    "licence": {
+     "name": "Pexels License",
+     "url": "https://www.pexels.com/license/",
+     "ads_ok": true,
+     "credit": "optional",
+     "group": "A",
+     "limits": "No implied endorsement by people shown; trademarks and logos not in focus."
+    },
+    "credit_line": ""
+   },
+   "pexels:ex-105": {
+    "verdict": "pass",
+    "reasons": [],
+    "flags": [],
+    "group": "A",
+    "licence": {
+     "name": "Pexels License",
+     "url": "https://www.pexels.com/license/",
+     "ads_ok": true,
+     "credit": "optional",
+     "group": "A",
+     "limits": "No implied endorsement by people shown; trademarks and logos not in focus."
+    },
+    "credit_line": ""
+   }
+  },
+  "A04": {
+   "pixabay:ex-201": {
+    "verdict": "pass",
+    "reasons": [],
+    "flags": [],
+    "group": "A",
+    "licence": {
+     "name": "Pixabay Content License",
+     "url": "https://pixabay.com/service/license-summary/",
+     "ads_ok": true,
+     "credit": "optional",
+     "group": "A",
+     "limits": "No implied endorsement by people shown; do not sell unaltered copies; check trademarks, logos and recognisable people."
+    },
+    "credit_line": ""
+   },
+   "pixabay:ex-202": {
+    "verdict": "reject",
+    "reasons": [
+     "frame: content: No passenger: an exterior shot of the train, not the moment the shot needs."
+    ],
+    "flags": [],
+    "group": "A",
+    "licence": {
+     "name": "Pixabay Content License",
+     "url": "https://pixabay.com/service/license-summary/",
+     "ads_ok": true,
+     "credit": "optional",
+     "group": "A",
+     "limits": "No implied endorsement by people shown; do not sell unaltered copies; check trademarks, logos and recognisable people."
+    },
+    "credit_line": ""
+   },
+   "pexels:ex-203": {
+    "verdict": "pass",
+    "reasons": [],
+    "flags": [],
+    "group": "A",
+    "licence": {
+     "name": "Pexels License",
+     "url": "https://www.pexels.com/license/",
+     "ads_ok": true,
+     "credit": "optional",
+     "group": "A",
+     "limits": "No implied endorsement by people shown; trademarks and logos not in focus."
+    },
+    "credit_line": ""
+   },
+   "pexels:ex-204": {
+    "verdict": "pass",
+    "reasons": [],
+    "flags": [],
+    "group": "A",
+    "licence": {
+     "name": "Pexels License",
+     "url": "https://www.pexels.com/license/",
+     "ads_ok": true,
+     "credit": "optional",
+     "group": "A",
+     "limits": "No implied endorsement by people shown; trademarks and logos not in focus."
+    },
+    "credit_line": ""
+   }
+  },
+  "A06": {
+   "kit:K02": {
+    "verdict": "pass",
+    "reasons": [],
+    "flags": [
+     "test only, needs brand approval"
+    ],
+    "group": "kit",
+    "licence": {
+     "name": "Brand kit",
+     "url": "https://example.com/tapri-flask",
+     "ads_ok": true,
+     "credit": "none",
+     "group": "kit",
+     "limits": "test only, needs brand approval"
+    },
+    "credit_line": "Brand material: test only, needs brand approval"
+   }
+  },
+  "A07": {
+   "unsplash:ex-301": {
+    "verdict": "pass",
+    "reasons": [],
+    "flags": [],
+    "group": "A",
+    "licence": {
+     "name": "Unsplash License",
+     "url": "https://unsplash.com/license",
+     "ads_ok": true,
+     "credit": "optional",
+     "group": "A",
+     "limits": "No implied endorsement by people shown; do not sell unaltered copies."
+    },
+    "credit_line": ""
+   },
+   "unsplash:ex-302": {
+    "verdict": "pass",
+    "reasons": [],
+    "flags": [],
+    "group": "A",
+    "licence": {
+     "name": "Unsplash License",
+     "url": "https://unsplash.com/license",
+     "ads_ok": true,
+     "credit": "optional",
+     "group": "A",
+     "limits": "No implied endorsement by people shown; do not sell unaltered copies."
+    },
+    "credit_line": ""
+   },
+   "pixabay:ex-303": {
+    "verdict": "pass",
+    "reasons": [],
+    "flags": [],
+    "group": "A",
+    "licence": {
+     "name": "Pixabay Content License",
+     "url": "https://pixabay.com/service/license-summary/",
+     "ads_ok": true,
+     "credit": "optional",
+     "group": "A",
+     "limits": "No implied endorsement by people shown; do not sell unaltered copies; check trademarks, logos and recognisable people."
+    },
+    "credit_line": ""
+   }
+  },
+  "A08": {
+   "pixabay:ex-401": {
+    "verdict": "pass",
+    "reasons": [],
+    "flags": [],
+    "group": "A",
+    "licence": {
+     "name": "Pixabay Content License",
+     "url": "https://pixabay.com/service/license-summary/",
+     "ads_ok": true,
+     "credit": "optional",
+     "group": "A",
+     "limits": "No implied endorsement by people shown; do not sell unaltered copies; check trademarks, logos and recognisable people."
+    },
+    "credit_line": ""
+   },
+   "pixabay:ex-402": {
+    "verdict": "pass",
+    "reasons": [],
+    "flags": [],
+    "group": "A",
+    "licence": {
+     "name": "Pixabay Content License",
+     "url": "https://pixabay.com/service/license-summary/",
+     "ads_ok": true,
+     "credit": "optional",
+     "group": "A",
+     "limits": "No implied endorsement by people shown; do not sell unaltered copies; check trademarks, logos and recognisable people."
+    },
+    "credit_line": ""
+   },
+   "pexels:ex-404": {
+    "verdict": "reject",
+    "reasons": [
+     "frame: competitor: The flask shows another bottle brand's logo in focus (same category)."
+    ],
+    "flags": [],
+    "group": "A",
+    "licence": {
+     "name": "Pexels License",
+     "url": "https://www.pexels.com/license/",
+     "ads_ok": true,
+     "credit": "optional",
+     "group": "A",
+     "limits": "No implied endorsement by people shown; trademarks and logos not in focus."
+    },
+    "credit_line": ""
+   }
+  },
+  "A13": {
+   "kit:K02": {
+    "verdict": "pass",
+    "reasons": [],
+    "flags": [
+     "test only, needs brand approval"
+    ],
+    "group": "kit",
+    "licence": {
+     "name": "Brand kit",
+     "url": "https://example.com/tapri-flask",
+     "ads_ok": true,
+     "credit": "none",
+     "group": "kit",
+     "limits": "test only, needs brand approval"
+    },
+    "credit_line": "Brand material: test only, needs brand approval"
+   }
+  },
+  "A14": {
+   "kit:K02": {
+    "verdict": "pass",
+    "reasons": [],
+    "flags": [
+     "test only, needs brand approval"
+    ],
+    "group": "kit",
+    "licence": {
+     "name": "Brand kit",
+     "url": "https://example.com/tapri-flask",
+     "ads_ok": true,
+     "credit": "none",
+     "group": "kit",
+     "limits": "test only, needs brand approval"
+    },
+    "credit_line": "Brand material: test only, needs brand approval"
+   }
+  },
+  "A15": {
+   "kit:K01": {
+    "verdict": "pass",
+    "reasons": [],
+    "flags": [
+     "test only, needs brand approval"
+    ],
+    "group": "kit",
+    "licence": {
+     "name": "Brand kit",
+     "url": "https://example.com/press",
+     "ads_ok": true,
+     "credit": "none",
+     "group": "kit",
+     "limits": "test only, needs brand approval"
+    },
+    "credit_line": "Brand material: test only, needs brand approval"
+   }
+  },
+  "A18": {
+   "freesound:ex-501": {
+    "verdict": "pass",
+    "reasons": [],
+    "flags": [],
+    "group": "A",
+    "licence": {
+     "name": "CC0 1.0",
+     "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "ads_ok": true,
+     "credit": "none",
+     "group": "A",
+     "limits": ""
+    },
+    "credit_line": ""
+   },
+   "freesound:ex-502": {
+    "verdict": "pass",
+    "reasons": [],
+    "flags": [
+     "Group B: credit line must show wherever the ad runs"
+    ],
+    "group": "B",
+    "licence": {
+     "name": "CC BY",
+     "url": "https://creativecommons.org/licenses/by/4.0/",
+     "ads_ok": true,
+     "credit": "required",
+     "group": "B",
+     "limits": "Credit the creator and link the licence wherever the ad is published."
+    },
+    "credit_line": "\"sleeper coach rumble\" by rail_sounds (freesound), CC BY, https://creativecommons.org/licenses/by/4.0/"
+   }
+  }
+ }
+}

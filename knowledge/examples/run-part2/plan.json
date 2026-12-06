@@ -1,0 +1,734 @@
+{
+ "version": 1,
+ "concept": "A",
+ "hook": "H1",
+ "length_s": 20,
+ "master_format": "9:16",
+ "shots": [
+  {
+   "id": "SH01",
+   "beat": "SH1 Hook",
+   "start_s": 0,
+   "end_s": 2.5,
+   "summary": "Chai poured into a flask at dawn; '6 am' on screen",
+   "direction": "Tight close-up, slight push-in, warm dawn light from the left. Pour sound up. Clock icon top-right ticks to 6:00. Hard cut on the last drop.",
+   "footage_type": "Stock footage",
+   "main_asset": "A01",
+   "storyboard": {
+    "frame": "storyboard/SH01.png",
+    "kind": "sdxl",
+    "prompt": "close-up of hands pouring tea from a steel pan into a tall steel flask, kitchen window at dawn"
+   }
+  },
+  {
+   "id": "SH02",
+   "beat": "SH2 Context / problem",
+   "start_s": 2.5,
+   "end_s": 6,
+   "summary": "A long train day passes in three quick cuts",
+   "direction": "Three 1.1 s cuts: window with fields, passenger's face looking out, wrist with watch. Neutral daylight. Clock ticks forward fast. Train ambience rises.",
+   "footage_type": "Stock footage",
+   "main_asset": "A04",
+   "storyboard": {
+    "frame": "storyboard/SH02.png",
+    "kind": "sdxl",
+    "prompt": "young man sitting by a train window looking at his wristwatch, fields outside"
+   }
+  },
+  {
+   "id": "SH03",
+   "beat": "SH3 Product reveal",
+   "start_s": 6,
+   "end_s": 8.5,
+   "summary": "The Tapri flask on the train table",
+   "direction": "Static, flask lower centre, soft window light from the right, gentle 3% push-in. Ambience dips for the line 'Not in this one.'",
+   "footage_type": "Still image in video",
+   "main_asset": "A06",
+   "storyboard": {
+    "frame": "storyboard/SH03.png",
+    "kind": "sdxl",
+    "prompt": "tall steel flask standing on a small train table by the window, afternoon light"
+   }
+  },
+  {
+   "id": "SH04",
+   "beat": "SH4 Demo / benefit",
+   "start_s": 8.5,
+   "end_s": 12.5,
+   "summary": "Steaming pour into a steel cup at dusk",
+   "direction": "Match cut from SH01: same pour direction, golden dusk. Steam visible. Hold on the cup 1 s after the pour. Clock lands on 6 pm.",
+   "footage_type": "Stock footage",
+   "main_asset": "A08",
+   "storyboard": {
+    "frame": "storyboard/SH04.png",
+    "kind": "sdxl",
+    "prompt": "steel flask pouring steaming tea into a small steel cup, golden evening light, train window behind"
+   }
+  },
+  {
+   "id": "SH05",
+   "beat": "SH5 Proof",
+   "start_s": 12.5,
+   "end_s": 16,
+   "summary": "Proof card: 12 hours, double-wall steel",
+   "direction": "Off-white field, '12' counts up, flask slides in from the right. Ambience out, a soft whoosh in.",
+   "footage_type": "Animation / 3D",
+   "main_asset": "A10",
+   "storyboard": {
+    "frame": "storyboard/SH05.png",
+    "kind": "sdxl",
+    "prompt": "simple layout of a large number on a plain card with a tall flask on the right"
+   }
+  },
+  {
+   "id": "SH06",
+   "beat": "SH7 CTA / end card",
+   "start_s": 16,
+   "end_s": 20,
+   "summary": "Packshot, logo and Shop now",
+   "direction": "Flask centre, logo top, button appears with the spoken CTA at 16.5 s and stays to the end. Music resolves.",
+   "footage_type": "Still image in video",
+   "main_asset": "A14",
+   "storyboard": {
+    "frame": "storyboard/SH06.png",
+    "kind": "sdxl",
+    "prompt": "tall flask in the centre of a plain card, a button shape below it"
+   }
+  }
+ ],
+ "assets": [
+  {
+   "id": "A01",
+   "shot": "SH01",
+   "layer": "Full frame (L1–L9)",
+   "asset": "Full frame",
+   "description": "Close-up: hands pour milky chai from a steel pan into a steel flask, kitchen at dawn, warm window light, Indian home",
+   "truth_tag": "Mood",
+   "route": "stock as-is",
+   "production_note": "Crop to 9:16 keeping the pour centred; flask brand must not be visible (if it is, crop to the pan and stream only).",
+   "search": {
+    "media": "video",
+    "queries": [
+     "pouring chai",
+     "making tea",
+     "chai kitchen"
+    ],
+    "tags": [
+     "tea",
+     "chai"
+    ],
+    "avoid": [
+     "watermark",
+     "logo"
+    ],
+    "orientation": "any",
+    "min_duration_s": 3.5,
+    "context": "Indian home kitchen"
+   },
+   "probe": {
+    "status": "likely",
+    "searched": [
+     {
+      "source": "pixabay",
+      "query": "(example)",
+      "total": 40,
+      "kept": 7
+     }
+    ],
+    "top": [
+     {
+      "source": "pixabay",
+      "source_id": "ex0",
+      "page_url": "https://example.com/stock/0",
+      "thumb": "probe/A01_1.jpg",
+      "clip_score": 0.3,
+      "context_score": 0.27,
+      "frame_check": "matches; Indian setting; no logo or watermark"
+     }
+    ]
+   },
+   "radar_refs": [
+    "C1-2"
+   ],
+   "sourced": {
+    "status": "picked",
+    "pick": {
+     "key": "pexels:ex-104",
+     "file": "assets/originals/A01_pick_pexels_ex-104.mp4",
+     "sha256": "592269d4984be76c5a9e9c0d186af4ea973337645c36b064bb4522fdf23428e4",
+     "page_url": "https://example.com/pexels/ex-104",
+     "credit_line": "",
+     "licence": "Pexels License",
+     "group": "A"
+    },
+    "backup": {
+     "key": "pexels:ex-105",
+     "file": "assets/originals/A01_backup_pexels_ex-105.mp4",
+     "sha256": "3d1d91ea54d1879a5403befbffcc4be75ce45466ba9e869276cd4a48b7bba6e0",
+     "page_url": "https://example.com/pexels/ex-105",
+     "credit_line": "",
+     "licence": "Pexels License",
+     "group": "A"
+    }
+   }
+  },
+  {
+   "id": "A02",
+   "shot": "SH01",
+   "layer": "L5 On-creative text",
+   "asset": "Headline",
+   "description": "'Packed at 6 am.'",
+   "truth_tag": "Text/graphics",
+   "route": "made in edit",
+   "production_note": "Top third, inside the Reels safe zone (below 269 px), terracotta K04 on off-white pill."
+  },
+  {
+   "id": "A03",
+   "shot": "SH01",
+   "layer": "L6 Graphic elements",
+   "asset": "Icons",
+   "description": "Small clock showing 6:00",
+   "truth_tag": "Text/graphics",
+   "route": "made in edit",
+   "production_note": "Phosphor clock icon, animates to 6:00."
+  },
+  {
+   "id": "A04",
+   "shot": "SH02",
+   "layer": "Full frame (L1–L9)",
+   "asset": "Full frame",
+   "description": "Indian man 25-40 at a train window, fields passing, checks his watch, bored",
+   "truth_tag": "Mood",
+   "route": "stock as-is",
+   "production_note": "Three 1 s cuts from one or two clips: window, fields, the watch check.",
+   "search": {
+    "media": "video",
+    "queries": [
+     "train window",
+     "indian train",
+     "train journey"
+    ],
+    "tags": [
+     "train"
+    ],
+    "avoid": [
+     "watermark",
+     "metro"
+    ],
+    "orientation": "any",
+    "min_duration_s": 4,
+    "context": "Indian train, Indian people"
+   },
+   "probe": {
+    "status": "weak",
+    "searched": [
+     {
+      "source": "pexels",
+      "query": "(example)",
+      "total": 40,
+      "kept": 7
+     }
+    ],
+    "top": [
+     {
+      "source": "pexels",
+      "source_id": "ex0",
+      "page_url": "https://example.com/stock/0",
+      "thumb": "probe/A04_px1.png",
+      "clip_score": 0.3,
+      "context_score": 0.27,
+      "frame_check": "matches; Indian setting; no logo or watermark"
+     }
+    ],
+    "note": "Pixabay has train windows but few Indian passengers; Pexels (browser) has two good portrait clips; Part 2 should start there."
+   },
+   "radar_refs": [
+    "C1-2"
+   ],
+   "sourced": {
+    "status": "picked",
+    "pick": {
+     "key": "pexels:ex-203",
+     "file": "assets/originals/A04_pick_pexels_ex-203.mp4",
+     "sha256": "09e8a30964d2e83ec5d0493e834783f671872fc2100cb786b7ab71b81d305325",
+     "page_url": "https://example.com/pexels/ex-203",
+     "credit_line": "",
+     "licence": "Pexels License",
+     "group": "A"
+    },
+    "backup": {
+     "key": "pexels:ex-204",
+     "file": "assets/originals/A04_backup_pexels_ex-204.mp4",
+     "sha256": "aa6b38ed1ffe04e096b1336b2df74ff35f42ba17cdf463359f1ea702df0f3a97",
+     "page_url": "https://example.com/pexels/ex-204",
+     "credit_line": "",
+     "licence": "Pexels License",
+     "group": "A"
+    }
+   }
+  },
+  {
+   "id": "A05",
+   "shot": "SH02",
+   "layer": "L5 On-creative text",
+   "asset": "Headline",
+   "description": "'10 hours later...'",
+   "truth_tag": "Text/graphics",
+   "route": "made in edit",
+   "production_note": "Same style as A02; clock icon ticks forward."
+  },
+  {
+   "id": "A06",
+   "shot": "SH03",
+   "layer": "L2 Product",
+   "asset": "Packshot",
+   "description": "Tapri flask front view",
+   "truth_tag": "Exact",
+   "route": "brand kit",
+   "kit_ref": "K02",
+   "production_note": "Cut out K02 and place it on A07, soft shadow, lower centre of frame.",
+   "sourced": {
+    "status": "picked",
+    "pick": {
+     "key": "kit:K02",
+     "file": "kit/K02_flask_front.png",
+     "sha256": "bea6abd9ed7ca4d1d7fedd4509a94553299dee107a72876da4c8844827e8ff09",
+     "page_url": "https://example.com/tapri-flask",
+     "credit_line": "Brand material: test only, needs brand approval",
+     "licence": "Brand kit",
+     "group": "kit"
+    },
+    "backup": null
+   }
+  },
+  {
+   "id": "A07",
+   "shot": "SH03",
+   "layer": "L1 Background",
+   "asset": "Scene / location",
+   "description": "Train table by the window, afternoon light, no objects",
+   "truth_tag": "Mood",
+   "route": "stock edited",
+   "production_note": "Blur slightly behind the flask; grade warm to match A01.",
+   "search": {
+    "media": "photo",
+    "queries": [
+     "train table",
+     "train interior"
+    ],
+    "tags": [
+     "train"
+    ],
+    "avoid": [
+     "watermark"
+    ],
+    "orientation": "portrait",
+    "context": "Indian train"
+   },
+   "probe": {
+    "status": "likely",
+    "searched": [
+     {
+      "source": "unsplash",
+      "query": "(example)",
+      "total": 40,
+      "kept": 7
+     }
+    ],
+    "top": [
+     {
+      "source": "unsplash",
+      "source_id": "ex0",
+      "page_url": "https://example.com/stock/0",
+      "thumb": "probe/A07_1.jpg",
+      "clip_score": 0.3,
+      "context_score": 0.27,
+      "frame_check": "matches; Indian setting; no logo or watermark"
+     }
+    ]
+   },
+   "sourced": {
+    "status": "picked",
+    "pick": {
+     "key": "unsplash:ex-301",
+     "file": "assets/originals/A07_pick_unsplash_ex-301.jpg",
+     "sha256": "9b4bdf1b6b5d6e4bdab5d4b86f17b0347613671c013a58e56d35a1abf0f29023",
+     "page_url": "https://example.com/unsplash/ex-301",
+     "credit_line": "",
+     "licence": "Unsplash License",
+     "group": "A"
+    },
+    "backup": {
+     "key": "unsplash:ex-302",
+     "file": "assets/originals/A07_backup_unsplash_ex-302.jpg",
+     "sha256": "953351c24e6f11dbbfbf04b23737b70ead67537fb7ec522aaffa2bbf22e54e93",
+     "page_url": "https://example.com/unsplash/ex-302",
+     "credit_line": "",
+     "licence": "Unsplash License",
+     "group": "A"
+    }
+   }
+  },
+  {
+   "id": "A08",
+   "shot": "SH04",
+   "layer": "L2 Product",
+   "asset": "Product in use",
+   "description": "Steaming chai poured from a steel flask into a steel cup, dusk light, inside a train",
+   "truth_tag": "Demo",
+   "route": "stock + real pack",
+   "kit_ref": "K03",
+   "representative": true,
+   "production_note": "Composite K03 over the stock flask so only our flask shows; keep the real steam from the clip; mark 'representative' in the delivery report.",
+   "search": {
+    "media": "video",
+    "queries": [
+     "pouring tea",
+     "steel flask",
+     "hot tea"
+    ],
+    "tags": [
+     "tea",
+     "flask"
+    ],
+    "avoid": [
+     "watermark",
+     "plastic"
+    ],
+    "orientation": "any",
+    "min_duration_s": 4.5
+   },
+   "probe": {
+    "status": "likely",
+    "searched": [
+     {
+      "source": "pixabay",
+      "query": "(example)",
+      "total": 40,
+      "kept": 7
+     }
+    ],
+    "top": [
+     {
+      "source": "pixabay",
+      "source_id": "ex0",
+      "page_url": "https://example.com/stock/0",
+      "thumb": "probe/A08_1.jpg",
+      "clip_score": 0.3,
+      "context_score": 0.27,
+      "frame_check": "matches; Indian setting; no logo or watermark"
+     }
+    ]
+   },
+   "sourced": {
+    "status": "picked",
+    "pick": {
+     "key": "pixabay:ex-401",
+     "file": "assets/originals/A08_pick_pixabay_ex-401.mp4",
+     "sha256": "0fa82c33369a73f920c665a395479123710fd30948eb5432bea9bcb60fb8de0f",
+     "page_url": "https://example.com/pixabay/ex-401",
+     "credit_line": "",
+     "licence": "Pixabay Content License",
+     "group": "A"
+    },
+    "backup": {
+     "key": "pixabay:ex-402",
+     "file": "assets/originals/A08_backup_pixabay_ex-402.mp4",
+     "sha256": "4b08ff1d3bad213155941e4f2001cd8158190cf81463a3de27259c7a878cb539",
+     "page_url": "https://example.com/pixabay/ex-402",
+     "credit_line": "",
+     "licence": "Pixabay Content License",
+     "group": "A"
+    }
+   }
+  },
+  {
+   "id": "A09",
+   "shot": "SH04",
+   "layer": "L5 On-creative text",
+   "asset": "Headline",
+   "description": "'6 pm. Still steaming.'",
+   "truth_tag": "Text/graphics",
+   "route": "made in edit",
+   "fact_refs": [
+    "F01"
+   ],
+   "production_note": "Clock icon lands on 6:00 pm."
+  },
+  {
+   "id": "A10",
+   "shot": "SH05",
+   "layer": "L1 Background",
+   "asset": "Solid colour",
+   "description": "Off-white K05 field",
+   "truth_tag": "Text/graphics",
+   "route": "made in edit",
+   "production_note": "Flat K05 with a light paper grain."
+  },
+  {
+   "id": "A11",
+   "shot": "SH05",
+   "layer": "L5 On-creative text",
+   "asset": "Stats / numbers",
+   "description": "'Hot for 12 hours'",
+   "truth_tag": "Text/graphics",
+   "route": "made in edit",
+   "fact_refs": [
+    "F01"
+   ],
+   "production_note": "Big number '12' in K04, counts up from 0 in 0.6 s."
+  },
+  {
+   "id": "A12",
+   "shot": "SH05",
+   "layer": "L5 On-creative text",
+   "asset": "Benefit points",
+   "description": "'Double-wall steel'",
+   "truth_tag": "Text/graphics",
+   "route": "made in edit",
+   "fact_refs": [
+    "F02"
+   ],
+   "production_note": "Second line, smaller."
+  },
+  {
+   "id": "A13",
+   "shot": "SH05",
+   "layer": "L2 Product",
+   "asset": "Packshot",
+   "description": "Flask beside the numbers",
+   "truth_tag": "Exact",
+   "route": "brand kit",
+   "kit_ref": "K02",
+   "production_note": "Right third, slight push-in.",
+   "sourced": {
+    "status": "picked",
+    "pick": {
+     "key": "kit:K02",
+     "file": "kit/K02_flask_front.png",
+     "sha256": "bea6abd9ed7ca4d1d7fedd4509a94553299dee107a72876da4c8844827e8ff09",
+     "page_url": "https://example.com/tapri-flask",
+     "credit_line": "Brand material: test only, needs brand approval",
+     "licence": "Brand kit",
+     "group": "kit"
+    },
+    "backup": null
+   }
+  },
+  {
+   "id": "A14",
+   "shot": "SH06",
+   "layer": "L2 Product",
+   "asset": "Packshot",
+   "description": "Tapri flask hero",
+   "truth_tag": "Exact",
+   "route": "brand kit",
+   "kit_ref": "K02",
+   "production_note": "Centre, above the bottom safe line (672 px).",
+   "sourced": {
+    "status": "picked",
+    "pick": {
+     "key": "kit:K02",
+     "file": "kit/K02_flask_front.png",
+     "sha256": "bea6abd9ed7ca4d1d7fedd4509a94553299dee107a72876da4c8844827e8ff09",
+     "page_url": "https://example.com/tapri-flask",
+     "credit_line": "Brand material: test only, needs brand approval",
+     "licence": "Brand kit",
+     "group": "kit"
+    },
+    "backup": null
+   }
+  },
+  {
+   "id": "A15",
+   "shot": "SH06",
+   "layer": "L7 Brand",
+   "asset": "Logo",
+   "description": "Garam Bottle wordmark",
+   "truth_tag": "Exact",
+   "route": "brand kit",
+   "kit_ref": "K01",
+   "production_note": "Top centre inside the safe zone.",
+   "sourced": {
+    "status": "picked",
+    "pick": {
+     "key": "kit:K01",
+     "file": "kit/K01_logo.png",
+     "sha256": "bea6abd9ed7ca4d1d7fedd4509a94553299dee107a72876da4c8844827e8ff09",
+     "page_url": "https://example.com/press",
+     "credit_line": "Brand material: test only, needs brand approval",
+     "licence": "Brand kit",
+     "group": "kit"
+    },
+    "backup": null
+   }
+  },
+  {
+   "id": "A16",
+   "shot": "SH06",
+   "layer": "L8 CTA",
+   "asset": "CTA button",
+   "description": "'Shop now' button",
+   "truth_tag": "Text/graphics",
+   "route": "made in edit",
+   "production_note": "K04 button with off-white text, appears at 16.5 s with the spoken CTA."
+  },
+  {
+   "id": "A17",
+   "shot": "ALL",
+   "layer": "L13 Audio",
+   "asset": "Voice-over",
+   "description": "Warm male or female English voice, unhurried",
+   "truth_tag": "Text/graphics",
+   "route": "made in edit",
+   "production_note": "Kokoro TTS from the script; synthetic voice tagged in the delivery."
+  },
+  {
+   "id": "A18",
+   "shot": "ALL",
+   "layer": "L13 Audio",
+   "asset": "Sound design / ambient",
+   "description": "Train interior ambience, low under the voice",
+   "truth_tag": "Mood",
+   "route": "stock as-is",
+   "production_note": "Duck under the voice; fade out at SH05.",
+   "search": {
+    "media": "audio",
+    "queries": [
+     "train interior",
+     "train ambience"
+    ],
+    "tags": [
+     "train"
+    ],
+    "avoid": [
+     "announcement"
+    ],
+    "orientation": "any",
+    "min_duration_s": 20
+   },
+   "probe": {
+    "status": "likely",
+    "searched": [
+     {
+      "source": "freesound",
+      "query": "train interior",
+      "total": 76,
+      "kept": 9
+     }
+    ],
+    "top": [
+     {
+      "source": "freesound",
+      "source_id": "ex-s1",
+      "page_url": "https://example.com/sound/1",
+      "thumb": "",
+      "clip_score": null,
+      "frame_check": "CC0; no spoken announcement"
+     }
+    ]
+   },
+   "sourced": {
+    "status": "picked",
+    "pick": {
+     "key": "freesound:ex-501",
+     "file": "assets/originals/A18_pick_freesound_ex-501.wav",
+     "sha256": "2dfd58f302f05e2d926db933f0a22effbf71a0e7c27768d4fe1a8baa745d1346",
+     "page_url": "https://example.com/freesound/ex-501",
+     "credit_line": "",
+     "licence": "CC0 1.0",
+     "group": "A"
+    },
+    "backup": {
+     "key": "freesound:ex-502",
+     "file": "assets/originals/A18_backup_freesound_ex-502.wav",
+     "sha256": "6f790bb758d5e4a981235cff18a2a29296c01be34966284c5bd183c187589884",
+     "page_url": "https://example.com/freesound/ex-502",
+     "credit_line": "\"sleeper coach rumble\" by rail_sounds (freesound), CC BY, https://creativecommons.org/licenses/by/4.0/",
+     "licence": "CC BY",
+     "group": "B"
+    }
+   }
+  },
+  {
+   "id": "A19",
+   "shot": "ALL",
+   "layer": "L14 Motion and edit",
+   "asset": "Cuts",
+   "description": "Hard cuts on the beat; one match cut from dawn pour (SH01) to dusk pour (SH04)",
+   "truth_tag": "Text/graphics",
+   "route": "made in edit",
+   "production_note": "Keep the pour direction the same in SH01 and SH04 so the match cut reads."
+  },
+  {
+   "id": "A20",
+   "shot": "SH02",
+   "layer": "L9 Lighting and finish",
+   "asset": "Colour grade / filter",
+   "description": "Warm dawn, neutral day, golden dusk across SH01-SH04",
+   "truth_tag": "Text/graphics",
+   "route": "made in edit",
+   "production_note": "One grade per time of day so the clock story reads."
+  }
+ ],
+ "facts": [
+  {
+   "id": "F01",
+   "text": "Keeps drinks hot for 12 hours",
+   "source_url": "https://example.com/tapri-flask",
+   "checked_on": "2026-12-05"
+  },
+  {
+   "id": "F02",
+   "text": "Double-wall vacuum steel",
+   "source_url": "https://example.com/tapri-flask",
+   "checked_on": "2026-12-05"
+  }
+ ],
+ "placements": [
+  {
+   "platform": "Instagram Reels",
+   "format": "9:16",
+   "size_px": "1080x1920",
+   "safe_zone": "keep 269 px top, 672 px bottom, 65 px each side clear",
+   "notes": "knowledge/platforms.md, checked 5 Dec 2026"
+  },
+  {
+   "platform": "YouTube Shorts",
+   "format": "9:16",
+   "size_px": "1080x1920",
+   "safe_zone": "keep 288 px top, 672 px bottom, 48 px left, 192 px right clear",
+   "notes": "knowledge/platforms.md, checked 5 Dec 2026"
+  }
+ ],
+ "rewrites": [
+  {
+   "shot": "SH02",
+   "asset": "A04",
+   "change": "'man with cold vendor tea' replaced by 'man checking his watch at the window'",
+   "reason": "probe found no usable cold-tea clips; the clock carries the problem instead"
+  }
+ ],
+ "review": {
+  "verdict": "ready",
+  "scores": {
+   "hook": 4,
+   "story": 4,
+   "truth": 5,
+   "sourceability": 4,
+   "craft": 4,
+   "brand_fit": 4
+  },
+  "notes": [
+   "Part 2: start A04 on Pexels (browser) with 'indian train window'; Pixabay is weak on Indian passengers.",
+   "Part 3: keep the SH01/SH04 pour direction identical for the match cut."
+  ],
+  "at": "2026-12-05T11:20"
+ },
+ "split": {
+  "stock": 10.0,
+  "brand kit": 6.5,
+  "made in edit": 3.5,
+  "AI": 0.0
+ }
+}

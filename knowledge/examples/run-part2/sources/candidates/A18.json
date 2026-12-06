@@ -1,0 +1,94 @@
+{
+ "asset": "A18",
+ "media": "audio",
+ "searched": [
+  {
+   "source": "freesound",
+   "query": "train interior",
+   "total": 64,
+   "kept": 6,
+   "by": "api"
+  },
+  {
+   "source": "freesound",
+   "query": "train ambience",
+   "total": 130,
+   "kept": 5,
+   "by": "api"
+  }
+ ],
+ "candidates": [
+  {
+   "source": "freesound",
+   "source_id": "ex-501",
+   "media_type": "audio",
+   "title": "train interior ambience, India, long",
+   "tags": [
+    "train",
+    "ambience",
+    "india"
+   ],
+   "page_url": "https://example.com/freesound/ex-501",
+   "creator": "fieldrec_in",
+   "creator_url": "",
+   "duration_s": 62,
+   "width": null,
+   "height": null,
+   "fps": null,
+   "orientation": null,
+   "preview_url": "",
+   "download_url": "https://example.com/freesound/ex-501/file",
+   "files": [],
+   "licence": {
+    "name": "CC0 1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "ads_ok": true,
+    "credit": "none",
+    "group": "A",
+    "limits": ""
+   },
+   "key": "freesound:ex-501",
+   "query": "train interior",
+   "found_by": "api",
+   "thumb": ""
+  },
+  {
+   "source": "freesound",
+   "source_id": "ex-502",
+   "media_type": "audio",
+   "title": "sleeper coach rumble",
+   "tags": [
+    "train",
+    "interior"
+   ],
+   "page_url": "https://example.com/freesound/ex-502",
+   "creator": "rail_sounds",
+   "creator_url": "",
+   "duration_s": 45,
+   "width": null,
+   "height": null,
+   "fps": null,
+   "orientation": null,
+   "preview_url": "",
+   "download_url": "https://example.com/freesound/ex-502/file",
+   "files": [],
+   "licence": {
+    "name": "CC BY",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "ads_ok": true,
+    "credit": "required",
+    "group": "B",
+    "limits": "Credit the creator and link the licence wherever the ad is published."
+   },
+   "key": "freesound:ex-502",
+   "query": "train interior",
+   "found_by": "api",
+   "thumb": ""
+  }
+ ],
+ "dropped": {
+  "no tag match": 31,
+  "avoid word: announcement": 1
+ },
+ "updated_at": "2026-12-06T10:20:00"
+}

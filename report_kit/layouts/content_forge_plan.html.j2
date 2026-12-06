@@ -1,0 +1,131 @@
+{% extends "base.html.j2" %}
+{% from "components.html.j2" import section_head, stat_strip, table %}
+{% block main %}
+<header class="rk-cover">
+  <p class="rk-eyebrow">{{ cover.eyebrow }}</p>
+  <h1 class="rk-title">{{ cover.title }}</h1>
+  <p class="rk-dek">{{ cover.dek }}</p>
+  <div class="rk-meta">{% for m in cover.meta %}<span>{{ icon(m.icon) }}{{ m.text }}</span>{% endfor %}</div>
+</header>
+
+<section class="rk-section" id="{{ S.brief.id }}">
+  {{ section_head(S.brief) }}
+  <div class="rk-body">
+    {{ stat_strip(brief.stats) }}
+    <dl class="rk-fields" style="margin-top:20px">
+      {% for f in brief.fields %}<div><dt>{{ icon(f.icon) }}{{ f.label }}</dt><dd>{{ f.text }}</dd></div>{% endfor %}
+    </dl>
+    {% if brief.note %}<div class="rk-note">{{ icon("info") }}<span>{{ brief.note }}</span></div>{% endif %}
+  </div>
+</section>
+
+<section class="rk-section" id="{{ S.concept.id }}">
+  {{ section_head(S.concept, concept.lede) }}
+  <div class="rk-body">
+    <div class="rk-cards">
+      {% for c in concept.concepts %}
+      <article class="rk-card"{% if c.chosen %} style="border-color:var(--forest)"{% endif %}>
+        <div class="rk-card-head"><h3>{{ c.id }} · {{ c.title }}</h3>{% if c.chosen %}<span class="rk-tag rk-tag-lead">Chosen</span>{% endif %}</div>
+        <p>{{ c.summary }}</p>
+        <h4>Why</h4><p>{{ c.why }}</p>
+      </article>
+      {% endfor %}
+    </div>
+    <h3 class="rk-sub">Hooks</h3>
+    {% call table(["Hook", "On screen", "Spoken", "Visual"]) %}
+      {% for h in concept.hooks %}
+      <tr><td style="white-space:nowrap">{{ h.id }}{% if h.chosen %}<br><span class="rk-tag rk-tag-lead">Chosen</span>{% endif %}</td><td>{{ h.on_screen }}</td><td>{{ h.spoken }}</td><td>{{ h.visual }}</td></tr>
+      {% endfor %}
+    {% endcall %}
+  </div>
+</section>
+
+<section class="rk-section" id="{{ S.script.id }}">
+  {{ section_head(S.script, script.lede) }}
+  <div class="rk-body">
+    {% call table(["Time", "Beat", "Picture", "Voice", "On screen"]) %}
+      {% for r in script.rows %}
+      <tr><td style="white-space:nowrap">{{ r.time }}</td><td>{{ r.beat }}</td><td>{{ r.visual }}</td><td>{{ r.voice }}</td><td>{{ r.text }}</td></tr>
+      {% endfor %}
+    {% endcall %}
+    {% if script.ad_copy %}
+    <h3 class="rk-sub">Ad copy</h3>
+    <dl class="rk-fields">{% for f in script.ad_copy %}<div><dt>{{ icon("megaphone") }}{{ f.label }}</dt><dd>{{ f.text }}</dd></div>{% endfor %}</dl>
+    {% endif %}
+  </div>
+</section>
+
+<section class="rk-section" id="{{ S.board.id }}">
+  {{ section_head(S.board, board.lede) }}
+  <div class="rk-body rk-gallery">
+    {% for t in board.tiles %}
+    <article class="rk-tile" id="tile-{{ t.id }}">
+      <div class="rk-tile-img" style="aspect-ratio:9/16">{% if t.thumb %}<img src="{{ t.thumb }}" alt="Storyboard frame {{ t.id }}">{% endif %}</div>
+      <div class="rk-tile-body">
+        <div class="rk-tile-id">{{ t.id }} · {{ t.time }}</div>
+        <div class="rk-tile-tags">{% for tag in t.tags %}<span class="rk-tag rk-tag-{{ tag.cls }}">{{ tag.text }}</span>{% endfor %}</div>
+        <div class="rk-tile-why">{{ t.summary }}</div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="rk-section" id="{{ S.shots.id }}">
+  {{ section_head(S.shots, shots.lede) }}
+  <div class="rk-body">
+    {% for s in shots["items"] %}
+    <details class="rk-creative" id="shot-{{ s.id }}">
+      <summary>
+        {% if s.thumb %}<img src="{{ s.thumb }}" alt="">{% else %}<span></span>{% endif %}
+        <div><h3>{{ s.id }} · {{ s.beat }}</h3><span class="rk-tile-tags"><span class="rk-tag rk-tag-range">{{ s.time }}</span><span class="rk-tag rk-tag-format">{{ s.footage }}</span></span></div>
+        <span class="rk-caret">{{ icon("caret-down") }}</span>
+      </summary>
+      <div class="rk-creative-body">
+        <p>{{ s.direction }}</p>
+        {% call table(["Asset", "Layer", "What it is", "Truth", "Route", "Production note"]) %}
+          {% for a in s.assets %}
+          <tr><td style="white-space:nowrap"><b>{{ a.id }}</b></td><td>{{ a.layer }}</td><td>{{ a.description }}</td><td><span class="rk-tag rk-tag-{{ a.truth_cls }}">{{ a.truth }}</span></td><td>{{ a.route }}</td><td><small>{{ a.note }}</small></td></tr>
+          {% endfor %}
+        {% endcall %}
+      </div>
+    </details>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="rk-section" id="{{ S.facts.id }}">
+  {{ section_head(S.facts, facts.lede) }}
+  <div class="rk-body">
+    {% call table(["Fact", "Wording", "Source", "Checked"]) %}
+      {% for f in facts.rows %}
+      <tr><td><b>{{ f.id }}</b></td><td>{{ f.text }}</td><td><a href="{{ f.url }}" target="_blank" rel="noopener">{{ f.host }} {{ icon("arrow-up-right") }}</a></td><td style="white-space:nowrap">{{ f.checked }}</td></tr>
+      {% endfor %}
+    {% endcall %}
+    <h3 class="rk-sub">Where it runs</h3>
+    {% call table(["Platform", "Format", "Size", "Safe zone"]) %}
+      {% for p in facts.placements %}<tr><td>{{ p.platform }}</td><td>{{ p.format }}</td><td>{{ p.size_px }}</td><td>{{ p.safe_zone }}</td></tr>{% endfor %}
+    {% endcall %}
+  </div>
+</section>
+
+<section class="rk-section" id="{{ S.review.id }}">
+  {{ section_head(S.review, review.lede) }}
+  <div class="rk-body">
+    <div class="rk-chart" data-anim>
+      <p class="rk-chart-title">Creative Director's scores</p>
+      <p class="rk-chart-sub">1 to 5; ready when every score is 3 or more and the average 3.8 or more</p>
+      {% for s in review.scores %}
+      <div class="rk-vs"><span>{{ s.label }}</span><span class="rk-vs-track"><i class="rk-bar-fill" style="width:{{ s.pct }}%;background:var(--forest)"></i></span><span>{{ s.value }} of 5</span></div>
+      {% endfor %}
+    </div>
+    <ul class="rk-not" style="margin-top:18px">{% for n in review.notes %}<li>{{ icon("check-circle") }}<span>{{ n }}</span></li>{% endfor %}</ul>
+    {% if review.rewrites %}
+    <h3 class="rk-sub">Changes after the stock probe</h3>
+    {% call table(["Shot", "Asset", "Change", "Why"]) %}
+      {% for r in review.rewrites %}<tr><td>{{ r.shot }}</td><td>{{ r.asset }}</td><td>{{ r.change }}</td><td>{{ r.reason }}</td></tr>{% endfor %}
+    {% endcall %}
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,731 @@
+{
+ "assets": {
+  "A01": {
+   "status": "picked",
+   "pick": {
+    "key": "pexels:ex-104",
+    "source": "pexels",
+    "source_id": "ex-104",
+    "page_url": "https://example.com/pexels/ex-104",
+    "title": "hands pouring chai from steel pan",
+    "creator": "Arjun S",
+    "creator_url": "",
+    "licence": {
+     "name": "Pexels License",
+     "url": "https://www.pexels.com/license/",
+     "ads_ok": true,
+     "credit": "optional",
+     "group": "A",
+     "limits": "No implied endorsement by people shown; trademarks and logos not in focus."
+    },
+    "group": "A",
+    "credit_line": "",
+    "media": "video",
+    "width": 1080,
+    "height": 1920,
+    "duration_s": 10,
+    "download_url": "https://example.com/pexels/ex-104/file",
+    "clip": 0.312,
+    "context": 0.274,
+    "score": 5,
+    "note": "Hands pour from a steel pan into a steel flask, dawn window light, no marks; crops to 9:16 with the pour centred.",
+    "scored_frame": "sources/frames/A01/pexels_ex-104_3.png",
+    "file": "assets/originals/A01_pick_pexels_ex-104.mp4",
+    "bytes": 26,
+    "sha256": "592269d4984be76c5a9e9c0d186af4ea973337645c36b064bb4522fdf23428e4",
+    "downloaded_at": "2026-12-06T11:32:46",
+    "match": {
+     "ok": true,
+     "how": "dHash distance 4 of 64 (at most 12)",
+     "distance": 4
+    },
+    "snapshot": {
+     "licence": {
+      "url": "https://www.pexels.com/license/",
+      "file": "sources/licences/A01_pick_licence.html",
+      "sha256": "03a10ae9436c636da88bf1296b26460b2dd6b8a8471783bc0c1684b5c603d906",
+      "at": "2026-12-06T11:32:46"
+     },
+     "page": {
+      "url": "https://example.com/pexels/ex-104",
+      "file": "sources/licences/A01_pick_page.html",
+      "sha256": "d659432eb5cbc6a8497fe13ab2e56690be590eb2b4a424b2ee18a997973a137c",
+      "at": "2026-12-06T11:32:46"
+     }
+    }
+   },
+   "backup": {
+    "key": "pexels:ex-105",
+    "source": "pexels",
+    "source_id": "ex-105",
+    "page_url": "https://example.com/pexels/ex-105",
+    "title": "morning chai in an Indian kitchen",
+    "creator": "Ritu P",
+    "creator_url": "",
+    "licence": {
+     "name": "Pexels License",
+     "url": "https://www.pexels.com/license/",
+     "ads_ok": true,
+     "credit": "optional",
+     "group": "A",
+     "limits": "No implied endorsement by people shown; trademarks and logos not in focus."
+    },
+    "group": "A",
+    "credit_line": "",
+    "media": "video",
+    "width": 2160,
+    "height": 3840,
+    "duration_s": 14,
+    "download_url": "https://example.com/pexels/ex-105/file",
+    "clip": 0.298,
+    "context": 0.281,
+    "score": 4,
+    "note": "Same action, wider; a steel tumbler instead of a flask, needs a tighter crop.",
+    "scored_frame": "sources/frames/A01/pexels_ex-105_3.png",
+    "file": "assets/originals/A01_backup_pexels_ex-105.mp4",
+    "bytes": 26,
+    "sha256": "3d1d91ea54d1879a5403befbffcc4be75ce45466ba9e869276cd4a48b7bba6e0",
+    "downloaded_at": "2026-12-06T11:32:46",
+    "match": {
+     "ok": true,
+     "how": "dHash distance 6 of 64 (at most 12)",
+     "distance": 6
+    },
+    "snapshot": {
+     "licence": {
+      "url": "https://www.pexels.com/license/",
+      "file": "sources/licences/A01_backup_licence.html",
+      "sha256": "03a10ae9436c636da88bf1296b26460b2dd6b8a8471783bc0c1684b5c603d906",
+      "at": "2026-12-06T11:32:46"
+     },
+     "page": {
+      "url": "https://example.com/pexels/ex-105",
+      "file": "sources/licences/A01_backup_page.html",
+      "sha256": "84626ddec05acd2270609986ec5608a85211ba7f0056f7d3833892ff707769cc",
+      "at": "2026-12-06T11:32:46"
+     }
+    }
+   },
+   "backup_note": "",
+   "why": "The only clip with a steel flask and the dawn light of the plan; ex-105 keeps the action if it fails.",
+   "at": "2026-12-06T11:32:46"
+  },
+  "A04": {
+   "status": "picked",
+   "pick": {
+    "key": "pexels:ex-203",
+    "source": "pexels",
+    "source_id": "ex-203",
+    "page_url": "https://example.com/pexels/ex-203",
+    "title": "man at train window checking watch",
+    "creator": "Kabir T",
+    "creator_url": "",
+    "licence": {
+     "name": "Pexels License",
+     "url": "https://www.pexels.com/license/",
+     "ads_ok": true,
+     "credit": "optional",
+     "group": "A",
+     "limits": "No implied endorsement by people shown; trademarks and logos not in focus."
+    },
+    "group": "A",
+    "credit_line": "",
+    "media": "video",
+    "width": 1080,
+    "height": 1920,
+    "duration_s": 11,
+    "download_url": "https://example.com/pexels/ex-203/file",
+    "clip": 0.301,
+    "context": 0.296,
+    "score": 4,
+    "note": "Indian man 30s at a sleeper-coach window checks his watch, fields passing; portrait, face upper third.",
+    "scored_frame": "sources/frames/A04/pexels_ex-203_3.png",
+    "file": "assets/originals/A04_pick_pexels_ex-203.mp4",
+    "bytes": 26,
+    "sha256": "09e8a30964d2e83ec5d0493e834783f671872fc2100cb786b7ab71b81d305325",
+    "downloaded_at": "2026-12-06T11:32:46",
+    "match": {
+     "ok": true,
+     "how": "dHash distance 3 of 64 (at most 12)",
+     "distance": 3
+    },
+    "snapshot": {
+     "licence": {
+      "url": "https://www.pexels.com/license/",
+      "file": "sources/licences/A04_pick_licence.html",
+      "sha256": "03a10ae9436c636da88bf1296b26460b2dd6b8a8471783bc0c1684b5c603d906",
+      "at": "2026-12-06T11:32:46"
+     },
+     "page": {
+      "url": "https://example.com/pexels/ex-203",
+      "file": "sources/licences/A04_pick_page.html",
+      "sha256": "f870dbd06131c24725874f45ea13f052a98571721ed97a7141ac0b8db3eaccb5",
+      "at": "2026-12-06T11:32:46"
+     }
+    }
+   },
+   "backup": {
+    "key": "pexels:ex-204",
+    "source": "pexels",
+    "source_id": "ex-204",
+    "page_url": "https://example.com/pexels/ex-204",
+    "title": "traveller by sleeper train window",
+    "creator": "Nikhil R",
+    "creator_url": "",
+    "licence": {
+     "name": "Pexels License",
+     "url": "https://www.pexels.com/license/",
+     "ads_ok": true,
+     "credit": "optional",
+     "group": "A",
+     "limits": "No implied endorsement by people shown; trademarks and logos not in focus."
+    },
+    "group": "A",
+    "credit_line": "",
+    "media": "video",
+    "width": 1080,
+    "height": 1920,
+    "duration_s": 13,
+    "download_url": "https://example.com/pexels/ex-204/file",
+    "clip": 0.287,
+    "context": 0.29,
+    "score": 3,
+    "note": "Right setting and man; he looks into the lens for half a second at 0:06, trim before it.",
+    "scored_frame": "sources/frames/A04/pexels_ex-204_3.png",
+    "file": "assets/originals/A04_backup_pexels_ex-204.mp4",
+    "bytes": 26,
+    "sha256": "aa6b38ed1ffe04e096b1336b2df74ff35f42ba17cdf463359f1ea702df0f3a97",
+    "downloaded_at": "2026-12-06T11:32:46",
+    "match": {
+     "ok": true,
+     "how": "dHash distance 5 of 64 (at most 12)",
+     "distance": 5
+    },
+    "snapshot": {
+     "licence": {
+      "url": "https://www.pexels.com/license/",
+      "file": "sources/licences/A04_backup_licence.html",
+      "sha256": "03a10ae9436c636da88bf1296b26460b2dd6b8a8471783bc0c1684b5c603d906",
+      "at": "2026-12-06T11:32:46"
+     },
+     "page": {
+      "url": "https://example.com/pexels/ex-204",
+      "file": "sources/licences/A04_backup_page.html",
+      "sha256": "7ba702fb3caaa41518332ae7fbe7c45f5029543b41f8440b6a29162bef285408",
+      "at": "2026-12-06T11:32:46"
+     }
+    }
+   },
+   "backup_note": "",
+   "why": "Indian man at a sleeper window checking his watch, as directed; ex-204 needs a trim before his look into the lens.",
+   "at": "2026-12-06T11:32:46"
+  },
+  "A07": {
+   "status": "picked",
+   "pick": {
+    "key": "unsplash:ex-301",
+    "source": "unsplash",
+    "source_id": "ex-301",
+    "page_url": "https://example.com/unsplash/ex-301",
+    "title": "empty table by a train window, afternoon light",
+    "creator": "Sana M",
+    "creator_url": "",
+    "licence": {
+     "name": "Unsplash License",
+     "url": "https://unsplash.com/license",
+     "ads_ok": true,
+     "credit": "optional",
+     "group": "A",
+     "limits": "No implied endorsement by people shown; do not sell unaltered copies."
+    },
+    "group": "A",
+    "credit_line": "",
+    "media": "photo",
+    "width": 3000,
+    "height": 4500,
+    "duration_s": null,
+    "download_url": "https://example.com/unsplash/ex-301/file",
+    "clip": 0.288,
+    "context": 0.241,
+    "score": 4,
+    "note": "Clean table by the window, warm light, room for the flask on the left third.",
+    "scored_frame": "sources/frames/A07/unsplash_ex-301_3.png",
+    "file": "assets/originals/A07_pick_unsplash_ex-301.jpg",
+    "bytes": 28,
+    "sha256": "9b4bdf1b6b5d6e4bdab5d4b86f17b0347613671c013a58e56d35a1abf0f29023",
+    "downloaded_at": "2026-12-06T11:32:46",
+    "match": {
+     "ok": true,
+     "how": "dHash distance 0 of 64 (at most 12)",
+     "distance": 0
+    },
+    "snapshot": {
+     "licence": {
+      "url": "https://unsplash.com/license",
+      "file": "sources/licences/A07_pick_licence.html",
+      "sha256": "4b2b6e688176150dd10e9af8c0ce0ecf11cdc98b4642cade0531e55e7e44eafa",
+      "at": "2026-12-06T11:32:46"
+     },
+     "page": {
+      "url": "https://example.com/unsplash/ex-301",
+      "file": "sources/licences/A07_pick_page.html",
+      "sha256": "b82f01967a4b6352f80cfe799abff91e9073d6c892487fd7f6419caaceaf18f4",
+      "at": "2026-12-06T11:32:46"
+     }
+    }
+   },
+   "backup": {
+    "key": "unsplash:ex-302",
+    "source": "unsplash",
+    "source_id": "ex-302",
+    "page_url": "https://example.com/unsplash/ex-302",
+    "title": "sleeper coach interior with window seat",
+    "creator": "Dev P",
+    "creator_url": "",
+    "licence": {
+     "name": "Unsplash License",
+     "url": "https://unsplash.com/license",
+     "ads_ok": true,
+     "credit": "optional",
+     "group": "A",
+     "limits": "No implied endorsement by people shown; do not sell unaltered copies."
+    },
+    "group": "A",
+    "credit_line": "",
+    "media": "photo",
+    "width": 2800,
+    "height": 4200,
+    "duration_s": null,
+    "download_url": "https://example.com/unsplash/ex-302/file",
+    "clip": 0.266,
+    "context": 0.252,
+    "score": 3,
+    "note": "Usable, busier background; needs a blur behind the pack.",
+    "scored_frame": "sources/frames/A07/unsplash_ex-302_3.png",
+    "file": "assets/originals/A07_backup_unsplash_ex-302.jpg",
+    "bytes": 28,
+    "sha256": "953351c24e6f11dbbfbf04b23737b70ead67537fb7ec522aaffa2bbf22e54e93",
+    "downloaded_at": "2026-12-06T11:32:46",
+    "match": {
+     "ok": true,
+     "how": "dHash distance 0 of 64 (at most 12)",
+     "distance": 0
+    },
+    "snapshot": {
+     "licence": {
+      "url": "https://unsplash.com/license",
+      "file": "sources/licences/A07_backup_licence.html",
+      "sha256": "4b2b6e688176150dd10e9af8c0ce0ecf11cdc98b4642cade0531e55e7e44eafa",
+      "at": "2026-12-06T11:32:46"
+     },
+     "page": {
+      "url": "https://example.com/unsplash/ex-302",
+      "file": "sources/licences/A07_backup_page.html",
+      "sha256": "16d182c35cfb8c27a734d766d3a30e8c07af529dd2ca5d1c729af545f86c9a68",
+      "at": "2026-12-06T11:32:46"
+     }
+    }
+   },
+   "backup_note": "",
+   "why": "Clean table with room for the pack on the left third.",
+   "at": "2026-12-06T11:32:46"
+  },
+  "A08": {
+   "status": "picked",
+   "pick": {
+    "key": "pixabay:ex-401",
+    "source": "pixabay",
+    "source_id": "ex-401",
+    "page_url": "https://example.com/pixabay/ex-401",
+    "title": "tea poured from steel flask into cup at sunset",
+    "creator": "golden_hour",
+    "creator_url": "",
+    "licence": {
+     "name": "Pixabay Content License",
+     "url": "https://pixabay.com/service/license-summary/",
+     "ads_ok": true,
+     "credit": "optional",
+     "group": "A",
+     "limits": "No implied endorsement by people shown; do not sell unaltered copies; check trademarks, logos and recognisable people."
+    },
+    "group": "A",
+    "credit_line": "",
+    "media": "video",
+    "width": 1920,
+    "height": 1080,
+    "duration_s": 10,
+    "download_url": "https://example.com/pixabay/ex-401/file",
+    "clip": 0.319,
+    "context": null,
+    "score": 4,
+    "note": "Steel flask pour with steam at dusk; flask has no brand mark, the real pack is composited over it.",
+    "scored_frame": "sources/frames/A08/pixabay_ex-401_3.png",
+    "file": "assets/originals/A08_pick_pixabay_ex-401.mp4",
+    "bytes": 27,
+    "sha256": "0fa82c33369a73f920c665a395479123710fd30948eb5432bea9bcb60fb8de0f",
+    "downloaded_at": "2026-12-06T11:32:46",
+    "match": {
+     "ok": true,
+     "how": "dHash distance 5 of 64 (at most 12)",
+     "distance": 5
+    },
+    "snapshot": {
+     "licence": {
+      "url": "https://pixabay.com/service/license-summary/",
+      "file": "sources/licences/A08_pick_licence.html",
+      "sha256": "22e5da4ad639921f55f47f020f81a62d6f561f90f8bf961ecd8790400b4a88c0",
+      "at": "2026-12-06T11:32:46"
+     },
+     "page": {
+      "url": "https://example.com/pixabay/ex-401",
+      "file": "sources/licences/A08_pick_page.html",
+      "sha256": "c28a76e6c4ba67e0e1b2d1ab35f20b7d05f716fadf849179d5608db2dd2bea46",
+      "at": "2026-12-06T11:32:46"
+     }
+    }
+   },
+   "backup": {
+    "key": "pixabay:ex-402",
+    "source": "pixabay",
+    "source_id": "ex-402",
+    "page_url": "https://example.com/pixabay/ex-402",
+    "title": "steaming tea from vacuum flask",
+    "creator": "outdoorbrew",
+    "creator_url": "",
+    "licence": {
+     "name": "Pixabay Content License",
+     "url": "https://pixabay.com/service/license-summary/",
+     "ads_ok": true,
+     "credit": "optional",
+     "group": "A",
+     "limits": "No implied endorsement by people shown; do not sell unaltered copies; check trademarks, logos and recognisable people."
+    },
+    "group": "A",
+    "credit_line": "",
+    "media": "video",
+    "width": 3840,
+    "height": 2160,
+    "duration_s": 15,
+    "download_url": "https://example.com/pixabay/ex-402/file",
+    "clip": 0.296,
+    "context": null,
+    "score": 3,
+    "note": "Good steam, landscape: crops tight but keeps the pour.",
+    "scored_frame": "sources/frames/A08/pixabay_ex-402_3.png",
+    "file": "assets/originals/A08_backup_pixabay_ex-402.mp4",
+    "bytes": 27,
+    "sha256": "4b08ff1d3bad213155941e4f2001cd8158190cf81463a3de27259c7a878cb539",
+    "downloaded_at": "2026-12-06T11:32:46",
+    "match": {
+     "ok": true,
+     "how": "dHash distance 4 of 64 (at most 12)",
+     "distance": 4
+    },
+    "snapshot": {
+     "licence": {
+      "url": "https://pixabay.com/service/license-summary/",
+      "file": "sources/licences/A08_backup_licence.html",
+      "sha256": "22e5da4ad639921f55f47f020f81a62d6f561f90f8bf961ecd8790400b4a88c0",
+      "at": "2026-12-06T11:32:46"
+     },
+     "page": {
+      "url": "https://example.com/pixabay/ex-402",
+      "file": "sources/licences/A08_backup_page.html",
+      "sha256": "7d57ae261ac6642cc066d0111e36c83f4100e2b64e7064d5ad4a8aa96d802dee",
+      "at": "2026-12-06T11:32:46"
+     }
+    }
+   },
+   "backup_note": "",
+   "why": "Dusk pour with steam and an unbranded flask, ready for the real pack; ex-402 is the same action in landscape.",
+   "at": "2026-12-06T11:32:46"
+  },
+  "A18": {
+   "status": "picked",
+   "pick": {
+    "key": "freesound:ex-501",
+    "source": "freesound",
+    "source_id": "ex-501",
+    "page_url": "https://example.com/freesound/ex-501",
+    "title": "train interior ambience, India, long",
+    "creator": "fieldrec_in",
+    "creator_url": "",
+    "licence": {
+     "name": "CC0 1.0",
+     "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "ads_ok": true,
+     "credit": "none",
+     "group": "A",
+     "limits": ""
+    },
+    "group": "A",
+    "credit_line": "",
+    "media": "audio",
+    "width": null,
+    "height": null,
+    "duration_s": 62,
+    "download_url": "https://example.com/freesound/ex-501/file",
+    "clip": null,
+    "context": null,
+    "score": 4,
+    "note": "62 s, steady train interior with fan hum, no voices or announcements; CC0.",
+    "scored_frame": "",
+    "file": "assets/originals/A18_pick_freesound_ex-501.wav",
+    "bytes": 29,
+    "sha256": "2dfd58f302f05e2d926db933f0a22effbf71a0e7c27768d4fe1a8baa745d1346",
+    "downloaded_at": "2026-12-06T11:32:46",
+    "match": {
+     "ok": true,
+     "how": "no scored frame (audio or kit): same source id"
+    },
+    "snapshot": {
+     "licence": {
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "file": "sources/licences/A18_pick_licence.html",
+      "sha256": "70bcaa353ac75c77e56f182f72c6c53b37c2df64b92aa4668cf70058ebfedbac",
+      "at": "2026-12-06T11:32:46"
+     },
+     "page": {
+      "url": "https://example.com/freesound/ex-501",
+      "file": "sources/licences/A18_pick_page.html",
+      "sha256": "06c0cc9aa74bb26a31713f453035a67bca55a9a3b54974133b03fe86c93e20fd",
+      "at": "2026-12-06T11:32:46"
+     }
+    }
+   },
+   "backup": {
+    "key": "freesound:ex-502",
+    "source": "freesound",
+    "source_id": "ex-502",
+    "page_url": "https://example.com/freesound/ex-502",
+    "title": "sleeper coach rumble",
+    "creator": "rail_sounds",
+    "creator_url": "",
+    "licence": {
+     "name": "CC BY",
+     "url": "https://creativecommons.org/licenses/by/4.0/",
+     "ads_ok": true,
+     "credit": "required",
+     "group": "B",
+     "limits": "Credit the creator and link the licence wherever the ad is published."
+    },
+    "group": "B",
+    "credit_line": "\"sleeper coach rumble\" by rail_sounds (freesound), CC BY, https://creativecommons.org/licenses/by/4.0/",
+    "media": "audio",
+    "width": null,
+    "height": null,
+    "duration_s": 45,
+    "download_url": "https://example.com/freesound/ex-502/file",
+    "clip": null,
+    "context": null,
+    "score": 3,
+    "note": "45 s, lower rumble; CC BY, so the credit line must show.",
+    "scored_frame": "",
+    "file": "assets/originals/A18_backup_freesound_ex-502.wav",
+    "bytes": 29,
+    "sha256": "6f790bb758d5e4a981235cff18a2a29296c01be34966284c5bd183c187589884",
+    "downloaded_at": "2026-12-06T11:32:46",
+    "match": {
+     "ok": true,
+     "how": "no scored frame (audio or kit): same source id"
+    },
+    "snapshot": {
+     "licence": {
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "file": "sources/licences/A18_backup_licence.html",
+      "sha256": "d975d590de2c5344a3db39b228772be94b9a23f6016cae8fc1d75a36e6d5a367",
+      "at": "2026-12-06T11:32:46"
+     },
+     "page": {
+      "url": "https://example.com/freesound/ex-502",
+      "file": "sources/licences/A18_backup_page.html",
+      "sha256": "cf8be0ec254c1f63955343d1c5e582bcf634cfc123024ad7a6929373425fc188",
+      "at": "2026-12-06T11:32:46"
+     }
+    }
+   },
+   "backup_note": "",
+   "why": "Long CC0 bed without voices; ex-502 is CC BY (credit line ready).",
+   "at": "2026-12-06T11:32:46"
+  },
+  "A06": {
+   "status": "picked",
+   "pick": {
+    "key": "kit:K02",
+    "source": "kit",
+    "source_id": "K02",
+    "page_url": "https://example.com/tapri-flask",
+    "title": "Tapri flask 750 ml, steel with terracotta cap, front view, white background",
+    "creator": "Garam Bottle Co. (made-up example brand)",
+    "licence": {
+     "name": "Brand kit",
+     "url": "https://example.com/tapri-flask",
+     "ads_ok": true,
+     "credit": "none",
+     "group": "kit",
+     "limits": "test only, needs brand approval"
+    },
+    "group": "kit",
+    "credit_line": "Brand material: test only, needs brand approval",
+    "file": "kit/K02_flask_front.png",
+    "bytes": 157,
+    "sha256": "bea6abd9ed7ca4d1d7fedd4509a94553299dee107a72876da4c8844827e8ff09",
+    "downloaded_at": "2026-12-06T11:32:46",
+    "match": {
+     "ok": true,
+     "how": "brand kit file, hashed in place"
+    },
+    "snapshot": {
+     "page": {
+      "url": "https://example.com/tapri-flask",
+      "file": "sources/licences/kit_product_page.html",
+      "sha256": "6958c971905472373b24eab391f68e02790ef6627eceb648d30da0ef6f864f8c",
+      "at": "2026-12-06T11:32:46"
+     }
+    }
+   },
+   "backup": null,
+   "backup_note": "no second kit file of this type: the brand supplies one",
+   "why": "Exact asset: brand kit only",
+   "at": "2026-12-06T11:32:46"
+  },
+  "A13": {
+   "status": "picked",
+   "pick": {
+    "key": "kit:K02",
+    "source": "kit",
+    "source_id": "K02",
+    "page_url": "https://example.com/tapri-flask",
+    "title": "Tapri flask 750 ml, steel with terracotta cap, front view, white background",
+    "creator": "Garam Bottle Co. (made-up example brand)",
+    "licence": {
+     "name": "Brand kit",
+     "url": "https://example.com/tapri-flask",
+     "ads_ok": true,
+     "credit": "none",
+     "group": "kit",
+     "limits": "test only, needs brand approval"
+    },
+    "group": "kit",
+    "credit_line": "Brand material: test only, needs brand approval",
+    "file": "kit/K02_flask_front.png",
+    "bytes": 157,
+    "sha256": "bea6abd9ed7ca4d1d7fedd4509a94553299dee107a72876da4c8844827e8ff09",
+    "downloaded_at": "2026-12-06T11:32:46",
+    "match": {
+     "ok": true,
+     "how": "brand kit file, hashed in place"
+    },
+    "snapshot": {
+     "page": {
+      "url": "https://example.com/tapri-flask",
+      "file": "sources/licences/kit_product_page.html",
+      "sha256": "6958c971905472373b24eab391f68e02790ef6627eceb648d30da0ef6f864f8c",
+      "at": "2026-12-06T11:32:46"
+     }
+    }
+   },
+   "backup": null,
+   "backup_note": "no second kit file of this type: the brand supplies one",
+   "why": "Exact asset: brand kit only",
+   "at": "2026-12-06T11:32:46"
+  },
+  "A14": {
+   "status": "picked",
+   "pick": {
+    "key": "kit:K02",
+    "source": "kit",
+    "source_id": "K02",
+    "page_url": "https://example.com/tapri-flask",
+    "title": "Tapri flask 750 ml, steel with terracotta cap, front view, white background",
+    "creator": "Garam Bottle Co. (made-up example brand)",
+    "licence": {
+     "name": "Brand kit",
+     "url": "https://example.com/tapri-flask",
+     "ads_ok": true,
+     "credit": "none",
+     "group": "kit",
+     "limits": "test only, needs brand approval"
+    },
+    "group": "kit",
+    "credit_line": "Brand material: test only, needs brand approval",
+    "file": "kit/K02_flask_front.png",
+    "bytes": 157,
+    "sha256": "bea6abd9ed7ca4d1d7fedd4509a94553299dee107a72876da4c8844827e8ff09",
+    "downloaded_at": "2026-12-06T11:32:46",
+    "match": {
+     "ok": true,
+     "how": "brand kit file, hashed in place"
+    },
+    "snapshot": {
+     "page": {
+      "url": "https://example.com/tapri-flask",
+      "file": "sources/licences/kit_product_page.html",
+      "sha256": "6958c971905472373b24eab391f68e02790ef6627eceb648d30da0ef6f864f8c",
+      "at": "2026-12-06T11:32:46"
+     }
+    }
+   },
+   "backup": null,
+   "backup_note": "no second kit file of this type: the brand supplies one",
+   "why": "Exact asset: brand kit only",
+   "at": "2026-12-06T11:32:46"
+  },
+  "A15": {
+   "status": "picked",
+   "pick": {
+    "key": "kit:K01",
+    "source": "kit",
+    "source_id": "K01",
+    "page_url": "https://example.com/press",
+    "title": "Garam Bottle wordmark, terracotta on transparent",
+    "creator": "Garam Bottle Co. (made-up example brand)",
+    "licence": {
+     "name": "Brand kit",
+     "url": "https://example.com/press",
+     "ads_ok": true,
+     "credit": "none",
+     "group": "kit",
+     "limits": "test only, needs brand approval"
+    },
+    "group": "kit",
+    "credit_line": "Brand material: test only, needs brand approval",
+    "file": "kit/K01_logo.png",
+    "bytes": 157,
+    "sha256": "bea6abd9ed7ca4d1d7fedd4509a94553299dee107a72876da4c8844827e8ff09",
+    "downloaded_at": "2026-12-06T11:32:46",
+    "match": {
+     "ok": true,
+     "how": "brand kit file, hashed in place"
+    },
+    "snapshot": {
+     "page": {
+      "url": "https://example.com/tapri-flask",
+      "file": "sources/licences/kit_product_page.html",
+      "sha256": "6958c971905472373b24eab391f68e02790ef6627eceb648d30da0ef6f864f8c",
+      "at": "2026-12-06T11:32:46"
+     }
+    }
+   },
+   "backup": null,
+   "backup_note": "no second kit file of this type: the brand supplies one",
+   "why": "Exact asset: brand kit only",
+   "at": "2026-12-06T11:32:46"
+  }
+ },
+ "review": {
+  "verdict": "ready",
+  "at": "2026-12-06T11:30",
+  "notes": [
+   "A04: trim the backup before 0:06 if it is used (the man looks into the lens) - Editor & sound, Part 3.",
+   "A08: composite K03 over the unbranded flask from 0:02; keep the steam layer on top - Treatment & AI-fill artist, Part 3.",
+   "A18: the pick is CC0; if the backup is used, its credit line goes in the caption."
+  ]
+ },
+ "split": {
+  "stock": 10.0,
+  "brand kit": 6.5,
+  "made in edit": 3.5,
+  "AI": 0.0
+ }
+}

@@ -27,4 +27,6 @@
 | Openverse, Wikimedia Commons, NASA, Internet Archive, The Met, Art Institute of Chicago, Poly Haven, ambientCG | APIs without a key |
 | Pexels (new API keys paused since late 2026), Mixkit, the other browser-only sites | Browser (Playwright MCP, `browser1`-`browser4`): a few searches per asset, one pick downloaded at a time, licence page recorded. Never bulk or systematic collection: Pexels and Mixkit terms forbid robots for mass collection. |
 
-The Pexels MCP stays in `tools/mcp/` and is switched on automatically when a `PEXELS_API_KEY` is in `.env`. Before client work, check whether Pinaka has a Pexels key.
+Pexels: browser route; the Pexels MCP (`tools/mcp/`) switches on when a key is added to `.env`.
+
+Part 2 licence rules, automatic rejects and credit lines: `licences.md`.

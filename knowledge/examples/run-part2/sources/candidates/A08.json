@@ -1,0 +1,140 @@
+{
+ "asset": "A08",
+ "media": "video",
+ "searched": [
+  {
+   "source": "pixabay",
+   "query": "pouring tea",
+   "total": 90,
+   "kept": 4,
+   "by": "api"
+  },
+  {
+   "source": "pixabay",
+   "query": "steel flask",
+   "total": 14,
+   "kept": 2,
+   "by": "api"
+  },
+  {
+   "source": "pixabay",
+   "query": "hot tea",
+   "total": 200,
+   "kept": 3,
+   "by": "api"
+  },
+  {
+   "source": "pexels",
+   "query": "flask pouring tea",
+   "total": 30,
+   "kept": 2,
+   "by": "browser"
+  }
+ ],
+ "candidates": [
+  {
+   "source": "pixabay",
+   "source_id": "ex-401",
+   "media_type": "video",
+   "title": "tea poured from steel flask into cup at sunset",
+   "tags": [
+    "tea",
+    "flask",
+    "steam"
+   ],
+   "page_url": "https://example.com/pixabay/ex-401",
+   "creator": "golden_hour",
+   "creator_url": "",
+   "duration_s": 10,
+   "width": 1920,
+   "height": 1080,
+   "fps": 25,
+   "orientation": "landscape",
+   "preview_url": "",
+   "download_url": "https://example.com/pixabay/ex-401/file",
+   "files": [],
+   "licence": {
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "ads_ok": true,
+    "credit": "optional",
+    "group": "A",
+    "limits": "No implied endorsement by people shown; do not sell unaltered copies; check trademarks, logos and recognisable people."
+   },
+   "key": "pixabay:ex-401",
+   "query": "steel flask",
+   "found_by": "api",
+   "thumb": ""
+  },
+  {
+   "source": "pixabay",
+   "source_id": "ex-402",
+   "media_type": "video",
+   "title": "steaming tea from vacuum flask",
+   "tags": [
+    "tea",
+    "flask"
+   ],
+   "page_url": "https://example.com/pixabay/ex-402",
+   "creator": "outdoorbrew",
+   "creator_url": "",
+   "duration_s": 15,
+   "width": 3840,
+   "height": 2160,
+   "fps": 25,
+   "orientation": "landscape",
+   "preview_url": "",
+   "download_url": "https://example.com/pixabay/ex-402/file",
+   "files": [],
+   "licence": {
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "ads_ok": true,
+    "credit": "optional",
+    "group": "A",
+    "limits": "No implied endorsement by people shown; do not sell unaltered copies; check trademarks, logos and recognisable people."
+   },
+   "key": "pixabay:ex-402",
+   "query": "steel flask",
+   "found_by": "api",
+   "thumb": ""
+  },
+  {
+   "source": "pexels",
+   "source_id": "ex-404",
+   "media_type": "video",
+   "title": "pouring hot tea from a flask on a train",
+   "tags": [
+    "tea"
+   ],
+   "page_url": "https://example.com/pexels/ex-404",
+   "creator": "Ira V",
+   "creator_url": "",
+   "duration_s": 9,
+   "width": 1080,
+   "height": 1920,
+   "fps": 25,
+   "orientation": "portrait",
+   "preview_url": "",
+   "download_url": "https://example.com/pexels/ex-404/file",
+   "files": [],
+   "licence": {
+    "name": "Pexels License",
+    "url": "https://www.pexels.com/license/",
+    "ads_ok": true,
+    "credit": "optional",
+    "group": "A",
+    "limits": "No implied endorsement by people shown; trademarks and logos not in focus."
+   },
+   "key": "pexels:ex-404",
+   "query": "flask pouring tea",
+   "found_by": "browser",
+   "thumb": "sources/thumbs/A08/pexels_ex-404.png"
+  }
+ ],
+ "dropped": {
+  "no tag match": 31,
+  "avoid word: plastic": 1
+ },
+ "updated_at": "2026-12-06T10:20:00"
+}

@@ -1,0 +1,138 @@
+{
+ "asset": "A07",
+ "media": "photo",
+ "searched": [
+  {
+   "source": "pixabay",
+   "query": "train table",
+   "total": 22,
+   "kept": 1,
+   "by": "api"
+  },
+  {
+   "source": "unsplash",
+   "query": "train table",
+   "total": 48,
+   "kept": 2,
+   "by": "api"
+  },
+  {
+   "source": "unsplash",
+   "query": "train interior",
+   "total": 160,
+   "kept": 2,
+   "by": "api"
+  },
+  {
+   "source": "unsplash",
+   "query": "indian train table",
+   "total": 12,
+   "kept": 1,
+   "by": "api"
+  }
+ ],
+ "candidates": [
+  {
+   "source": "unsplash",
+   "source_id": "ex-301",
+   "media_type": "photo",
+   "title": "empty table by a train window, afternoon light",
+   "tags": [
+    "train"
+   ],
+   "page_url": "https://example.com/unsplash/ex-301",
+   "creator": "Sana M",
+   "creator_url": "",
+   "duration_s": null,
+   "width": 3000,
+   "height": 4500,
+   "fps": null,
+   "orientation": "portrait",
+   "preview_url": "",
+   "download_url": "https://example.com/unsplash/ex-301/file",
+   "files": [],
+   "licence": {
+    "name": "Unsplash License",
+    "url": "https://unsplash.com/license",
+    "ads_ok": true,
+    "credit": "optional",
+    "group": "A",
+    "limits": "No implied endorsement by people shown; do not sell unaltered copies."
+   },
+   "key": "unsplash:ex-301",
+   "query": "train table",
+   "found_by": "api",
+   "thumb": ""
+  },
+  {
+   "source": "unsplash",
+   "source_id": "ex-302",
+   "media_type": "photo",
+   "title": "sleeper coach interior with window seat",
+   "tags": [
+    "train",
+    "interior"
+   ],
+   "page_url": "https://example.com/unsplash/ex-302",
+   "creator": "Dev P",
+   "creator_url": "",
+   "duration_s": null,
+   "width": 2800,
+   "height": 4200,
+   "fps": null,
+   "orientation": "portrait",
+   "preview_url": "",
+   "download_url": "https://example.com/unsplash/ex-302/file",
+   "files": [],
+   "licence": {
+    "name": "Unsplash License",
+    "url": "https://unsplash.com/license",
+    "ads_ok": true,
+    "credit": "optional",
+    "group": "A",
+    "limits": "No implied endorsement by people shown; do not sell unaltered copies."
+   },
+   "key": "unsplash:ex-302",
+   "query": "train interior",
+   "found_by": "api",
+   "thumb": ""
+  },
+  {
+   "source": "pixabay",
+   "source_id": "ex-303",
+   "media_type": "photo",
+   "title": "train compartment table",
+   "tags": [
+    "train",
+    "table"
+   ],
+   "page_url": "https://example.com/pixabay/ex-303",
+   "creator": "rail_pics",
+   "creator_url": "",
+   "duration_s": null,
+   "width": 1280,
+   "height": 1920,
+   "fps": null,
+   "orientation": "portrait",
+   "preview_url": "",
+   "download_url": "https://example.com/pixabay/ex-303/file",
+   "files": [],
+   "licence": {
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "ads_ok": true,
+    "credit": "optional",
+    "group": "A",
+    "limits": "No implied endorsement by people shown; do not sell unaltered copies; check trademarks, logos and recognisable people."
+   },
+   "key": "pixabay:ex-303",
+   "query": "train table",
+   "found_by": "api",
+   "thumb": ""
+  }
+ ],
+ "dropped": {
+  "no tag match": 31
+ },
+ "updated_at": "2026-12-06T10:20:00"
+}

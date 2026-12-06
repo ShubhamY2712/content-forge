@@ -12,4 +12,14 @@ A complete Part 1 run for **Garam Bottle Co.**, a brand invented for this exampl
 | `run/plan.md` | render_plan.py | the Approval 1 document |
 | `radar-run/` | (stub) | the two Content Radar files the example refers to |
 
-`tests/test_example.py` checks that this example always passes `tools/validate.py`, so it stays in step with the rules.
+**Part 2** of the same run is in `run-part2/` (laid over `run/`; media files are not shipped):
+
+| File | Written by | Look at |
+|---|---|---|
+| `run-part2/sources/candidates/*.json` | Sourcers | short queries, Indian-context variants, Pexels searched in the browser and recorded even when thin |
+| `run-part2/rights.json` | Rights & scoring | rejects with reasons (low resolution, avoid words, a watermark and a competitor's flask found on the frames), CC BY credit line |
+| `run-part2/sources/scores.json` | Rights & scoring | CLIP rank, 5 frames per top candidate, a verdict note someone else could check |
+| `run-part2/sources.json` | Rights & scoring, Sourcers, Producer | pick + backup per asset with a reason, hashes, licence snapshots, the Producer's notes for Part 3 |
+| `run-part2/sources.md`, `run-part2/plan.md` | render_sources.py | the Approval 2 document and the plan with its sources and seconds by source |
+
+`tests/test_example.py` checks that both parts always pass `tools/validate.py`, so the example stays in step with the rules.

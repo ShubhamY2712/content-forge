@@ -1,0 +1,28 @@
+{
+ "run": "garambottle-example",
+ "radar_run": "knowledge/examples/radar-run",
+ "idea_number": 1,
+ "settings": {
+  "model_profile": "A",
+  "master_format": "9:16",
+  "voice_language": "English",
+  "level": "full",
+  "run_type": "test",
+  "budget_inr": 0
+ },
+ "part": 2,
+ "step": "sources-review",
+ "status": "awaiting_approval_2",
+ "plan_version": 1,
+ "approvals": [
+  {
+   "part": 1,
+   "plan_version": 1,
+   "verdict": "approved",
+   "at": "2026-12-05T11:30"
+  }
+ ],
+ "started_at": "2026-12-05T10:00",
+ "updated_at": "2026-12-06T11:35",
+ "downloads_ok_at": "2026-12-06T11:05:00"
+}
