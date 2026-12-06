@@ -21,6 +21,11 @@
     "preview_url": {"type": "string"},
     "download_url": {"type": "string"},
     "files": {"type": "array", "items": {"type": "object"}},
+    "key": {"type": "string", "pattern": "^[a-z0-9-]+:.+$", "description": "<source>:<source_id>, set by source_search.py"},
+    "query": {"type": "string", "description": "The query that found it"},
+    "found_by": {"enum": ["api", "browser"]},
+    "thumb": {"type": "string", "description": "Browser results: screenshot in the run folder"},
+    "note": {"type": "string", "description": "Browser results: what the Sourcer saw on the page"},
     "licence": {
       "type": "object",
       "required": ["name", "url", "ads_ok", "credit"],
@@ -29,7 +34,7 @@
         "url": {"type": "string"},
         "ads_ok": {"type": "boolean"},
         "credit": {"enum": ["none", "optional", "required", "n/a"]},
-        "group": {"enum": ["A", "B", "C"]},
+        "group": {"enum": ["A", "B", "C", "kit"]},
         "limits": {"type": "string"}
       }
     }

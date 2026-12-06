@@ -1,0 +1,122 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "rights",
+ "description": "Rights check of every candidate and brand-kit file (rights-check skill, tools/rights.py; frame rejects from score.py judge).",
+ "type": "object",
+ "properties": {
+  "client": {
+   "type": "string"
+  },
+  "category": {
+   "type": "string"
+  },
+  "competitors": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "checked_at": {
+   "type": "string"
+  },
+  "assets": {
+   "type": "object",
+   "propertyNames": {
+    "pattern": "^A[0-9]{2}$"
+   },
+   "additionalProperties": {
+    "type": "object",
+    "additionalProperties": {
+     "type": "object",
+     "properties": {
+      "verdict": {
+       "enum": [
+        "pass",
+        "reject"
+       ]
+      },
+      "reasons": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "flags": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "group": {
+       "enum": [
+        "A",
+        "B",
+        "C",
+        "kit",
+        null
+       ]
+      },
+      "licence": {
+       "type": "object",
+       "properties": {
+        "name": {
+         "type": "string"
+        },
+        "url": {
+         "type": "string"
+        },
+        "ads_ok": {
+         "type": "boolean"
+        },
+        "credit": {
+         "enum": [
+          "none",
+          "optional",
+          "required",
+          "n/a"
+         ]
+        },
+        "group": {
+         "enum": [
+          "A",
+          "B",
+          "C",
+          "kit"
+         ]
+        },
+        "limits": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "name",
+        "url",
+        "ads_ok",
+        "credit"
+       ]
+      },
+      "credit_line": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "verdict",
+      "reasons",
+      "flags",
+      "licence",
+      "credit_line"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ },
+ "required": [
+  "client",
+  "category",
+  "competitors",
+  "checked_at",
+  "assets"
+ ],
+ "additionalProperties": false
+}

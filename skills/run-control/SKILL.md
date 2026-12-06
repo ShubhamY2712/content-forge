@@ -1,6 +1,6 @@
 ---
 name: run-control
-description: Start, steer, stop and resume a Content Forge run as the Executive Producer - setup check, pick the Content Radar run and idea, ask the run settings, keep state.json and log.md, hand each step to its owner, run Approval 1 and resume after any stop. Use at the start of every run, after every step, and whenever the user says "Resume runs/<folder>".
+description: Start, steer, stop and resume a Content Forge run as the Executive Producer - setup check, pick the Content Radar run and idea, ask the run settings, keep state.json and log.md, hand each step to its owner (Part 1 one at a time, Part 2 up to 4 Sourcers at once), ask once before downloads, route Part 2 gaps back to Part 1, run Approvals 1 and 2 and resume after any stop. Use at the start of every run, after every step, and whenever the user says "Resume runs/<folder>".
 ---
 
 # Run control (Executive Producer)
@@ -54,24 +54,59 @@ For each step: start the owner with one complete prompt (the template is in `age
 When validate prints `resume from: done (Approval 1)`:
 
 1. Set `status: "awaiting_approval_1"`.
-2. Tell the user, briefly: concept and hook; shot list with timings; seconds by route (from plan.md); every weak or none probe and every Lite gap; the paths of `plan.md` and `storyboard/board.jpg`; and the question "Approve the plan, or what should change?"
+2. Tell the user, briefly: concept and hook; shot list with timings; seconds by route (from plan.md); every weak or none probe and every Lite gap; the report to open first, `report_plan.html` (the whole plan with the storyboard, one file), then the paths of `plan.md` and `storyboard/board.jpg`; and the question "Approve the plan, or what should change?"
 3. Stop. Do nothing else until the user answers.
 
 On the answer:
-- **Approved:** append `{part: 1, plan_version, verdict: "approved", at}` to `approvals`, set `status: "approved_1"`, log it. Part 2 (Source) starts here once it is built; until then, say Part 1 is complete and stop.
+- **Approved:** append `{part: 1, plan_version, verdict: "approved", at}` to `approvals`, set `status: "approved_1"`, `part: 2`, log it, and start Part 2 (section 4).
 - **Changes:** append the approval with `verdict: "changes"` and the user's words in `notes`; add 1 to `plan_version` and to `plan.version`; route the changes as in a review send-back; come back to Approval 1.
 
-## 4. Resume
+## 4. Run Part 2 (Source), step by step
 
-On `Resume runs/<folder>` (or a run folder name): read `state.json` and `log.md`, run `py tools/validate.py <run>`, say in one line where the run is, and continue from the step validate names. If `status` is `awaiting_approval_1`, show the Approval 1 message again instead. The user may switch the model profile on resume: update `settings.model_profile` and apply it as in 1.7.
+Leader: the Producer. Nothing is spent on a test run. The plan is not changed in Part 2 except by Part 1's owners when a gap is sent back.
 
-## 5. Skill test-set runs
+| Order | Step (skill) | Owner | Done when |
+|---|---|---|---|
+| 0 | facts recheck | you | every `plan.facts` source page still says the fact word for word; `checked_on` updated; changes go to the Creative Director |
+| 8 | source-search (search round) | Sourcer, one per stock asset, up to 4 at once | validate: source-search OK |
+| 9 | rights-check | Rights & scoring | validate: rights-check OK |
+| 10 | score-pick | Rights & scoring | validate: score-pick OK (gaps allowed here) |
+| | **download question** | you, to the user | user's yes in `state.downloads_ok_at` |
+| 8b | source-search (download round) | Sourcer, one per asset, up to 4 at once | validate: download OK |
+| 11 | sources-review | Producer | validate: `resume from: done (Approval 2)` |
 
-When the user starts a run "for the test set" (`evaluation/cases.json`), use the case's Radar run, idea, length and settings without asking, stop at Approval 1, and tell the user to run `py tools/scorecard.py <run folders> --save` once all cases are done (`evaluation/README.md`).
+1. **Facts recheck** (before any search; Part 2 can take a day): open each fact's `source_url` and check the wording is still there. Unchanged: set `checked_on` to today (the one field you write in plan.json), then `py tools/render_plan.py <run>` so plan.md stays fresh. Changed or gone: stop and send it to the Creative Director (the script and end card depend on it).
+2. **Sourcers in parallel.** One Sourcer per stock-route asset, at most 4 at a time, each with its own browser slot: `browser1` to `browser4`. The prompt names the asset and the slot ("Asset: A04. Browser: browser2. Round: search."). Start the next asset when one hands back. Assets with media `audio` or `music` need no Pexels browser; give them the remaining slots.
+3. **Rights & scoring** runs once all Sourcers of the round are back: rights-check, then score-pick. Its flags to resolve (an unknown size, a missing screenshot) go to the Sourcer of that asset, then rights-check runs again.
+4. **The download question, asked once.** Run `py tools/download.py plan <run>` and send the user one message: the files to download by source and their count, the browser-only items listed separately, and "Download these <n> files? Nothing else is downloaded." On yes, write `downloads_ok_at` (system clock) in `state.json` and log it; then start the download round (same parallel rule). On no or changes, log the answer and ask what to change.
+5. **Gaps** (from score-pick, or the Producer's review): a gap is never fixed inside Part 2. Send it to the Creative Director with the reason and proposal: the Shot planner rewrites the shot or moves a Mood asset to the AI route; the Creative Director reviews the change (plan-review gate 2 on the changed shots only); `plan_version` and `plan.version` go up by 1; write one line per change in `sources.json.plan_changes`; then the changed asset goes through source-search → rights-check → score-pick again. A Demo asset is never moved to AI. If the change alters what the ad says or shows beyond that shot, ask the user before it goes ahead.
+6. **Producer review send-backs** go to their owner (Sourcer or Rights & scoring), at most two rounds, then ask the user.
+
+## 5. Approval 2
+
+When validate prints `resume from: done (Approval 2)`:
+
+1. Set `status: "awaiting_approval_2"`.
+2. Tell the user, briefly: the pick and backup per asset (one line each with source and licence), seconds by source (stock / brand kit / made in edit / AI, from `sources.md`), every Group B credit line, every plan change made for a gap, anything the Producer flagged, the report to open first, `report_sources.html` (every pick and backup with its frames and links, every candidate found, the rights record), then the paths of `sources.md` and `plan.md` and the folder `assets/originals/`, and the question "Approve the sources, or what should change?"
+3. Stop. Do nothing else until the user answers.
+
+On the answer:
+- **Approved:** append `{part: 2, plan_version, verdict: "approved", at}`, set `status: "approved_2"`, run `py tools/rights.py log-usage <run>` (adds every pick and backup to the usage log for the clash check), log it. Part 3 (Produce) starts here once it is built; until then, say Part 2 is complete and stop.
+- **Changes:** append the approval with `verdict: "changes"` and the user's words in `notes`; route each change to its owner (a different pick: Rights & scoring; more searching: Sourcer; a shot change: Part 1 as in 4.5); come back to Approval 2.
+
+## 6. Resume
+
+On `Resume runs/<folder>` (or a run folder name): read `state.json` and `log.md`, run `py tools/validate.py <run>`, say in one line where the run is, and continue from the step validate names. If `status` is `awaiting_approval_1` or `awaiting_approval_2`, show that approval message again instead. If validate stops at `download` with "the user's yes", ask the download question (4.4). The user may switch the model profile on resume: update `settings.model_profile` and apply it as in 1.7.
+
+## 7. Skill test-set runs
+
+When the user starts a run "for the test set" (`evaluation/cases.json`), use the case's Radar run, idea, length and settings without asking, stop at Approval 1 (the test set covers Part 1), and tell the user to run `py tools/scorecard.py <run folders> --save` once all cases are done (`evaluation/README.md`).
 
 ## Mistakes to avoid
 
 - Asking questions one at a time across several messages.
 - Moving on before validate says OK for the step.
 - Answering a worker's question for the user, or editing a worker's file yourself.
-- Continuing past Approval 1 without an explicit approval.
+- Continuing past Approval 1 or Approval 2 without an explicit approval.
+- Downloading anything before the user's yes, or asking the download question more than once.
+- Fixing a gap inside Part 2 (a new query is fine; a new shot is a Part 1 change).

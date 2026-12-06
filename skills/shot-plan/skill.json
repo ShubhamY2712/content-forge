@@ -1,6 +1,6 @@
 {
  "name": "shot-plan",
- "version": "1.1.1",
+ "version": "1.1.2",
  "part": 1,
  "order": 4,
  "used_by": "shot-planner",

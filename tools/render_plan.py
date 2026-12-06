@@ -4,7 +4,8 @@ storyboard/board.jpg from the existing frames so its version and route labels ma
   python tools/render_plan.py <run folder>
 
 Sections: concept and hooks, script, shot summary, direction per shot, shot x layer x asset, assets to source,
-facts, placements, seconds by route, changes after the stock probe, review, storyboard board.
+facts, placements, seconds by route, sources after Part 2 (when sourced), changes after the stock probe, review,
+storyboard board.
 """
 import json, sys
 from pathlib import Path
@@ -110,6 +111,16 @@ def render(run):
         L += ["**Gaps on Lite** (no local AI on this machine):", ""]
         L += [f"- {a['id']} ({a['shot']}): {a['description']}, needs {a['route']}" for a in ai] + [""]
 
+    if plan.get("split"):
+        L += ["## Sources (Part 2)", "", "Seconds of the video by where they come from now:", ""]
+        L += table(["Source", "Seconds", "Share"], [[k, f"{v:g}", f"{100 * v / plan['length_s']:.0f}%"]
+                                                    for k, v in plan["split"].items() if v])
+        src = [a for a in rows if a.get("sourced")]
+        L += table(["Asset", "Shot", "Result", "Pick", "Backup", "Licence", "Credit line"],
+                   [[a["id"], a["shot"], a["sourced"]["status"], (a["sourced"]["pick"] or {}).get("file", ""),
+                     (a["sourced"]["backup"] or {}).get("file", ""), (a["sourced"]["pick"] or {}).get("licence", ""),
+                     (a["sourced"]["pick"] or {}).get("credit_line", "")] for a in src])
+        L += ["Full detail: sources.md.", ""]
     if plan.get("rewrites"):
         L += ["## Changes after the stock probe", ""]
         L += [f"- {r.get('shot') or r.get('asset') or ''} {r['change']}: {r['reason']}".strip() for r in plan["rewrites"]] + [""]
@@ -125,6 +136,9 @@ def render(run):
     if (run / "storyboard" / "board.jpg").exists():
         L += ["## Storyboard", "", "![Storyboard](storyboard/board.jpg)", ""]
     (run / "plan.md").write_text("\n".join(L), encoding="utf-8")
+    if (run / "concept.json").exists():  # the human-readable report for Approval 1, kept in step with plan.md
+        import render_report
+        render_report.plan_report(run)
     return run / "plan.md"
 
 

@@ -88,6 +88,7 @@ def write(run, data):
         (run / f"{name}.json").write_text(json.dumps(d))
     time.sleep(0.01)
     (run / "plan.md").write_text("# plan")
+    (run / "report_plan.html").write_text("<html></html>")
 
 
 @pytest.fixture

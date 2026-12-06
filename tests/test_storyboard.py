@@ -33,6 +33,7 @@ def test_reference_board_then_validate(tmp_path, monkeypatch, capsys):
     assert Image.open(run / "storyboard" / "SH01.png").size == (768, 1344)
     assert (run / "storyboard" / "board.jpg").exists()
     (run / "plan.md").touch()
+    (run / "report_plan.html").touch()
     assert validate.main(run) == 0, capsys.readouterr().out
 
 

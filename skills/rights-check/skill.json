@@ -1,0 +1,36 @@
+{
+ "name": "rights-check",
+ "version": "1.0.0",
+ "part": 2,
+ "order": 9,
+ "used_by": "rights-scoring",
+ "depends_on": [
+  "source-search"
+ ],
+ "inputs": [
+  "sources/candidates/*.json",
+  "plan.json",
+  "brief.json",
+  "Content Radar brief.json and competitors.json",
+  "usage_log.csv"
+ ],
+ "outputs": [
+  "rights.json"
+ ],
+ "schemas": [
+  "rights.schema.json"
+ ],
+ "knowledge": [
+  "licences.md",
+  "sources.md"
+ ],
+ "tools": [
+  "tools/rights.py",
+  "tools/validate.py"
+ ],
+ "permissions": [
+  "internet_read",
+  "file_write_run"
+ ],
+ "human_approval": false
+}

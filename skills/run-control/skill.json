@@ -1,6 +1,6 @@
 {
  "name": "run-control",
- "version": "1.1.1",
+ "version": "1.2.1",
  "part": "all",
  "order": 0,
  "used_by": "executive-producer",
@@ -17,14 +17,18 @@
   "state.schema.json"
  ],
  "knowledge": [
-  "examples/README.md"
+  "examples/README.md",
+  "licences.md"
  ],
  "tools": [
   "tools/validate.py",
   "tools/model_profile.py",
-  "tools/scorecard.py"
+  "tools/scorecard.py",
+  "tools/download.py",
+  "tools/rights.py"
  ],
  "permissions": [
+  "internet_read",
   "file_write_run"
  ],
  "human_approval": true

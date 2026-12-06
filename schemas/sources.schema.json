@@ -1,0 +1,505 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "sources",
+ "description": "Best pick and one backup per stock and brand-kit asset, with download, hash and licence snapshot (score-pick, source-search downloads, sources-review).",
+ "type": "object",
+ "properties": {
+  "assets": {
+   "type": "object",
+   "propertyNames": {
+    "pattern": "^A[0-9]{2}$"
+   },
+   "additionalProperties": {
+    "type": "object",
+    "properties": {
+     "status": {
+      "enum": [
+       "picked",
+       "gap"
+      ]
+     },
+     "pick": {
+      "type": [
+       "object",
+       "null"
+      ],
+      "properties": {
+       "key": {
+        "type": "string"
+       },
+       "source": {
+        "type": "string"
+       },
+       "source_id": {
+        "type": "string"
+       },
+       "page_url": {
+        "type": "string"
+       },
+       "title": {
+        "type": "string"
+       },
+       "creator": {
+        "type": "string"
+       },
+       "creator_url": {
+        "type": "string"
+       },
+       "licence": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "url": {
+          "type": "string"
+         },
+         "ads_ok": {
+          "type": "boolean"
+         },
+         "credit": {
+          "enum": [
+           "none",
+           "optional",
+           "required",
+           "n/a"
+          ]
+         },
+         "group": {
+          "enum": [
+           "A",
+           "B",
+           "C",
+           "kit"
+          ]
+         },
+         "limits": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "name",
+         "url",
+         "ads_ok",
+         "credit"
+        ]
+       },
+       "group": {
+        "enum": [
+         "A",
+         "B",
+         "kit"
+        ]
+       },
+       "credit_line": {
+        "type": "string"
+       },
+       "media": {
+        "type": "string"
+       },
+       "width": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "height": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "duration_s": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "download_url": {
+        "type": "string"
+       },
+       "track_url": {
+        "type": "string"
+       },
+       "clip": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "context": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "score": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 5
+       },
+       "note": {
+        "type": "string"
+       },
+       "scored_frame": {
+        "type": "string"
+       },
+       "file": {
+        "type": "string"
+       },
+       "bytes": {
+        "type": "integer"
+       },
+       "sha256": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+       },
+       "downloaded_at": {
+        "type": "string"
+       },
+       "match": {
+        "type": "object",
+        "properties": {
+         "ok": {
+          "type": "boolean"
+         },
+         "how": {
+          "type": "string"
+         },
+         "distance": {
+          "type": "integer"
+         }
+        },
+        "required": [
+         "ok",
+         "how"
+        ],
+        "additionalProperties": false
+       },
+       "snapshot": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "object",
+         "properties": {
+          "url": {
+           "type": "string"
+          },
+          "file": {
+           "type": "string"
+          },
+          "sha256": {
+           "type": "string",
+           "pattern": "^[0-9a-f]{64}$"
+          },
+          "at": {
+           "type": "string"
+          },
+          "error": {
+           "type": "string"
+          },
+          "note": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "url"
+         ],
+         "additionalProperties": false
+        }
+       }
+      },
+      "required": [
+       "key",
+       "source",
+       "source_id",
+       "page_url",
+       "licence",
+       "group",
+       "credit_line"
+      ],
+      "additionalProperties": false
+     },
+     "backup": {
+      "type": [
+       "object",
+       "null"
+      ],
+      "properties": {
+       "key": {
+        "type": "string"
+       },
+       "source": {
+        "type": "string"
+       },
+       "source_id": {
+        "type": "string"
+       },
+       "page_url": {
+        "type": "string"
+       },
+       "title": {
+        "type": "string"
+       },
+       "creator": {
+        "type": "string"
+       },
+       "creator_url": {
+        "type": "string"
+       },
+       "licence": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "url": {
+          "type": "string"
+         },
+         "ads_ok": {
+          "type": "boolean"
+         },
+         "credit": {
+          "enum": [
+           "none",
+           "optional",
+           "required",
+           "n/a"
+          ]
+         },
+         "group": {
+          "enum": [
+           "A",
+           "B",
+           "C",
+           "kit"
+          ]
+         },
+         "limits": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "name",
+         "url",
+         "ads_ok",
+         "credit"
+        ]
+       },
+       "group": {
+        "enum": [
+         "A",
+         "B",
+         "kit"
+        ]
+       },
+       "credit_line": {
+        "type": "string"
+       },
+       "media": {
+        "type": "string"
+       },
+       "width": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "height": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "duration_s": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "download_url": {
+        "type": "string"
+       },
+       "track_url": {
+        "type": "string"
+       },
+       "clip": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "context": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "score": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 5
+       },
+       "note": {
+        "type": "string"
+       },
+       "scored_frame": {
+        "type": "string"
+       },
+       "file": {
+        "type": "string"
+       },
+       "bytes": {
+        "type": "integer"
+       },
+       "sha256": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+       },
+       "downloaded_at": {
+        "type": "string"
+       },
+       "match": {
+        "type": "object",
+        "properties": {
+         "ok": {
+          "type": "boolean"
+         },
+         "how": {
+          "type": "string"
+         },
+         "distance": {
+          "type": "integer"
+         }
+        },
+        "required": [
+         "ok",
+         "how"
+        ],
+        "additionalProperties": false
+       },
+       "snapshot": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "object",
+         "properties": {
+          "url": {
+           "type": "string"
+          },
+          "file": {
+           "type": "string"
+          },
+          "sha256": {
+           "type": "string",
+           "pattern": "^[0-9a-f]{64}$"
+          },
+          "at": {
+           "type": "string"
+          },
+          "error": {
+           "type": "string"
+          },
+          "note": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "url"
+         ],
+         "additionalProperties": false
+        }
+       }
+      },
+      "required": [
+       "key",
+       "source",
+       "source_id",
+       "page_url",
+       "licence",
+       "group",
+       "credit_line"
+      ],
+      "additionalProperties": false
+     },
+     "backup_note": {
+      "type": "string"
+     },
+     "why": {
+      "type": "string"
+     },
+     "gap": {
+      "type": "object",
+      "properties": {
+       "reason": {
+        "type": "string"
+       },
+       "proposal": {
+        "enum": [
+         "rewrite",
+         "AI route"
+        ]
+       }
+      },
+      "required": [
+       "reason",
+       "proposal"
+      ],
+      "additionalProperties": false
+     },
+     "at": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "status",
+     "pick",
+     "backup"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "split": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "number",
+    "minimum": 0
+   }
+  },
+  "plan_changes": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "description": "Changes Part 1 made after a Part 2 gap (Executive Producer writes them)"
+  },
+  "review": {
+   "type": "object",
+   "properties": {
+    "verdict": {
+     "enum": [
+      "ready",
+      "changes"
+     ]
+    },
+    "notes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "at": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "verdict",
+    "notes",
+    "at"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "required": [
+  "assets"
+ ],
+ "additionalProperties": false
+}

@@ -34,7 +34,7 @@ The document Part 2 sources from and Part 3 edits from. Someone who never saw th
    - `media`: video, photo, audio or music.
    - `queries`: 2-6 queries of 1-3 words each, from different angles ("local train", "train window", "india commute"). Pixabay matches any single word of a long query, so long queries return noise.
    - `tags`: words of which at least one must appear in a result's tags or title (the real filter).
-   - `avoid`: words that disqualify a result: competitor brand and product names (for audio brands e.g. "airpods"), "watermark", and anything in the brief's avoid list. Logos of brands that do not compete with the client need no avoid word.
+   - `avoid`: words that disqualify a result: competitor brand and product names (for audio brands e.g. "airpods"), "watermark", and anything in the brief's avoid list. Logos of brands that do not compete with the client need no avoid word. Never a format word ("portrait", "vertical", "landscape"): stock sites tag every clip with its format, so it rejects good clips; for faces write "headshot" or "close-up face".
    - `context`: the setting the shot needs, when it matters ("Indian city street, Indian people"). The probe ranks results in that setting first.
    - `orientation`: portrait for a 9:16 master, unless a landscape crop works ("any"). `min_duration_s`: shot length + 1 s for video.
 5. **Facts** (`facts`): copy `strategy.proof_points` in the same order (F01, F02 ...), wording unchanged, `source_url`, `checked_on` = today. Open each source again first; if the page no longer says it, drop the fact and tell the Executive Producer (the script may need a change).

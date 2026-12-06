@@ -1,15 +1,18 @@
-"""Check a Content Forge run folder (Part 1): which steps are done, and whether each file matches its schema
-and the plan rules in knowledge/truth_tags.md and knowledge/layer_roles.md.
+"""Check a Content Forge run folder: which steps are done, and whether each file matches its schema and the rules
+in knowledge/truth_tags.md, knowledge/layer_roles.md (Part 1) and knowledge/licences.md (Part 2).
 
   python tools/validate.py <run folder>                  whole run: one line per step and the step to resume from
   python tools/validate.py <run folder> <file in run>    one file: brief.json, strategy.json, concept.json,
                                                          plan.json or state.json
 
+Part 2 steps are checked once Approval 1 is given (state.status approved_1 or later, or running with part 2).
+
 Prints OK / MISSING / ERROR per step. Exit 1 if any error.
 """
-import json, sys
+import hashlib, json, sys
 from pathlib import Path
 from jsonschema import Draft202012Validator, FormatChecker
+from referencing import Registry, Resource
 
 ROOT = Path(__file__).resolve().parent.parent
 PARAMS = {p["id"]: p for p in json.loads((ROOT / "knowledge/radar/parameters.json").read_text(encoding="utf-8"))}
@@ -35,7 +38,9 @@ RUBRIC = ("hook", "story", "truth", "sourceability", "craft", "brand_fit")
 
 def schema_errors(data, name):
     schema = json.loads((ROOT / "schemas" / f"{name}.schema.json").read_text(encoding="utf-8"))
-    v = Draft202012Validator(schema, format_checker=FormatChecker())
+    reg = Registry().with_resources((p.name, Resource.from_contents(json.loads(p.read_text(encoding="utf-8"))))
+                                    for p in (ROOT / "schemas").glob("*.schema.json"))  # candidates -> candidate
+    v = Draft202012Validator(schema, format_checker=FormatChecker(), registry=reg)
     return [f"{'/'.join(map(str, e.path)) or '(root)'}: {e.message}" for e in v.iter_errors(data)]
 
 
@@ -171,6 +176,9 @@ def concept_errors(c, r):
     return errs
 
 
+FORMAT_WORDS = {"portrait", "landscape", "vertical", "horizontal", "square"}
+
+
 def plan_errors(p, r):
     errs = []
     shots = {s["id"]: s for s in p["shots"]}
@@ -255,6 +263,10 @@ def plan_errors(p, r):
                     errs.append(f"{w}: search queries must be 1-3 words (Pixabay matches any word): {long}")
                 if not a["search"]["tags"]:
                     errs.append(f"{w}: search brief needs tags to filter results")
+                fmt = sorted({x.lower() for x in a["search"]["avoid"]} & FORMAT_WORDS)
+                if fmt:
+                    errs.append(f"{w}: avoid words {fmt} are format tags on stock sites (every vertical clip carries them); "
+                                "use 'headshot' or 'close-up face' for faces")
         errs += ref_errors(a.get("radar_refs", []), r, w)
     return errs
 
@@ -300,12 +312,195 @@ def review_status(p, run):
         return [], ["plan.md (run tools/render_plan.py)"]
     if md.stat().st_mtime < (Path(run) / "plan.json").stat().st_mtime:
         errs.append("plan.md is older than plan.json: run tools/render_plan.py again")
+    rep = Path(run) / "report_plan.html"
+    if not rep.exists() or rep.stat().st_mtime < (Path(run) / "plan.json").stat().st_mtime:
+        errs.append("report_plan.html is missing or older than plan.json: run tools/render_plan.py again")
     sc = p["review"]["scores"]
     passed = min(sc.values()) >= 3 and sum(sc.values()) / len(sc) >= 3.8
     if p["review"]["verdict"] != "ready":
         errs.append("Creative Director asked for changes: " + "; ".join(p["review"]["notes"]))
     elif not passed:
         errs.append(f"review says ready but the scores miss the bar (every score 3+, average 3.8+): {sc}")
+    return errs, []
+
+
+# ---- Part 2 (Source) ------------------------------------------------------------------------------------------------
+PART2 = {"approved_1", "awaiting_approval_2", "approved_2"}
+MIN_FRAMES = 4
+
+
+def jload(path):
+    return json.loads(Path(path).read_text(encoding="utf-8-sig")) if Path(path).exists() else None
+
+
+def sha256(path):
+    h = hashlib.sha256()
+    with Path(path).open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def sourced_assets(p):
+    """Stock-route and brand-kit assets: the ones Part 2 picks a file for."""
+    return [a for a in p["assets"] if a["route"] in STOCK or (a["route"] == "brand kit" and a.get("kit_ref"))]
+
+
+def search_status(p, run):
+    errs, todo = [], []
+    for a in p["assets"]:
+        if a["route"] not in STOCK:
+            continue
+        f = Path(run) / "sources" / "candidates" / f"{a['id']}.json"
+        d = jload(f)
+        if d is None:
+            todo.append(a["id"]); continue
+        errs += [f"{a['id']} candidates: {e}" for e in schema_errors(d, "candidates")[:5]]
+        if errs:
+            continue
+        long = sorted({x["query"] for x in d["searched"] if not 1 <= len(x["query"].split()) <= 4})
+        if long:
+            errs.append(f"{a['id']}: queries must be short (1-3 words, 4 with 'indian'): {long}")
+        if a["search"]["media"] == "video" and not any(x["source"] == "pexels" for x in d["searched"]):
+            errs.append(f"{a['id']}: no Pexels search (browser, or the API when a key is set): Indian-context video is strongest there")
+        if "india" in a["search"].get("context", "").lower() and not any("india" in x["query"].lower() for x in d["searched"]):
+            errs.append(f"{a['id']}: the shot needs an Indian setting but no query says india/indian")
+        if not d["candidates"] and not any(x.get("by") == "browser" for x in d["searched"]):
+            errs.append(f"{a['id']}: no candidates and no browser search yet: try the browser sources before calling it a gap")
+    return errs, todo
+
+
+def rights_status(p, run):
+    r = jload(Path(run) / "rights.json")
+    if r is None:
+        return [], ["rights.json"]
+    errs = schema_errors(r, "rights")
+    if errs:
+        return errs[:10], []
+    todo = []
+    for a in sourced_assets(p):
+        items = r["assets"].get(a["id"])
+        if items is None:
+            todo.append(a["id"]); continue
+        if a["route"] in STOCK:
+            keys = {c["key"] for c in (jload(Path(run) / "sources" / "candidates" / f"{a['id']}.json") or {}).get("candidates", [])}
+            if keys - set(items):
+                todo.append(f"{a['id']} ({len(keys - set(items))} new candidates)")
+        for k, v in items.items():
+            if v["verdict"] != "pass":
+                if not v["reasons"]:
+                    errs.append(f"{a['id']} {k}: rejected without a reason")
+                continue
+            lic = v["licence"]
+            if lic.get("group") not in ("A", "B", "kit") or not lic.get("ads_ok"):
+                errs.append(f"{a['id']} {k}: passed with licence {lic.get('name')} (group {lic.get('group')}): never allowed")
+            if lic.get("group") == "B" and not v["credit_line"]:
+                errs.append(f"{a['id']} {k}: Group B needs a credit line")
+    return errs, todo
+
+
+def pick_status(p, run):
+    run = Path(run)
+    src = jload(run / "sources.json")
+    if src is None:
+        return [], ["sources.json"]
+    errs = schema_errors(src, "sources")
+    if errs:
+        return errs[:10], []
+    rights = (jload(run / "rights.json") or {}).get("assets", {})
+    scores = jload(run / "sources" / "scores.json") or {}
+    todo = []
+    for a in sourced_assets(p):
+        s = src["assets"].get(a["id"])
+        if s is None:
+            todo.append(a["id"]); continue
+        if s["status"] == "gap":
+            if not s.get("gap"):
+                errs.append(f"{a['id']}: gap without a reason and proposal")
+            continue
+        if not s["pick"]:
+            errs.append(f"{a['id']}: picked without a pick"); continue
+        if not s["backup"] and not s.get("backup_note"):
+            errs.append(f"{a['id']}: no backup and no backup_note saying why")
+        if s["backup"] and s["backup"]["key"] == s["pick"]["key"]:
+            errs.append(f"{a['id']}: backup is the same file as the pick")
+        for role in ("pick", "backup"):
+            e = s[role]
+            if not e:
+                continue
+            v = rights.get(a["id"], {}).get(e["key"])
+            if not v or v["verdict"] != "pass":
+                errs.append(f"{a['id']} {role} {e['key']}: not passed in rights.json")
+            if e["group"] == "B" and not e["credit_line"]:
+                errs.append(f"{a['id']} {role}: Group B needs its credit line")
+            if a["route"] in STOCK:
+                t = next((x for x in scores.get(a["id"], {}).get("top", []) if x["key"] == e["key"]), None)
+                if not t or not (t.get("review") or {}).get("verdict") == "ok":
+                    errs.append(f"{a['id']} {role} {e['key']}: frames not looked at and judged ok (score.py judge)")
+                elif a["search"]["media"] == "video" and len(t["frames"]) < MIN_FRAMES:
+                    errs.append(f"{a['id']} {role} {e['key']}: judged on {len(t['frames'])} frame(s); look at 4-6 real frames")
+    return errs, todo
+
+
+def download_status(p, run, state):
+    run = Path(run)
+    src = jload(run / "sources.json") or {"assets": {}}
+    want = [(a["id"], r, src["assets"][a["id"]][r]) for a in sourced_assets(p) if a["id"] in src["assets"]
+            for r in ("pick", "backup") if src["assets"][a["id"]].get(r)]
+    if not (state or {}).get("downloads_ok_at"):
+        return [], ["the user's yes to the downloads (state.downloads_ok_at)"]
+    errs, todo = [], []
+    for aid, role, e in want:
+        if not e.get("sha256"):
+            todo.append(f"{aid} {role}"); continue
+        f = run / e.get("file", "")
+        if not f.is_file():
+            errs.append(f"{aid} {role}: file not found: {e.get('file')}"); continue
+        if sha256(f) != e["sha256"]:
+            errs.append(f"{aid} {role}: file changed after download (SHA-256 differs): originals are never edited")
+        if not (e.get("match") or {}).get("ok"):
+            errs.append(f"{aid} {role}: downloaded file not shown to be the scored one: {(e.get('match') or {}).get('how', 'no check')}")
+        snap = e.get("snapshot") or {}
+        need = ("page",) if e["source"] == "kit" else ("licence", "page")
+        for w in need:
+            sn = snap.get(w) or {}
+            if not sn.get("file"):
+                errs.append(f"{aid} {role}: no {w} snapshot ({sn.get('error', 'missing')}): save the page in the browser and "
+                            f"register again with --snapshot")
+            elif not (run / sn["file"]).exists() or sha256(run / sn["file"]) != sn["sha256"]:
+                errs.append(f"{aid} {role}: {w} snapshot missing or changed")
+    return errs, todo
+
+
+def sources_review_status(p, run):
+    run = Path(run)
+    src = jload(run / "sources.json") or {"assets": {}}
+    md = run / "sources.md"
+    if not md.exists():
+        return [], ["sources.md (run tools/render_sources.py)"]
+    errs = []
+    if md.stat().st_mtime < (run / "sources.json").stat().st_mtime:
+        errs.append("sources.md is older than sources.json: run tools/render_sources.py again")
+    rep = run / "report_sources.html"
+    if not rep.exists() or rep.stat().st_mtime < (run / "sources.json").stat().st_mtime:
+        errs.append("report_sources.html is missing or older than sources.json: run tools/render_sources.py again")
+    for a in sourced_assets(p):
+        s = src["assets"].get(a["id"])
+        if s and s["status"] == "gap" and a["route"] in STOCK:
+            errs.append(f"{a['id']}: still a gap on a stock route: the Executive Producer sends it back to Part 1 "
+                        f"({s['gap']['proposal']}) before Approval 2")
+        mine = a.get("sourced")
+        if s and (not mine or mine["status"] != s["status"] or (mine.get("pick") or {}).get("key") != (s.get("pick") or {}).get("key")):
+            errs.append(f"{a['id']}: plan.json does not show the Part 2 result: run tools/render_sources.py")
+    if "split" not in p:
+        errs.append("plan.json has no split: run tools/render_sources.py")
+    elif abs(sum(p["split"].values()) - p["length_s"]) > TOL:
+        errs.append(f"split adds up to {sum(p['split'].values()):g} s, video is {p['length_s']:g} s")
+    rv = src.get("review")
+    if not rv:
+        return errs, ["sources.review (Producer)"]
+    if rv["verdict"] != "ready":
+        errs.append("Producer asked for changes: " + "; ".join(rv["notes"]))
     return errs, []
 
 
@@ -362,7 +557,25 @@ def main(run):
         if status != "OK" and resume is None:
             resume = step
         failed |= bool(errs)
-    print("resume from:", resume or "done (Approval 1)")
+    st = r.state or {}
+    in_part2 = st.get("status") in PART2 or (st.get("status") == "running" and st.get("part", 1) >= 2)
+    if resume is None and in_part2 and r.ok("plan"):
+        for step, fn in (("source-search", search_status), ("rights-check", rights_status), ("score-pick", pick_status),
+                         ("download", lambda p, d: download_status(p, d, r.state)), ("sources-review", sources_review_status)):
+            if failed or resume:
+                errs, missing = [], ["earlier step first"]
+            else:
+                errs, missing = fn(r.plan, r.dir)
+            status = "ERROR" if errs else ("MISSING" if missing else "OK")
+            print(f"{status:7} {step}" + (f"  ({', '.join(missing)})" if missing and not errs else ""))
+            for e in errs[:25]:
+                print("        ", e)
+            if status != "OK" and resume is None:
+                resume = step
+            failed |= bool(errs)
+        print("resume from:", resume or "done (Approval 2)")
+    else:
+        print("resume from:", resume or "done (Approval 1)")
     return 1 if failed or r.state is None else 0
 
 

@@ -1,0 +1,83 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "candidates",
+ "description": "One stock asset's search results (source-search skill): sources/candidates/<asset>.json, written by tools/source_search.py.",
+ "type": "object",
+ "properties": {
+  "asset": {
+   "type": "string",
+   "pattern": "^A[0-9]{2}$"
+  },
+  "media": {
+   "enum": [
+    "video",
+    "photo",
+    "audio",
+    "music"
+   ]
+  },
+  "searched": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "properties": {
+     "source": {
+      "type": "string"
+     },
+     "query": {
+      "type": "string"
+     },
+     "total": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "kept": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "by": {
+      "enum": [
+       "api",
+       "browser"
+      ]
+     },
+     "error": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "source",
+     "query",
+     "total",
+     "kept",
+     "by"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "candidates": {
+   "type": "array",
+   "items": {
+    "$ref": "candidate.schema.json"
+   }
+  },
+  "dropped": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "integer"
+   },
+   "description": "Results dropped by the tag/avoid filter, by reason"
+  },
+  "updated_at": {
+   "type": "string"
+  }
+ },
+ "required": [
+  "asset",
+  "media",
+  "searched",
+  "candidates"
+ ],
+ "additionalProperties": false
+}

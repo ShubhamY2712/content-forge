@@ -1,0 +1,40 @@
+{
+ "name": "sources-review",
+ "version": "1.0.1",
+ "part": 2,
+ "order": 11,
+ "used_by": "producer",
+ "depends_on": [
+  "score-pick"
+ ],
+ "inputs": [
+  "sources.json",
+  "rights.json",
+  "sources/scores.json",
+  "plan.json"
+ ],
+ "outputs": [
+  "sources.json (review)",
+  "sources.md",
+  "plan.json (sourced, split)",
+  "plan.md"
+ ],
+ "schemas": [
+  "sources.schema.json",
+  "plan.schema.json"
+ ],
+ "knowledge": [
+  "licences.md",
+  "truth_tags.md",
+  "platforms.md"
+ ],
+ "tools": [
+  "tools/render_sources.py",
+  "tools/download.py",
+  "tools/validate.py"
+ ],
+ "permissions": [
+  "file_write_run"
+ ],
+ "human_approval": true
+}

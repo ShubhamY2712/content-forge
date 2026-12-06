@@ -23,7 +23,7 @@ The script checks catch what is countable; this review catches what is not: will
 ## Gate 2: plan review (after the storyboard)
 
 1. **Checks first:** `py tools/validate.py <run>` must show every step up to storyboard as OK. Errors go back to their owner before any taste review.
-2. **Render and read:** `py tools/render_plan.py <run>`; read `plan.md` top to bottom and look at `storyboard/board.jpg`, first as a thumb-scrolling viewer, then as the person who must source and edit it.
+2. **Render and read:** `py tools/render_plan.py <run>` (writes `plan.md` and the human-readable `report_plan.html` the user opens at Approval 1); read `plan.md` top to bottom and look at `storyboard/board.jpg`, first as a thumb-scrolling viewer, then as the person who must source and edit it.
 3. **Score** each criterion 1-5 against `review_rubric.md`: `hook`, `story`, `truth`, `sourceability`, `craft`, `brand_fit`. Look especially at:
    - hook: readable in the first frame, inside the safe zone, works without sound;
    - story: follows the chosen concept and the Radar idea; no filler shot; builds to proof and CTA;

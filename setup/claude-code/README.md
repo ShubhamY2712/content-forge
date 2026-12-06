@@ -1,4 +1,4 @@
 Claude Code files for Content Forge. `tools/setup_check.py --fix` copies them into place with this machine's paths:
-- `agents/*.md` → `.claude/agents/` (the Part 1 team; the Executive Producer is the main session)
+- `agents/*.md` → `.claude/agents/` (the workers of Part 1 and Part 2; the Executive Producer is the main session)
 - `mcp.json` → `.mcp.json` (stock MCPs and browsers)
 - `settings.json` → `.claude/settings.json` (lets a run work in FORGE_DATA_DIR\runs and run the tools without stopping for approvals)

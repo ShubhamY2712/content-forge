@@ -8,12 +8,16 @@
   "shot-plan",
   "stock-probe",
   "storyboard",
-  "plan-review"
+  "plan-review",
+  "source-search",
+  "rights-check",
+  "score-pick",
+  "sources-review"
  ],
  "skills": [
   {
    "name": "run-control",
-   "version": "1.1.1",
+   "version": "1.2.1",
    "part": "all",
    "order": 0,
    "used_by": "executive-producer",
@@ -30,18 +34,22 @@
     "state.schema.json"
    ],
    "knowledge": [
-    "examples/README.md"
+    "examples/README.md",
+    "licences.md"
    ],
    "tools": [
     "tools/validate.py",
     "tools/model_profile.py",
-    "tools/scorecard.py"
+    "tools/scorecard.py",
+    "tools/download.py",
+    "tools/rights.py"
    ],
    "permissions": [
+    "internet_read",
     "file_write_run"
    ],
    "human_approval": true,
-   "description": "Start, steer, stop and resume a Content Forge run as the Executive Producer - setup check, pick the Content Radar run and idea, ask the run settings, keep state.json and log.md, hand each step to its owner, run Approval 1 and resume after any stop. Use at the start of every run, after every step, and whenever the user says \"Resume runs/<folder>\".",
+   "description": "Start, steer, stop and resume a Content Forge run as the Executive Producer - setup check, pick the Content Radar run and idea, ask the run settings, keep state.json and log.md, hand each step to its owner (Part 1 one at a time, Part 2 up to 4 Sourcers at once), ask once before downloads, route Part 2 gaps back to Part 1, run Approvals 1 and 2 and resume after any stop. Use at the start of every run, after every step, and whenever the user says \"Resume runs/<folder>\".",
    "path": "skills/run-control/SKILL.md"
   },
   {
@@ -153,7 +161,7 @@
   },
   {
    "name": "shot-plan",
-   "version": "1.1.1",
+   "version": "1.1.2",
    "part": 1,
    "order": 4,
    "used_by": "shot-planner",
@@ -266,7 +274,7 @@
   },
   {
    "name": "plan-review",
-   "version": "1.1.0",
+   "version": "1.1.1",
    "part": 1,
    "order": 7,
    "used_by": "creative-director",
@@ -304,6 +312,170 @@
    "human_approval": true,
    "description": "Creative Director's two gates in Content Forge Part 1 - the concept gate (confirm the concept and pick the hook after concept-script) and the plan review (script checks, a quality read of plan and storyboard scored on the six-criterion rubric, verdict ready or changes with owner notes, plan.md rendered for Approval 1). Use after concept-script and again after the storyboard.",
    "path": "skills/plan-review/SKILL.md"
+  },
+  {
+   "name": "source-search",
+   "version": "1.0.1",
+   "part": 2,
+   "order": 8,
+   "used_by": "sourcer",
+   "depends_on": [
+    "plan-review"
+   ],
+   "inputs": [
+    "plan.json",
+    "state.json"
+   ],
+   "outputs": [
+    "sources/candidates/<asset>.json",
+    "sources/thumbs/",
+    "assets/originals/ (download round)",
+    "sources/licences/"
+   ],
+   "schemas": [
+    "candidates.schema.json",
+    "candidate.schema.json"
+   ],
+   "knowledge": [
+    "sources.md",
+    "licences.md"
+   ],
+   "tools": [
+    "tools/source_search.py",
+    "tools/download.py",
+    "tools/search_adapters.py",
+    "tools/validate.py"
+   ],
+   "permissions": [
+    "internet_read",
+    "file_write_run"
+   ],
+   "human_approval": true,
+   "description": "Step 8 of Content Forge Part 2 (Sourcer, up to 4 at once, one asset each) - search every allowed source for one stock-route asset of the approved plan (free APIs and our MCPs through tools/source_search.py, then a few browser searches on Pexels, Mixkit and the music sites), record every search and usable result in sources/candidates/<asset>.json; later, after the user's yes, download that asset's pick and backup with hash and licence snapshot. Use when the Executive Producer starts a Sourcer on an asset, and again for the download round.",
+   "path": "skills/source-search/SKILL.md"
+  },
+  {
+   "name": "rights-check",
+   "version": "1.0.0",
+   "part": 2,
+   "order": 9,
+   "used_by": "rights-scoring",
+   "depends_on": [
+    "source-search"
+   ],
+   "inputs": [
+    "sources/candidates/*.json",
+    "plan.json",
+    "brief.json",
+    "Content Radar brief.json and competitors.json",
+    "usage_log.csv"
+   ],
+   "outputs": [
+    "rights.json"
+   ],
+   "schemas": [
+    "rights.schema.json"
+   ],
+   "knowledge": [
+    "licences.md",
+    "sources.md"
+   ],
+   "tools": [
+    "tools/rights.py",
+    "tools/validate.py"
+   ],
+   "permissions": [
+    "internet_read",
+    "file_write_run"
+   ],
+   "human_approval": false,
+   "description": "Step 9 of Content Forge Part 2 (Rights & scoring) - the licence gate and automatic rejects for every candidate and brand-kit file before anything is scored or downloaded (Group C, unknown licences, low resolution, too short, avoid words, usage-log clashes), with credit lines for Group B and flags for what only the frames can show; writes rights.json. Use after every Sourcer has handed back, and again whenever new candidates are added.",
+   "path": "skills/rights-check/SKILL.md"
+  },
+  {
+   "name": "score-pick",
+   "version": "1.0.1",
+   "part": 2,
+   "order": 10,
+   "used_by": "rights-scoring",
+   "depends_on": [
+    "rights-check"
+   ],
+   "inputs": [
+    "rights.json",
+    "sources/candidates/*.json",
+    "plan.json",
+    "storyboard/"
+   ],
+   "outputs": [
+    "sources/scores.json",
+    "sources/frames/",
+    "sources.json",
+    "rights.json (frame rejects)"
+   ],
+   "schemas": [
+    "sources.schema.json",
+    "rights.schema.json"
+   ],
+   "knowledge": [
+    "licences.md",
+    "platforms.md",
+    "truth_tags.md"
+   ],
+   "tools": [
+    "tools/score.py",
+    "tools/validate.py"
+   ],
+   "permissions": [
+    "internet_read",
+    "file_write_run",
+    "local_gpu"
+   ],
+   "human_approval": false,
+   "description": "Step 10 of Content Forge Part 2 (Rights & scoring) - local CLIP pre-rank of every candidate that passed the rights check, then a look at 4-6 real frames of the top 3 per asset (watermark, competitor product, endorsement face, burned-in text, quality, fit), then the best pick and one backup per asset with the reason, brand-kit picks, and gaps sent back to Part 1. Use after rights-check is OK.",
+   "path": "skills/score-pick/SKILL.md"
+  },
+  {
+   "name": "sources-review",
+   "version": "1.0.1",
+   "part": 2,
+   "order": 11,
+   "used_by": "producer",
+   "depends_on": [
+    "score-pick"
+   ],
+   "inputs": [
+    "sources.json",
+    "rights.json",
+    "sources/scores.json",
+    "plan.json"
+   ],
+   "outputs": [
+    "sources.json (review)",
+    "sources.md",
+    "plan.json (sourced, split)",
+    "plan.md"
+   ],
+   "schemas": [
+    "sources.schema.json",
+    "plan.schema.json"
+   ],
+   "knowledge": [
+    "licences.md",
+    "truth_tags.md",
+    "platforms.md"
+   ],
+   "tools": [
+    "tools/render_sources.py",
+    "tools/download.py",
+    "tools/validate.py"
+   ],
+   "permissions": [
+    "file_write_run"
+   ],
+   "human_approval": true,
+   "description": "Step 11 of Content Forge Part 2 (Producer) - script checks, then the Producer's quality review of every pick, backup, licence record, credit line and the stock/brand-kit/edit/AI split; writes the picks into plan.json and plan.md, renders sources.md, sends work back to its owner or gaps to Part 1, and hands a ready Part 2 to the Executive Producer for Approval 2. Use after score-pick and the downloads are OK.",
+   "path": "skills/sources-review/SKILL.md"
   }
  ]
 }

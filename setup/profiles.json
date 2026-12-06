@@ -6,8 +6,10 @@
  },
  "profiles": {
   "A": {"executive-producer": "balanced", "creative-director": "strong", "strategist": "strong",
-        "copywriter": "strong", "shot-planner": "balanced"},
+        "copywriter": "strong", "shot-planner": "balanced",
+        "producer": "balanced", "rights-scoring": "balanced", "sourcer": "fast"},
   "B": {"executive-producer": "balanced", "creative-director": "balanced", "strategist": "balanced",
-        "copywriter": "balanced", "shot-planner": "balanced"}
+        "copywriter": "balanced", "shot-planner": "balanced",
+        "producer": "balanced", "rights-scoring": "balanced", "sourcer": "balanced"}
  }
 }

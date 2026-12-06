@@ -23,10 +23,10 @@ UA = {"User-Agent": "ContentForge/0.1 (stock search)"}
 
 # What each source's licence allows. ads_ok = may be used in paid ads; credit = attribution needed.
 LICENCES = {
-    "pexels": {"name": "Pexels License", "url": "https://www.pexels.com/license/", "ads_ok": True, "credit": "optional",
+    "pexels": {"name": "Pexels License", "url": "https://www.pexels.com/license/", "ads_ok": True, "credit": "optional", "group": "A",
                "limits": "No implied endorsement by people shown; do not sell unaltered copies; no trademarks or logos in focus."},
     "pixabay": {"name": "Pixabay Content License", "url": "https://pixabay.com/service/license-summary/", "ads_ok": True,
-                "credit": "optional",
+                "credit": "optional", "group": "A",
                 "limits": "No implied endorsement by people shown; do not sell unaltered copies; check trademarks, logos and recognisable people."},
 }
 

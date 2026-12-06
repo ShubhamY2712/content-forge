@@ -1,0 +1,39 @@
+{
+ "name": "source-search",
+ "version": "1.0.1",
+ "part": 2,
+ "order": 8,
+ "used_by": "sourcer",
+ "depends_on": [
+  "plan-review"
+ ],
+ "inputs": [
+  "plan.json",
+  "state.json"
+ ],
+ "outputs": [
+  "sources/candidates/<asset>.json",
+  "sources/thumbs/",
+  "assets/originals/ (download round)",
+  "sources/licences/"
+ ],
+ "schemas": [
+  "candidates.schema.json",
+  "candidate.schema.json"
+ ],
+ "knowledge": [
+  "sources.md",
+  "licences.md"
+ ],
+ "tools": [
+  "tools/source_search.py",
+  "tools/download.py",
+  "tools/search_adapters.py",
+  "tools/validate.py"
+ ],
+ "permissions": [
+  "internet_read",
+  "file_write_run"
+ ],
+ "human_approval": true
+}
