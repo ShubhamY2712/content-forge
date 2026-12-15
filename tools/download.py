@@ -9,6 +9,9 @@ file that came down is the one that was scored.
                                                       a file downloaded in the browser (Pexels, Mixkit ...): moved into
                                                       assets/originals/, hashed, snapshot taken (or the pages you saved)
   python tools/download.py verify <run>               re-hash every file and re-check every snapshot
+  python tools/download.py waive <run> <asset> pick|backup licence|page --reason "..."
+                                                      only after the user said yes: record that one file goes ahead
+                                                      without that snapshot (validate shows it as WAIVED, not ERROR)
 
 Nothing is downloaded until state.json has `downloads_ok_at` (the user's yes, written by the Executive Producer).
 Originals are never edited. Brand-kit files are already in kit/: they are hashed in place.
@@ -302,6 +305,26 @@ def verify(run):
     return 1 if bad else 0
 
 
+WAIVABLE = ("licence", "page")  # only a snapshot the site would not give; every other check stays a rule
+
+
+def waive(run, aid, role, what, reason):
+    src = rj(run / "sources.json")
+    if what not in WAIVABLE:
+        sys.exit(f"ERROR  only a {' or '.join(WAIVABLE)} snapshot can be waived, not '{what}'")
+    if not (src["assets"].get(aid) or {}).get(role):
+        sys.exit(f"ERROR  {aid} has no {role} in sources.json")
+    if not reason.strip():
+        sys.exit("ERROR  give the reason and that the user said yes (--reason)")
+    check = f"{what} snapshot"
+    w = [x for x in src.get("waivers", []) if (x["asset"], x["role"], x["check"]) != (aid, role, check)]
+    w.append({"asset": aid, "role": role, "check": check, "reason": reason.strip(), "at": time.strftime("%Y-%m-%dT%H:%M:%S")})
+    src["waivers"] = w
+    wj(run / "sources.json", src)
+    print(f"OK     {aid} {role}: {check} waived ({reason.strip()})")
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -311,6 +334,8 @@ def main(argv=None):
     g.add_argument("file"); g.add_argument("--snapshot", nargs=2, metavar=("LICENCE_PAGE", "ITEM_PAGE"))
     g.add_argument("--checked-by-eye", metavar="NOTE", help="you compared the download's frames with the scored frames")
     v = sub.add_parser("verify"); v.add_argument("run")
+    w = sub.add_parser("waive"); w.add_argument("run"); w.add_argument("asset"); w.add_argument("role", choices=["pick", "backup"])
+    w.add_argument("what", choices=list(WAIVABLE)); w.add_argument("--reason", required=True)
     a = ap.parse_args(argv)
     run = Path(a.run)
     if a.cmd == "plan":
@@ -319,6 +344,8 @@ def main(argv=None):
         return run_downloads(run, set(a.assets.split(",")) if a.assets else None)
     if a.cmd == "register":
         return register(run, a.asset, a.role, a.file, a.snapshot, a.checked_by_eye)
+    if a.cmd == "waive":
+        return waive(run, a.asset, a.role, a.what, a.reason)
     return verify(run)
 
 

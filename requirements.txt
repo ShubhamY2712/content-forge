@@ -12,9 +12,11 @@ jinja2
 yt-dlp
 faster-whisper
 pyloudnorm
+librosa
 soundfile
 edge-tts
 huggingface-hub
+pytest
 # Treatment and scoring
 open_clip_torch
 rembg[gpu]

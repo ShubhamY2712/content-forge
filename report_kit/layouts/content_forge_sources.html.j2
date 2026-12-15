@@ -8,6 +8,7 @@
   <p><a href="{{ f.page_url }}" target="_blank" rel="noopener"><b>{{ f.key }}</b> {{ icon("arrow-up-right") }}</a><br><small title="{{ f.title }}">{{ f.title | truncate(90) }}{% if f.creator %} · by {{ f.creator }}{% endif %}</small></p>
   <div class="rk-tile-tags"><span class="rk-tag rk-tag-{{ f.group_cls }}">{{ f.licence }}</span>{% if f.score %}<span class="rk-tag rk-tag-range">{{ f.score }}/5</span>{% endif %}{% for t in f.tags %}<span class="rk-tag rk-tag-format">{{ t }}</span>{% endfor %}</div>
   {% if f.note %}<p style="margin-top:8px"><small>{{ f.note }}</small></p>{% endif %}
+  {% if f.fixes %}<p><small><b>For the edit:</b> {{ f.fixes | join("; ") }}</small></p>{% endif %}
   {% if f.credit %}<p><small><b>Credit:</b> {{ f.credit }}</small></p>{% endif %}
   {% else %}<p><small>No pick: see the gap below.</small></p>{% endif %}
 </div>
@@ -47,6 +48,8 @@
         <span class="rk-caret">{{ icon("caret-down") }}</span>
       </summary>
       <div class="rk-creative-body">
+        {% if a.words %}<p style="margin-top:14px"><small>{{ icon("chat-teardrop-text") }} {{ a.words }}</small></p>{% endif %}
+        {% if a.alt_of %}<p><small>Alternate background for {{ a.alt_of }}.</small></p>{% endif %}
         {% if a.why %}<p style="margin-top:14px">{{ icon("lightbulb") }} {{ a.why }}</p>{% endif %}
         <div class="rk-two" style="margin-top:12px">
           {{ file_card(a.pick, "Pick") }}
@@ -55,8 +58,9 @@
             {% if a.backup %}
             {% if a.backup.frames %}<div class="rk-frames" style="padding-top:4px">{% for img in a.backup.frames %}<figure><img src="{{ img }}" alt="" style="height:150px;border-radius:6px"></figure>{% endfor %}</div>{% endif %}
             <p><a href="{{ a.backup.page_url }}" target="_blank" rel="noopener"><b>{{ a.backup.key }}</b> {{ icon("arrow-up-right") }}</a><br><small title="{{ a.backup.title }}">{{ a.backup.title | truncate(90) }}{% if a.backup.creator %} · by {{ a.backup.creator }}{% endif %}</small></p>
-            <div class="rk-tile-tags"><span class="rk-tag rk-tag-{{ a.backup.group_cls }}">{{ a.backup.licence }}</span>{% if a.backup.score %}<span class="rk-tag rk-tag-range">{{ a.backup.score }}/5</span>{% endif %}</div>
+            <div class="rk-tile-tags"><span class="rk-tag rk-tag-{{ a.backup.group_cls }}">{{ a.backup.licence }}</span>{% if a.backup.score %}<span class="rk-tag rk-tag-range">{{ a.backup.score }}/5</span>{% endif %}{% for t in a.backup.tags %}<span class="rk-tag rk-tag-format">{{ t }}</span>{% endfor %}</div>
             {% if a.backup.note %}<p style="margin-top:8px"><small>{{ a.backup.note }}</small></p>{% endif %}
+            {% if a.backup.fixes %}<p><small><b>For the edit:</b> {{ a.backup.fixes | join("; ") }}</small></p>{% endif %}
             {% if a.backup.credit %}<p><small><b>Credit:</b> {{ a.backup.credit }}</small></p>{% endif %}
             {% else %}<p><small>{{ a.backup_note or "No backup." }}</small></p>{% endif %}
           </div>

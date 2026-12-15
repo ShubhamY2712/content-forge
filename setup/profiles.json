@@ -1,8 +1,8 @@
 {
  "tiers": {
-  "strong": {"claude": "opus", "opencode": "openai/gpt-6.1-sol"},
-  "balanced": {"claude": "sonnet", "opencode": "openai/gpt-6.1-terra"},
-  "fast": {"claude": "haiku", "opencode": "google/gemini-flash-latest"}
+  "strong": {"claude": "opus", "opencode": "openai/gpt-6.1-sol", "codex": "gpt-6-luna", "antigravity": "pro"},
+  "balanced": {"claude": "sonnet", "opencode": "openai/gpt-6.1-terra", "codex": "gpt-6-luna", "antigravity": "pro"},
+  "fast": {"claude": "haiku", "opencode": "google/gemini-flash-latest", "codex": "gpt-6-luna", "antigravity": "flash"}
  },
  "profiles": {
   "A": {"executive-producer": "balanced", "creative-director": "strong", "strategist": "strong",

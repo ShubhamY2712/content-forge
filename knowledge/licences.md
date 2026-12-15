@@ -7,9 +7,9 @@ How the Rights & scoring role decides whether a file may be used in an ad, what 
 | Source | Licence | Group | Ads | Credit | Limits to check on the frame |
 |---|---|---|---|---|---|
 | Pexels | Pexels License | A | yes | optional | no implied endorsement by people shown; trademarks and logos not in focus |
-| Pixabay | Pixabay Content License | A | yes | optional | no implied endorsement; recognisable people, logos and trademarks |
+| Pixabay | Pixabay Content License | A | yes | optional | no implied endorsement; recognisable people, logos and trademarks; music marked "Content ID Registered" is never the pick, at most the backup with a note (the artist's Content ID can claim the ad on YouTube or Meta) |
 | Unsplash | Unsplash License | A | yes | optional | no implied endorsement; report the download (API rule) |
-| Mixkit | Mixkit Free License only (Restricted = never) | A | yes | none | read the licence type on the item page |
+| Mixkit | Mixkit Free License only (Restricted = never) | A | yes | none | read the licence type on the item page (music has no page per track: the genre page is the page; the usage log tells tracks apart by id) |
 | Coverr | Coverr License | A | yes | none | no resale of the clip itself |
 | Freesound, Openverse, Wikimedia, Internet Archive | CC0 or Public Domain → A; CC BY → B | A / B | yes | none / required | CC BY-SA, NC, ND and Sampling+ never reach the agent |
 | NASA | NASA Media Usage Guidelines | A | yes | optional | no NASA logo or insignia, no implied NASA endorsement |

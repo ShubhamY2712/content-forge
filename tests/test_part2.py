@@ -142,7 +142,8 @@ def do_part2(run, backup=True):
     source_search.browse(run, "A01", "pexels", "india train", 12)
     rights.check(run)
     for key, colour in (("pixabay:1", "green"), ("pixabay:2", "yellow")):
-        shots = [img(run / f"tmp/{key.replace(':', '_')}_{i}.png", colour) for i in range(4)]
+        # 4 different frames (a clip playing); the middle one is the scored frame the download is matched against
+        shots = [img(run / f"tmp/{key.replace(':', '_')}_{i}.png", colour if i == 2 else f"{colour} {i}") for i in range(4)]
         score.frames(run, "A01", key, [str(p) for p in shots])
         score.judge(run, "A01", key, "ok", 4, "Indian commuter, clean frame", None)
     score.pick(run, "A01", "pixabay:1", "pixabay:2" if backup else None, None if backup else "only one usable", "best setting")
@@ -211,7 +212,7 @@ def test_pick_needs_a_judged_frame_and_a_pass(run):
     rights.check(run)
     with pytest.raises(SystemExit):
         score.pick(run, "A01", "pixabay:1", None, "x", "why")  # not judged
-    shots = [img(run / f"tmp/f{i}.png", "green") for i in range(4)]
+    shots = [img(run / f"tmp/f{i}.png", f"green {i}") for i in range(4)]
     score.frames(run, "A01", "pixabay:1", [str(p) for p in shots])
     score.judge(run, "A01", "pixabay:1", "reject", 2, "stock watermark bottom right", "watermark")
     r = rj(run / "rights.json")["assets"]["A01"]["pixabay:1"]
@@ -381,7 +382,7 @@ def test_audio_pick_has_no_scored_frame(run):
     sc["A01"] = {"media": "audio", "passed": 1, "ranked": [], "no_thumb": [], "top": [{"key": "pixabay:1", "frames": [], "flags": {}, "review": None}]}
     score.wj(score.scores_path(run), sc)
     score.judge(run, "A01", "pixabay:1", "ok", 4, "steady bed", None)
-    cands = json.loads((run / "sources/candidates/A01.json").read_text())
+    cands = json.loads((run / "sources/candidates/A01.json").read_text(encoding="utf-8"))
     for c in cands["candidates"]:
         c["media_type"] = "audio"
     (run / "sources/candidates/A01.json").write_text(json.dumps(cands))

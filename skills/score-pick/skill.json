@@ -1,6 +1,6 @@
 {
  "name": "score-pick",
- "version": "1.0.1",
+ "version": "1.1.1",
  "part": 2,
  "order": 10,
  "used_by": "rights-scoring",
@@ -26,11 +26,14 @@
  "knowledge": [
   "licences.md",
   "platforms.md",
-  "truth_tags.md"
+  "truth_tags.md",
+  "styles.json",
+  "music_brief.md"
  ],
  "tools": [
   "tools/score.py",
-  "tools/validate.py"
+  "tools/validate.py",
+  "tools/music_check.py"
  ],
  "permissions": [
   "internet_read",

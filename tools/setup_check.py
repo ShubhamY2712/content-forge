@@ -147,7 +147,7 @@ def main(fix):
         "run setup/windows/2_base.ps1 (installs the CUDA build)", required=not LITE)
     mods = {"mcp": "mcp", "httpx": "httpx", "dotenv": "python-dotenv", "jsonschema": "jsonschema", "cv2": "opencv-python",
             "PIL": "Pillow", "numpy": "numpy", "jinja2": "jinja2", "yt_dlp": "yt-dlp", "faster_whisper": "faster-whisper",
-            "pyloudnorm": "pyloudnorm", "soundfile": "soundfile", "edge_tts": "edge-tts", "huggingface_hub": "huggingface-hub",
+            "pyloudnorm": "pyloudnorm", "librosa": "librosa", "soundfile": "soundfile", "edge_tts": "edge-tts", "huggingface_hub": "huggingface-hub",
             "open_clip": "open_clip_torch", "rembg": "rembg", "sam2": "sam2", "simple_lama_inpainting": "simple-lama-inpainting",
             "kokoro": "kokoro", "snac": "snac"}
     missing = [pkg for mod, pkg in mods.items() if importlib.util.find_spec(mod) is None]
@@ -257,7 +257,8 @@ def main(fix):
     for tpl, out, label in (("claude-code/mcp.json", ".mcp.json", "Claude Code"),
                             ("opencode/opencode.jsonc", "opencode.jsonc", "OpenCode"),
                             ("codex/config.toml", ".codex/config.toml", "Codex CLI"),
-                            ("gemini/settings.json", ".gemini/settings.json", "Gemini CLI")):
+                            ("gemini/settings.json", ".gemini/settings.json", "Gemini CLI"),
+                            ("claude-code/mcp.json", ".agents/mcp_config.json", "Antigravity CLI")):  # same mcpServers format
         out = ROOT / out
         want = mcp_config(ROOT / "setup" / tpl, D, key("PEXELS_API_KEY"))
         if fix and (not out.exists() or out.read_text(encoding="utf-8") != want):
@@ -265,6 +266,22 @@ def main(fix):
             out.write_text(want, encoding="utf-8")
         add(out.exists() and out.read_text(encoding="utf-8") == want, f"{label} MCP config ({out.relative_to(ROOT)})",
             f"stock MCPs and browsers are not loaded in {label}", "python tools/setup_check.py --fix", required=label == "Claude Code")
+    cx = list((ROOT / "setup/codex/agents").glob("*.toml"))
+    if fix and cx:
+        (ROOT / ".codex/agents").mkdir(parents=True, exist_ok=True)
+        for f in cx:
+            shutil.copy(f, ROOT / ".codex/agents" / f.name)
+    add(all((ROOT / ".codex/agents" / f.name).exists() and (ROOT / ".codex/agents" / f.name).read_bytes() == f.read_bytes()
+            for f in cx), f"Codex CLI team files ({len(cx)} in .codex/agents, models from the profile)",
+        "Codex runs every role on the session model", "python tools/setup_check.py --fix", required=False)
+    ag = list((ROOT / "setup/antigravity/agents").glob("*.md"))
+    if fix and ag:
+        (ROOT / ".agents/agents").mkdir(parents=True, exist_ok=True)
+        for f in ag:
+            shutil.copy(f, ROOT / ".agents/agents" / f.name)
+    add(all((ROOT / ".agents/agents" / f.name).exists() and (ROOT / ".agents/agents" / f.name).read_bytes() == f.read_bytes()
+            for f in ag), f"Antigravity CLI team files ({len(ag)} in .agents/agents, model tiers from the profile)",
+        "Antigravity runs every role in the main session", "python tools/setup_check.py --fix", required=False)
     team = list((ROOT / "setup/claude-code/agents").glob("*.md"))
     if fix and team:
         (ROOT / ".claude/agents").mkdir(parents=True, exist_ok=True)

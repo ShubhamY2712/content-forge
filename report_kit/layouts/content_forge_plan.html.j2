@@ -52,6 +52,13 @@
     <h3 class="rk-sub">Ad copy</h3>
     <dl class="rk-fields">{% for f in script.ad_copy %}<div><dt>{{ icon("megaphone") }}{{ f.label }}</dt><dd>{{ f.text }}</dd></div>{% endfor %}</dl>
     {% endif %}
+    {% if script.music %}
+    <h3 class="rk-sub">Music brief</h3>
+    <p>{{ icon("music-notes") }} {{ script.music.summary }}</p>
+    {% call table(["From", "Energy", "Why"]) %}
+      {% for e in script.music.energy %}<tr><td style="white-space:nowrap">{{ e.at }}</td><td>{{ e.level }}</td><td>{{ e.why }}</td></tr>{% endfor %}
+    {% endcall %}
+    {% endif %}
   </div>
 </section>
 
@@ -83,6 +90,7 @@
       </summary>
       <div class="rk-creative-body">
         <p>{{ s.direction }}</p>
+        {% if s.words %}<p><small>{{ icon("chat-teardrop-text") }} {{ s.words }}</small></p>{% endif %}
         {% call table(["Asset", "Layer", "What it is", "Truth", "Route", "Production note"]) %}
           {% for a in s.assets %}
           <tr><td style="white-space:nowrap"><b>{{ a.id }}</b></td><td>{{ a.layer }}</td><td>{{ a.description }}</td><td><span class="rk-tag rk-tag-{{ a.truth_cls }}">{{ a.truth }}</span></td><td>{{ a.route }}</td><td><small>{{ a.note }}</small></td></tr>

@@ -1,6 +1,6 @@
 ---
 name: storyboard
-description: Step 6 of Content Forge Part 1 (Shot planner) - one rough frame per shot so the plan can be approved by looking - SDXL marker sketches through ComfyUI on the Full level, probe thumbnails, brand kit images or layout sketches on Lite - plus one storyboard board image. Use after the stock probe passes.
+description: Step 6 of Content Forge Part 1 (Shot planner) - one rough frame per shot so the plan can be approved by looking - SDXL frames in the run's style through ComfyUI on the Full level, probe thumbnails, brand kit images or layout sketches on Lite - plus one storyboard board image. Use after the stock probe passes.
 ---
 
 # Storyboard (Shot planner)
@@ -11,7 +11,7 @@ People approve a plan faster and more accurately by looking at it. The frames ar
 
 ## Inputs
 
-`plan.json` (shots, main assets, probe thumbnails), `brief.json` (kit images), `state.json` (level, master format).
+`plan.json` (shots, main assets, probe thumbnails, style), `brief.json` (kit images), `state.json` (level, master format), `knowledge/styles.json`.
 
 ## Full level
 
@@ -19,7 +19,7 @@ People approve a plan faster and more accurately by looking at it. The frames ar
    - No brand or product names, no words to be written in the frame (SDXL cannot draw them; the real pack and text come from the kit and the edit). For a product shot describe the shape: "small earbud case held open in a hand".
    - Keep people consistent across shots: write the same short character line in every prompt that shows them ("young Indian man, short hair, blue office shirt").
    - Text-only shots (proof cards, end cards): describe the layout ("large number on the left, tall product on the right, plain background").
-2. **Draw:** `py tools/storyboard.py <run>`. It starts ComfyUI headless if needed (first frame takes longer while the model loads), draws every frame as a loose marker sketch with SDXL in the master format, falls back to a reference frame for any shot that fails, writes `storyboard/SH01.png ...`, `storyboard/board.jpg` and each shot's `storyboard` entry, and stops ComfyUI again.
+2. **Draw:** `py tools/storyboard.py <run>`. It starts ComfyUI headless if needed (first frame takes longer while the model loads), draws every frame with SDXL in the master format (a rough frame in the run's style, Cinematic included, from the style's prompt keywords, with its avoid keywords as the negative prompt), falls back to a reference frame for any shot that fails, writes `storyboard/SH01.png ...`, `storyboard/board.jpg` and each shot's `storyboard` entry, and stops ComfyUI again.
 3. **Look at `board.jpg`.** If a frame shows the wrong subject or action, fix that prompt and redraw only that shot: `--shots SH03`. Two tries per shot, then keep it and say so in the hand-back.
 
 ## Lite level

@@ -24,8 +24,11 @@ Skills: `shot-plan` (step 4), `stock-probe` (step 5), `storyboard` (step 6).
 - **Describe for a searcher.** Who, where, doing what, in what light, in what framing: "Indian woman 25-35 on a crowded city bus, phone to her ear, frowning, morning light, medium close-up". A vague description gives a vague search.
 - **Route honestly.** The first route in the order that can really work. Exact = kit only. Demo from stock = representative, with the real pack composited where the product shows.
 - **Search like the coverage test taught.** Queries of 1-3 words from different angles, tags that must match, avoid words (competitor names, "watermark"), and `context` when the setting matters ("Indian city street, Indian people") so the probe ranks the right setting first.
-- **Probe, look, decide.** The tool gives counts and thumbnails; your eyes give the verdict. Reject what Part 2 would reject anyway (watermarks, competitor products, burned-in text, endorsement faces). Rewrite or re-route anything with nothing usable, and log it.
-- **Storyboard as a sketch.** Plain visual prompts; no brand names or words in the frame; redraw a wrong frame at most twice.
+- **Probe, look, decide.** The tool gives counts and thumbnails; your eyes give the verdict. Reject what Part 2 would reject anyway (watermarks, competitor products, burned-in text, endorsement faces). Rewrite or re-route anything with nothing usable, and log it, but only after the searches really ran, the browser source included; a failed search or a missing browser is a GAP for Part 2, never a reason to leave stock.
+- **Build in layers.** Every shot is a subject plus at least one layer on top. Product shots sit on their own background. Plan sun, night, dust or haze as their own light layers instead of asking stock for one perfect clip. Add up to 2 alternate backgrounds only when the brief or concept needs other settings. Put the brand-colour light on a product shot or the end shot.
+- **Plan in the run's style.** Directions use the style's look, light and camera. In a stylised run, stock that will be converted is `stock + stylise` and is chosen for clean conversion (one clear subject, little motion); the pack, logo and price stay real.
+- **Music has a brief.** BPM range, mood, genre, no vocals under a voiceover, and the energy points (dip under the voice, lift at the end card).
+- **Storyboard as a sketch.** Plain visual prompts; no brand names or words in the frame; redraw a wrong frame at most twice. In a stylised run the frames are drawn in the style.
 
 ## Mistakes to avoid
 

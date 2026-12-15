@@ -1,29 +1,73 @@
 # Copied to .codex/config.toml by tools/setup_check.py --fix. Codex reads it once the folder is trusted.
 
+# The default sandbox blocks the network, so stock searches failed with DNS errors. Searches and downloads need it;
+# run folders live in FORGE_DATA_DIR, outside this folder.
+sandbox_mode = "workspace-write"
+
+[sandbox_workspace_write]
+network_access = true
+writable_roots = ["{FORGE_DATA_DIR}"]
+
 [mcp_servers.pixabay]
 command = "{FORGE_DATA_DIR}\\venv\\Scripts\\python.exe"
 args = ["{FORGE_ROOT}\\tools\\mcp\\pixabay_mcp.py"]
+startup_timeout_sec = 60
 
 [mcp_servers.freesound]
 command = "{FORGE_DATA_DIR}\\venv\\Scripts\\python.exe"
 args = ["{FORGE_ROOT}\\tools\\mcp\\freesound_mcp.py"]
+startup_timeout_sec = 60
 
 [mcp_servers.browser1]
 command = "cmd"
 args = ["/c", "npx", "-y", "@playwright/mcp@latest", "--isolated", "--output-dir", "{FORGE_DATA_DIR}\\cache\\playwright"]
 env = { npm_config_cache = "{FORGE_DATA_DIR}\\cache\\npm" }
+startup_timeout_sec = 120
 
 [mcp_servers.browser2]
 command = "cmd"
 args = ["/c", "npx", "-y", "@playwright/mcp@latest", "--isolated", "--output-dir", "{FORGE_DATA_DIR}\\cache\\playwright"]
 env = { npm_config_cache = "{FORGE_DATA_DIR}\\cache\\npm" }
+startup_timeout_sec = 120
 
 [mcp_servers.browser3]
 command = "cmd"
 args = ["/c", "npx", "-y", "@playwright/mcp@latest", "--isolated", "--output-dir", "{FORGE_DATA_DIR}\\cache\\playwright"]
 env = { npm_config_cache = "{FORGE_DATA_DIR}\\cache\\npm" }
+startup_timeout_sec = 120
 
 [mcp_servers.browser4]
 command = "cmd"
 args = ["/c", "npx", "-y", "@playwright/mcp@latest", "--isolated", "--output-dir", "{FORGE_DATA_DIR}\\cache\\playwright"]
 env = { npm_config_cache = "{FORGE_DATA_DIR}\\cache\\npm" }
+startup_timeout_sec = 120
+
+# Content Forge team (Executive Producer = the main Codex session). Each role file sets its model (tools/model_profile.py).
+
+[agents.creative-director]
+description = "Content Forge Part 1 leader: concept gate (confirm concept, pick hook) and plan review (checks + quality read of plan and storyboard, verdict for Approval 1). Started by the Executive Producer with the run folder and the gate."
+config_file = "./agents/creative-director.toml"
+
+[agents.strategist]
+description = "Content Forge Part 1 specialist: brief intake (short brief + brand kit from the Content Radar run) and strategy (audience, insight, proposition, sourced proof points). Started by the Executive Producer with the run folder and the step."
+config_file = "./agents/strategist.toml"
+
+[agents.copywriter]
+description = "Content Forge Part 1 specialist: three concepts, hooks, timed script, language plan and ad copy (concept.json). Started by the Executive Producer with the run folder."
+config_file = "./agents/copywriter.toml"
+
+[agents.shot-planner]
+description = "Content Forge Part 1 specialist: shot x layer x asset plan, stock probe and storyboard (plan.json, probe/, storyboard/). Started by the Executive Producer with the run folder and the step."
+config_file = "./agents/shot-planner.toml"
+
+[agents.producer]
+description = "Content Forge Part 2 leader: reviews sourcing quality and the rights record, writes the picks into the plan, hands Part 2 to Approval 2 (sources.review, sources.md). Started by the Executive Producer with the run folder and the step."
+config_file = "./agents/producer.toml"
+
+[agents.rights-scoring]
+description = "Content Forge Part 2 specialist: rights check of every candidate, CLIP rank, frame review of the top 3 per asset, best pick and backup (rights.json, sources/scores.json, sources.json). Started by the Executive Producer with the run folder and the step."
+config_file = "./agents/rights-scoring.toml"
+
+[agents.sourcer]
+description = "Content Forge Part 2 specialist (up to 4 at once, one asset each): searches the allowed sources and the browser for one asset, then downloads its pick and backup (sources/candidates/<asset>.json, assets/originals/). Started by the Executive Producer with the run folder and the step."
+config_file = "./agents/sourcer.toml"

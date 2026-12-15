@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "default": "cinematic",
+  "styles": [
+    {
+      "id": "cinematic",
+      "name": "Cinematic",
+      "stylise": false,
+      "look": "Real footage that feels filmed for the brand: one camera language, one grade, no visible stock-library feel.",
+      "colour_contrast": "Natural skin tones; one grade across all clips (warm or cool by brand); soft contrast, no crushed blacks.",
+      "lighting": "Motivated light: window, street, practical lamps. Golden hour or soft overcast for people; a clean key light for the product.",
+      "clothes": "Everyday clothes that fit the audience and the place; no logos of other brands; colours that do not fight the brand colours.",
+      "backgrounds": "Real places the audience knows; uncluttered behind the subject; shallow depth of field where the product or face matters.",
+      "camera": "Steady or gentle handheld; close-ups for the product and reactions, wide only to set the place; one move per shot.",
+      "prompt_keywords": ["cinematic still", "natural light", "shallow depth of field", "35mm film look", "soft contrast"],
+      "avoid_keywords": ["cartoon", "illustration", "3d render", "oversaturated", "harsh flash"],
+      "convertible_stock": "Any clean stock clip; no conversion happens.",
+      "poor_stock": "Clips with a heavy stock-library look: over-lit studio smiles, mismatched grades that one LUT cannot bring together."
+    },
+    {
+      "id": "anime-handdrawn",
+      "name": "Japanese anime (hand-drawn)",
+      "stylise": true,
+      "look": "2D hand-drawn anime: clean ink lines, flat cel shading with one shadow tone, expressive faces, simple shapes.",
+      "colour_contrast": "Bright, clean fills; strong but limited palette per shot; dark line art; high contrast between subject and background.",
+      "lighting": "Graphic light: hard cel shadows, rim light on hair, lens flares and speed lines for energy.",
+      "clothes": "Simple, readable outfits with few folds and no small patterns or prints (they flicker when converted).",
+      "backgrounds": "Painted, slightly simplified locations; city, train, school, home interiors convert best; fewer small signs and crowds.",
+      "camera": "Locked-off or slow pans; held poses; dramatic close-ups on eyes and hands; cut on action rather than long camera moves.",
+      "prompt_keywords": ["anime style", "hand-drawn", "cel shading", "clean line art", "expressive eyes", "flat colours"],
+      "avoid_keywords": ["photorealistic", "3d render", "film grain", "blurry", "extra fingers", "text", "watermark"],
+      "convertible_stock": "One or two people, clear silhouettes, medium or close shots, slow motion or little movement, plain or soft backgrounds, even light.",
+      "poor_stock": "Dense crowds, fast handheld shake, motion blur, small text and signs, busy patterned clothes, very dark scenes."
+    },
+    {
+      "id": "anime-painterly",
+      "name": "Painterly anime landscape",
+      "stylise": true,
+      "look": "Soft painted anime: watercolour skies, lush detailed nature, warm nostalgic mood, gentle characters in wide calm frames.",
+      "colour_contrast": "Warm greens, sky blues and sunset ambers; soft contrast; painted gradients instead of hard shadows.",
+      "lighting": "Golden hour, dappled light through leaves, glowing clouds, light dust in sun shafts.",
+      "clothes": "Simple, slightly old-fashioned everyday clothes; cotton, plain colours; small towns and homes.",
+      "backgrounds": "Fields, small towns, kitchens, verandas, trains through countryside, big skies; nature does much of the storytelling.",
+      "camera": "Wide establishing frames, slow drifts, held moments; close-ups on small actions (pouring, eating, looking out).",
+      "prompt_keywords": ["painterly anime", "watercolour sky", "lush scenery", "warm nostalgic light", "soft shading", "hand-painted background"],
+      "avoid_keywords": ["photorealistic", "3d render", "harsh shadows", "neon", "text", "watermark"],
+      "convertible_stock": "Landscapes, skies, nature, quiet streets, slow movement, people small in frame or doing simple actions, golden-hour light.",
+      "poor_stock": "Busy modern offices, screens with UI, fast cuts, crowds, night city neon."
+    },
+    {
+      "id": "3d-family-film",
+      "name": "3D animated family-film look",
+      "stylise": true,
+      "look": "Stylised 3D animation: rounded characters with big eyes, soft materials, warm and playful, like a family animated film.",
+      "colour_contrast": "Saturated but soft colours; warm highlights; gentle contrast; clean colour separation between character and set.",
+      "lighting": "Soft global light, warm key, glowing rim light, subtle subsurface glow on skin.",
+      "clothes": "Simple shapes and solid colours; chunky readable outfits; no fine patterns.",
+      "backgrounds": "Tidy, slightly exaggerated sets (rooms, streets, shops) with a few hero props; shallow depth of field.",
+      "camera": "Smooth dolly and crane moves, eye-level with characters, clear staging, reaction close-ups.",
+      "prompt_keywords": ["3d animated film still", "stylised rounded characters", "big expressive eyes", "soft global illumination", "subsurface scattering", "shallow depth of field"],
+      "avoid_keywords": ["photorealistic", "2d", "line art", "uncanny", "text", "watermark"],
+      "convertible_stock": "One or two people with clear faces and simple actions, tidy interiors, smooth camera, even light.",
+      "poor_stock": "Crowds, fast action, hands doing fine work, reflective screens, dark or noisy footage."
+    }
+  ]
+}

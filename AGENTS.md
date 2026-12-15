@@ -13,11 +13,11 @@ Version **1.0.0** (`VERSION`, `CHANGELOG.md`): Part 1 (Plan) and Part 2 (Source)
 | Block | Where | Use |
 |---|---|---|
 | Skills | `skills/<name>/SKILL.md` + `skill.json`; `skills/registry.json` (`py tools/registry.py list`) | One procedure per step, loaded only when the step starts. |
-| Team | `agents/*.md` (roles); host files in `setup/claude-code/agents/` (copied to `.claude/agents/`) and `.opencode/agents/` | Executive Producer; Part 1: Creative Director, Strategist, Copywriter, Shot planner; Part 2: Producer, Sourcer, Rights & scoring. |
+| Team | `agents/*.md` (roles); host files in `setup/claude-code/agents/` (copied to `.claude/agents/`), `.opencode/agents/`, `setup/codex/agents/` (copied to `.codex/agents/`) and `setup/antigravity/agents/` (copied to `.agents/agents/`) | Executive Producer; Part 1: Creative Director, Strategist, Copywriter, Shot planner; Part 2: Producer, Sourcer, Rights & scoring. |
 | Model profiles | `setup/profiles.json`, `tools/model_profile.py` | Profile A (mixed) or B (one model for all), asked at the start of every run. |
 | Schemas | `schemas/*.schema.json` | The exact shape of every file a run writes: state, brief, strategy, concept, plan; Part 2: candidates (one asset's search results; `candidate` = one result), rights, sources. |
-| Knowledge | `knowledge/` | `truth_tags.md` (tags, routes, probe outcomes, facts), `layer_roles.md` (how each layer is planned), `writing_guide.md` (voice, banned words, pace, Hindi/Hinglish), `platforms.md` (sizes, safe zones, dated), `review_rubric.md` (the Creative Director's six scores and pass bar), `design_rules.md`, `sources.md` (source groups, search routes), `licences.md` (licence per source, automatic and frame rejects, credit lines, usage log); `radar/` = Content Radar's 54 parameters and shot/layer/asset lists (a copy; the setup check flags drift); `examples/` = a complete Part 1 run for a made-up brand: the quality bar every role copies. |
-| Tools | `tools/` | `validate.py` (steps, schemas, plan and source rules), `probe.py` (stock probe), `storyboard.py` (SDXL or reference frames + board), `render_plan.py` (plan.md + report_plan.html), `fetch_kit.py` and `kit_check.py` (brand kit files and their check), `source_search.py` (Part 2 search), `rights.py` (rights check, usage log), `score.py` (CLIP rank, frames, verdicts, picks), `download.py` (picks and backups with SHA-256 and licence snapshot), `render_sources.py` (sources.md + report_sources.html, picks into the plan), `render_report.py` (the HTML reports on their own), `scorecard.py` (compare runs), `model_profile.py`, `registry.py`, `setup_check.py`. |
+| Knowledge | `knowledge/` | `truth_tags.md` (tags, routes, probe outcomes, facts), `layer_roles.md` (how each layer is planned), `writing_guide.md` (voice, banned words, pace, Hindi/Hinglish), `platforms.md` (sizes, safe zones, dated), `review_rubric.md` (the Creative Director's six scores and pass bar), `design_rules.md`, `sources.md` (source groups, search routes), `licences.md` (licence per source, automatic and frame rejects, credit lines, usage log), `styles.json` + `styles.md` (the run's look: Cinematic by default, or a stylised look converted in Part 3), `music_brief.md` (the music brief and the music check), `forge_assets.json` (asset names Content Forge adds to Radar's lists: light, time of day, atmosphere, brand-colour light); `radar/` = Content Radar's 54 parameters and shot/layer/asset lists (a copy; the setup check flags drift); `examples/` = a complete Part 1 run for a made-up brand: the quality bar every role copies. |
+| Tools | `tools/` | `validate.py` (steps, schemas, plan and source rules), `probe.py` (stock probe), `storyboard.py` (SDXL or reference frames + board), `render_plan.py` (plan.md + report_plan.html), `fetch_kit.py` and `kit_check.py` (brand kit files and their check), `source_search.py` (Part 2 search), `rights.py` (rights check, usage log), `score.py` (CLIP rank, frames, verdicts, picks), `music_check.py` (tempo, length, loop and lift of a track against the music brief), `lines.py` (the words said and shown in each shot), `download.py` (picks and backups with SHA-256 and licence snapshot), `render_sources.py` (sources.md + report_sources.html, picks into the plan), `render_report.py` (the HTML reports on their own), `scorecard.py` (compare runs), `model_profile.py`, `registry.py`, `setup_check.py`. |
 | Skill test set | `evaluation/` | Three Content Radar ideas re-planned after any skill, role or guide change; `scorecard.py` compares them with earlier results. |
 | Stock MCPs | `tools/mcp/` | Our own MCP servers for Pixabay, Pexels and Freesound (official free APIs). |
 | Report kit | `report_kit/` | Content Radar's report kit (fonts, icons, styles, `kit.py`) with Content Forge layouts: one self-contained HTML report per part, the file the user reads at each approval. |
@@ -35,7 +35,7 @@ Version **1.0.0** (`VERSION`, `CHANGELOG.md`): Part 1 (Plan) and Part 2 (Source)
 3. Items only a person can do (API keys, Hugging Face terms, sign-ins, installs) are given to the user as exact steps; wait until they say it is done.
 4. Start only on `READY`. Tell the user once: keep the computer awake and plugged in; if the run stops, `Resume runs/<folder>` continues from the last finished step.
 
-Capabilities: Parts 1 and 2 need files, Python, web pages, a browser (Playwright MCP) and the ability to look at images (frame checks, storyboard, source frames). Sub-agents are used when the tool has them (Claude Code, OpenCode); without them (Codex CLI) the Executive Producer does each role's step itself, one at a time, reading that role's file first.
+Capabilities: Parts 1 and 2 need files, Python, web pages, a browser (Playwright MCP) and the ability to look at images (frame checks, storyboard, source frames). Sub-agents are used when the tool has them (Claude Code, OpenCode, Codex CLI, Antigravity CLI); without them the Executive Producer does each role's step itself, one at a time, reading that role's file first. A worker with no browser tool (possible in Antigravity CLI) lists the browser searches it needs in its hand-back, and the Executive Producer runs them.
 
 ## The run (Part 1: Plan)
 
@@ -43,7 +43,7 @@ Follow `skills/run-control/SKILL.md`. In short:
 
 | # | Skill | Owner | Output |
 |---|---|---|---|
-| 0 | run-control | Executive Producer | `state.json`, `log.md`: settings asked once (idea, model profile, master format, voiceover language) |
+| 0 | run-control | Executive Producer | `state.json`, `log.md`: settings asked once (idea, model profile, master format, voiceover language, style) |
 | 1 | brief-intake | Strategist | `brief.json` + `kit/` (the user confirms the short brief) |
 | 2 | strategy | Strategist | `strategy.json` |
 | 3 | concept-script | Copywriter | `concept.json` |
@@ -76,7 +76,10 @@ A gap (no usable source) goes back to Part 1 through the Executive Producer: rew
 ## Rules (always)
 
 - Always start from a finished Content Radar run folder; never from a brief alone.
-- Plan before any search. Generation comes last: brand kit → stock as-is → stock edited → stock + real pack → made in the edit → AI from a reference → fully AI.
+- Plan before any search. Generation comes last: brand kit → stock as-is → stock edited → stock + real pack → made in the edit → stock + stylise (stylised runs only) → AI from a reference → fully AI.
+- Every shot is built from layers; a product shot sits on its own background; light, time of day and atmosphere are their own layers; up to 2 alternate backgrounds when the brief needs them; a brand-colour light on a product or end shot (`knowledge/layer_roles.md`).
+- One style per run (Cinematic by default). Stock is searched for content, never for the look; Exact assets are never stylised (`knowledge/styles.md`).
+- Music follows the plan's music brief: one tempo and style, a planned energy curve; every track is measured before it is picked (`knowledge/music_brief.md`).
 - Truth tag on every asset: **Exact** (real product, pack, logo, price: brand kit only, never stock or AI), **Demo**, **Mood**, **Text/graphics** (`knowledge/truth_tags.md`).
 - No number, rating, ranking, spec or price without a published source; facts are copied word for word.
 - Every file used keeps its source, URL, licence, creator, attribution, licence snapshot and SHA-256. Group C sources are never used. Rejected: any watermark, a competitor's logo or product (same category as the brand), and recognisable faces implying endorsement. Other logos in frame are fine.

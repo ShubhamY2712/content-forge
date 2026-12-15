@@ -21,6 +21,10 @@ Skill: `source-search` (search round, then the download round).
 - **Start where Part 1 left off.** The probe note names the angles that were missing; search those first.
 - **Short queries, many angles.** 1-3 words each; setting, action and mood words; Indian-context words when the shot is in India.
 - **The browser is for a few searches, not a crawl.** 2-4 searches per asset per site, one item page per result you add, never a bulk download. Record every search, even empty ones.
+- **Source for the words.** The `LINE` the search prints is what is said or shown in that shot: the clip must work under it.
+- **Plates and overlays.** Backgrounds and alternates: same framing and light as planned, a different setting. Light and atmosphere overlays: the effect on a plain or black background.
+- **Content, never the look.** In a stylised run no style words in queries; prefer clips that convert well (one clear subject, simple motion, clean background, even light).
+- **Music to the brief.** Tempo range, mood and genre from `plan.music_brief`; note "Content ID Registered" on Pixabay tracks.
 - **Add only what could be used.** Right action and setting, framing that survives the crop, no watermark or competitor product, nobody presenting to camera.
 - **Downloads:** only after the user's yes (state.json `downloads_ok_at`), only the pick and the backup, from the free licence option, then hash, snapshot and the match check.
 

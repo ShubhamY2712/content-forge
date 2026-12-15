@@ -3,7 +3,7 @@
   python tools/storyboard.py <run folder> [--kind auto|sdxl|reference] [--shots SH01,SH03]
 
 Full level (kind sdxl): each shot's prompt from storyboard/prompts.json ({"SH01": "what the frame shows", ...})
-is drawn by SDXL through ComfyUI's local API as a loose marker sketch. ComfyUI is started headless if it is not
+is drawn by SDXL through ComfyUI's local API as a rough frame in the run's style. ComfyUI is started headless if it is not
 already running, and stopped again afterwards. A shot that fails falls back to a reference frame.
 Lite level (kind reference): the main asset's best probe thumbnail, else its brand kit image, else a layout
 sketch that names the shot's layers.
@@ -19,9 +19,16 @@ ROOT = Path(__file__).resolve().parent.parent
 COMFY_URL = "http://127.0.0.1:8188"
 CKPT = "sd_xl_base_1.0.safetensors"
 SDXL_SIZE = {"9:16": (768, 1344), "1:1": (1024, 1024), "4:5": (896, 1152), "16:9": (1344, 768)}
-STYLE = "rough storyboard frame, loose black marker sketch on white paper, grey marker shading, simple shapes, "
-NEGATIVE = "photo, photorealistic, 3d render, colour, text, letters, caption, watermark, logo, signature, border"
 PAPER, INK, MUTED, RULE = "#F6F1E7", "#1C1B18", "#6B655A", "#D9D0BF"
+
+
+def style_prompt(plan):
+    """(prompt prefix, negative prompt) for the run's style: a rough frame in its look (its prompt keywords; its avoid
+    keywords as the negative), Cinematic included, so Approval 1 shows the intended look."""
+    styles = {x["id"]: x for x in json.loads((ROOT / "knowledge/styles.json").read_text(encoding="utf-8"))["styles"]}
+    st = styles.get(plan.get("style", "cinematic"), styles["cinematic"])
+    return ("rough storyboard frame, " + ", ".join(st["prompt_keywords"]) + ", simple composition, ",
+            ", ".join(st["avoid_keywords"] + ["text", "letters", "caption", "watermark", "logo", "signature", "border"]))
 
 
 def data_dir():
@@ -63,12 +70,12 @@ def start_comfy():
     return None
 
 
-def sdxl_frame(prompt, size, seed):
+def sdxl_frame(prompt, size, seed, prefix, negative):
     w, h = size
     wf = {"4": {"class_type": "CheckpointLoaderSimple", "inputs": {"ckpt_name": CKPT}},
           "5": {"class_type": "EmptyLatentImage", "inputs": {"width": w, "height": h, "batch_size": 1}},
-          "6": {"class_type": "CLIPTextEncode", "inputs": {"text": STYLE + prompt, "clip": ["4", 1]}},
-          "7": {"class_type": "CLIPTextEncode", "inputs": {"text": NEGATIVE, "clip": ["4", 1]}},
+          "6": {"class_type": "CLIPTextEncode", "inputs": {"text": prefix + prompt, "clip": ["4", 1]}},
+          "7": {"class_type": "CLIPTextEncode", "inputs": {"text": negative, "clip": ["4", 1]}},
           "3": {"class_type": "KSampler", "inputs": {"seed": seed, "steps": 20, "cfg": 6.0, "sampler_name": "euler",
                                                      "scheduler": "normal", "denoise": 1.0, "model": ["4", 0],
                                                      "positive": ["6", 0], "negative": ["7", 0], "latent_image": ["5", 0]}},
@@ -214,7 +221,7 @@ def main():
             if kind == "sdxl":
                 seed = int(hashlib.sha256(f"{run.name}{s['id']}".encode()).hexdigest()[:8], 16)
                 try:
-                    frame.write_bytes(sdxl_frame(prompts[s["id"]], size, seed))
+                    frame.write_bytes(sdxl_frame(prompts[s["id"]], size, seed, *style_prompt(plan)))
                     entry = {"frame": f"storyboard/{frame.name}", "kind": "sdxl", "prompt": prompts[s["id"]]}
                 except (OSError, RuntimeError, TimeoutError, KeyError) as e:
                     print(f"WARN   {s['id']}: SDXL failed ({str(e)[:100]}), using a reference frame")

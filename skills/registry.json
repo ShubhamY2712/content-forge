@@ -17,7 +17,7 @@
  "skills": [
   {
    "name": "run-control",
-   "version": "1.2.1",
+   "version": "1.3.2",
    "part": "all",
    "order": 0,
    "used_by": "executive-producer",
@@ -35,7 +35,8 @@
    ],
    "knowledge": [
     "examples/README.md",
-    "licences.md"
+    "licences.md",
+    "styles.json"
    ],
    "tools": [
     "tools/validate.py",
@@ -126,7 +127,7 @@
   },
   {
    "name": "concept-script",
-   "version": "1.1.0",
+   "version": "1.2.0",
    "part": 1,
    "order": 3,
    "used_by": "copywriter",
@@ -147,7 +148,9 @@
    "knowledge": [
     "writing_guide.md",
     "radar/breakdown.json",
-    "examples/README.md"
+    "examples/README.md",
+    "styles.json",
+    "music_brief.md"
    ],
    "tools": [
     "tools/validate.py"
@@ -161,7 +164,7 @@
   },
   {
    "name": "shot-plan",
-   "version": "1.1.2",
+   "version": "1.2.0",
    "part": 1,
    "order": 4,
    "used_by": "shot-planner",
@@ -186,7 +189,10 @@
     "platforms.md",
     "sources.md",
     "radar/breakdown.json",
-    "examples/README.md"
+    "examples/README.md",
+    "styles.json",
+    "forge_assets.json",
+    "music_brief.md"
    ],
    "tools": [
     "tools/validate.py",
@@ -202,7 +208,7 @@
   },
   {
    "name": "stock-probe",
-   "version": "1.1.1",
+   "version": "1.2.0",
    "part": 1,
    "order": 5,
    "used_by": "shot-planner",
@@ -238,7 +244,7 @@
   },
   {
    "name": "storyboard",
-   "version": "1.1.0",
+   "version": "1.3.0",
    "part": 1,
    "order": 6,
    "used_by": "shot-planner",
@@ -258,7 +264,8 @@
     "plan.schema.json"
    ],
    "knowledge": [
-    "examples/README.md"
+    "examples/README.md",
+    "styles.json"
    ],
    "tools": [
     "tools/storyboard.py",
@@ -269,12 +276,12 @@
     "local_gpu"
    ],
    "human_approval": false,
-   "description": "Step 6 of Content Forge Part 1 (Shot planner) - one rough frame per shot so the plan can be approved by looking - SDXL marker sketches through ComfyUI on the Full level, probe thumbnails, brand kit images or layout sketches on Lite - plus one storyboard board image. Use after the stock probe passes.",
+   "description": "Step 6 of Content Forge Part 1 (Shot planner) - one rough frame per shot so the plan can be approved by looking - SDXL frames in the run's style through ComfyUI on the Full level, probe thumbnails, brand kit images or layout sketches on Lite - plus one storyboard board image. Use after the stock probe passes.",
    "path": "skills/storyboard/SKILL.md"
   },
   {
    "name": "plan-review",
-   "version": "1.1.1",
+   "version": "1.2.0",
    "part": 1,
    "order": 7,
    "used_by": "creative-director",
@@ -300,7 +307,9 @@
     "writing_guide.md",
     "truth_tags.md",
     "platforms.md",
-    "examples/README.md"
+    "examples/README.md",
+    "styles.json",
+    "music_brief.md"
    ],
    "tools": [
     "tools/render_plan.py",
@@ -315,7 +324,7 @@
   },
   {
    "name": "source-search",
-   "version": "1.0.1",
+   "version": "1.1.1",
    "part": 2,
    "order": 8,
    "used_by": "sourcer",
@@ -338,7 +347,9 @@
    ],
    "knowledge": [
     "sources.md",
-    "licences.md"
+    "licences.md",
+    "styles.json",
+    "music_brief.md"
    ],
    "tools": [
     "tools/source_search.py",
@@ -394,7 +405,7 @@
   },
   {
    "name": "score-pick",
-   "version": "1.0.1",
+   "version": "1.1.1",
    "part": 2,
    "order": 10,
    "used_by": "rights-scoring",
@@ -420,11 +431,14 @@
    "knowledge": [
     "licences.md",
     "platforms.md",
-    "truth_tags.md"
+    "truth_tags.md",
+    "styles.json",
+    "music_brief.md"
    ],
    "tools": [
     "tools/score.py",
-    "tools/validate.py"
+    "tools/validate.py",
+    "tools/music_check.py"
    ],
    "permissions": [
     "internet_read",
@@ -437,7 +451,7 @@
   },
   {
    "name": "sources-review",
-   "version": "1.0.1",
+   "version": "1.1.1",
    "part": 2,
    "order": 11,
    "used_by": "producer",
@@ -463,7 +477,9 @@
    "knowledge": [
     "licences.md",
     "truth_tags.md",
-    "platforms.md"
+    "platforms.md",
+    "styles.json",
+    "music_brief.md"
    ],
    "tools": [
     "tools/render_sources.py",

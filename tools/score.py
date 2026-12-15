@@ -6,7 +6,9 @@ real frames of the top 3 per asset for the agent to look at, then the best pick 
   python tools/score.py frames <run> <asset> <key> <image> [<image> ...]
                                                          frames for a browser result (screenshots of the page's player)
   python tools/score.py judge <run> <asset> <key> --verdict ok|reject --score 1-5 --note "..."
-        [--reason watermark|competitor|endorsement|text|quality|content]
+        [--reason watermark|competitor|endorsement|text|quality|content] [--convert good|fair|poor]
+                                                         --convert is required for 'stock + stylise' assets: how well the
+                                                         clip would convert to the run's style (knowledge/styles.json)
                                                          your verdict after looking at the frames; a reject is also
                                                          written to rights.json as "frame: <reason>: <note>"
   python tools/score.py pick <run> <asset> --pick <key> [--backup <key> | --backup-note "..."] --why "..."
@@ -14,14 +16,17 @@ real frames of the top 3 per asset for the agent to look at, then the best pick 
   python tools/score.py kit <run>                        pick + backup from the brand kit for every brand-kit asset
 
 Keys are "<source>:<source_id>" as in sources/candidates/<asset>.json ("kit:K04" for kit files). Flags from the
-tool (faces, text, watermark, logo) are hints for your eyes, never a verdict.
+tool (faces, text, watermark, logo) are hints for your eyes, never a verdict. scores.json also carries, per asset,
+the words said or shown in its shot ("line") and, for stylised assets, what converts well in the style ("convert").
+Music assets need 'python tools/music_check.py check' on a candidate before it can be picked.
 """
 import argparse, json, math, shutil, subprocess, sys, time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-STOCK = {"stock as-is", "stock edited", "stock + real pack"}
+STOCK = {"stock as-is", "stock edited", "stock + real pack", "stock + stylise"}
+STYLISE = "stock + stylise"
 TOP, FRAMES, MAX_PREVIEW = 3, 5, 40 << 20
 FLAG_TEXTS = ["a clean photo with no text", "a photo with a watermark across it", "a video frame with subtitles or text captions",
               "a photo with a brand logo on a product"]
@@ -31,6 +36,15 @@ REASONS = ["watermark", "competitor", "endorsement", "text", "quality", "content
 
 def rj(p):
     return json.loads(Path(p).read_text(encoding="utf-8-sig"))
+
+
+def one_picture(paths):
+    """True when 2+ frames are byte-for-byte the same file: a page screenshot saved again, not frames of the clip."""
+    paths = [Path(x) for x in paths]
+    return len(paths) > 1 and all(x.is_file() for x in paths) and len({x.read_bytes() for x in paths}) == 1
+
+
+SAME = "are all the same picture: take them from the clip playing, at different moments (not the search page)"
 
 
 def wj(p, data):
@@ -166,6 +180,10 @@ def rank(run, only=None):
     os.environ.setdefault("HF_HOME", str(Path(os.environ.get("FORGE_DATA_DIR") or ROOT / "data") / "hf"))
     plan, rights = rj(run / "plan.json"), rj(run / "rights.json")
     scores = load_scores(run)
+    from lines import for_run, text
+    said = for_run(run)
+    styles = {x["id"]: x for x in rj(ROOT / "knowledge" / "styles.json")["styles"]}
+    style = styles.get(plan.get("style", "cinematic"), styles["cinematic"])
     for a in plan["assets"]:
         aid = a["id"]
         if a["route"] not in STOCK or (only and aid not in only):
@@ -213,7 +231,10 @@ def rank(run, only=None):
             top.append({"key": k, "frames": [str(f.relative_to(run)).replace("\\", "/") for f in frames],
                         "flags": flags_for(frames) if frames else {}, "review": prev.get(k, {}).get("review")})
         scores[aid] = {"media": media, "passed": len(passed), "ranked": ranked, "no_thumb": no_thumb, "top": top,
-                       "clip": any(r["clip"] is not None for r in ranked), "at": time.strftime("%Y-%m-%dT%H:%M:%S")}
+                       "clip": any(r["clip"] is not None for r in ranked), "at": time.strftime("%Y-%m-%dT%H:%M:%S"),
+                       "line": text(said.get(a["shot"], {}))}
+        if a["route"] == STYLISE:
+            scores[aid]["convert"] = {"style": style["name"], "good": style["convertible_stock"], "poor": style["poor_stock"]}
         few = [t["key"] for t in top if len(t["frames"]) < 4 and media == "video"]
         print(f"OK     {aid} {media}: {len(passed)} passed, {len(ranked)} ranked, top {', '.join(t['key'] for t in top) or 'none'}"
               + (f"; under 4 frames: {', '.join(few)} (add page screenshots with 'frames')" if few else "")
@@ -226,9 +247,12 @@ def frames(run, aid, key, images):
     scores = load_scores(run)
     if key not in candidates(run, aid):
         sys.exit(f"ERROR  {key} is not a candidate of {aid}")
+    given = [Path(img) if Path(img).is_absolute() else run / img for img in images]
+    if candidates(run, aid)[key]["media_type"] == "video" and one_picture(given):
+        sys.exit(f"ERROR  {aid} {key}: the {len(given)} frames {SAME}")
     rel = []
     for i, img in enumerate(images, 1):
-        src = Path(img) if Path(img).is_absolute() else run / img
+        src = given[i - 1]
         if not src.exists():
             sys.exit(f"ERROR  not found: {img}")
         dest = run / "sources" / "frames" / aid / f"{key.replace(':', '_')}_{i}{src.suffix.lower()}"
@@ -247,17 +271,20 @@ def frames(run, aid, key, images):
     return 0
 
 
-def judge(run, aid, key, verdict, score, note, reason):
+def judge(run, aid, key, verdict, score, note, reason, convert=None):
     scores = load_scores(run)
     t = next((x for x in scores.get(aid, {}).get("top", []) if x["key"] == key), None)
     if not t:
         sys.exit(f"ERROR  {key} has no frames for {aid}: run 'rank' (or 'frames' for a browser result) first")
     if verdict == "reject" and not reason:
         sys.exit("ERROR  a reject needs --reason")
+    a = next((x for x in rj(run / "plan.json")["assets"] if x["id"] == aid), {})
+    if a.get("route") == STYLISE and verdict == "ok" and not convert:
+        sys.exit(f"ERROR  {aid} will be stylised: say how well the clip converts (--convert good|fair|poor)")
     if key not in rj(run / "rights.json")["assets"].get(aid, {}):
         sys.exit(f"ERROR  {aid} {key} is not in rights.json: run 'py tools/rights.py check <run>' first")
     t["review"] = {"verdict": verdict, "score": score, "note": note, "reason": reason or "",
-                   "at": time.strftime("%Y-%m-%dT%H:%M:%S")}
+                   "at": time.strftime("%Y-%m-%dT%H:%M:%S"), **({"convert": convert} if convert else {})}
     wj(scores_path(run), scores)
     if verdict == "reject":
         rights = rj(run / "rights.json")
@@ -287,6 +314,17 @@ def entry(run, aid, key):
         sys.exit(f"ERROR  {aid} {key}: look at its frames and record a verdict with 'judge' first")
     if t["review"]["verdict"] != "ok":
         sys.exit(f"ERROR  {aid} {key}: judged {t['review']['verdict']}")
+    if c["media_type"] == "video" and one_picture([run / f for f in t.get("frames", [])]):
+        sys.exit(f"ERROR  {aid} {key}: its judged frames {SAME}; then judge again")
+    a = next(x for x in rj(run / "plan.json")["assets"] if x["id"] == aid)
+    if a["route"] == STYLISE and t["review"].get("convert") not in ("good", "fair"):
+        sys.exit(f"ERROR  {aid} {key}: converts {t['review'].get('convert', 'not judged')} to the style: pick a clip that converts well")
+    import music_check
+    if music_check.is_music(a):
+        m = t.get("music") or {}
+        if m.get("verdict") not in ("keep", "keep with note"):
+            sys.exit(f"ERROR  {aid} {key}: music check {m.get('verdict', 'not run')}"
+                     + (f" ({'; '.join(m.get('reasons', []))})" if m.get("reasons") else "") + ": run tools/music_check.py check")
     ranked = next((x for x in load_scores(run)[aid]["ranked"] if x["key"] == key), {})
     return {"key": key, "source": c["source"], "source_id": c["source_id"], "page_url": c["page_url"], "title": c.get("title", ""),
             "creator": c.get("creator", ""), "creator_url": c.get("creator_url", ""), "licence": c["licence"],
@@ -295,10 +333,22 @@ def entry(run, aid, key):
             "download_url": c.get("download_url", ""), "clip": ranked.get("clip"), "context": ranked.get("context"),
             "score": t["review"]["score"], "note": t["review"]["note"],
             "scored_frame": (t["frames"] or [""])[len(t["frames"]) // 2] if c["media_type"] in ("video", "photo") else "",
-            **({"track_url": c["files"][0]["url"]} if c["source"] == "unsplash" and c.get("files") else {})}
+            **({"track_url": c["files"][0]["url"]} if c["source"] == "unsplash" and c.get("files") else {}),
+            **({"convert": t["review"]["convert"]} if t["review"].get("convert") else {}),
+            **({"music": {k: t["music"][k] for k in ("bpm", "duration_s", "verdict", "fixes")}} if t.get("music") else {})}
+
+
+def content_id(run, aid, key):
+    """True when the Sourcer's note or the judge's note marks the track 'Content ID Registered' (Pixabay)."""
+    c = candidates(run, aid).get(key, {})
+    t = next((x for x in load_scores(run).get(aid, {}).get("top", []) if x["key"] == key), {})
+    return "content id" in " ".join([c.get("note", ""), (t.get("review") or {}).get("note", "")]).lower()
 
 
 def pick(run, aid, pk, backup, backup_note, why):
+    if content_id(run, aid, pk):
+        sys.exit(f"ERROR  {pk} is 'Content ID Registered': never the pick (a claim can block the ad); "
+                 "use it at most as the backup, with a note")
     if not backup and not backup_note:
         sys.exit("ERROR  give --backup <key>, or --backup-note saying why there is no usable second candidate")
     if backup == pk:
@@ -348,6 +398,7 @@ def main(argv=None):
     j = sub.add_parser("judge"); j.add_argument("run"); j.add_argument("asset"); j.add_argument("key")
     j.add_argument("--verdict", choices=["ok", "reject"], required=True); j.add_argument("--score", type=int, choices=range(1, 6), required=True)
     j.add_argument("--note", required=True); j.add_argument("--reason", choices=REASONS)
+    j.add_argument("--convert", choices=["good", "fair", "poor"])
     p = sub.add_parser("pick"); p.add_argument("run"); p.add_argument("asset"); p.add_argument("--pick", required=True)
     p.add_argument("--backup"); p.add_argument("--backup-note"); p.add_argument("--why", required=True)
     g = sub.add_parser("gap"); g.add_argument("run"); g.add_argument("asset"); g.add_argument("--reason", required=True)
@@ -360,7 +411,7 @@ def main(argv=None):
     if a.cmd == "frames":
         return frames(run, a.asset, a.key, a.images)
     if a.cmd == "judge":
-        return judge(run, a.asset, a.key, a.verdict, a.score, a.note, a.reason)
+        return judge(run, a.asset, a.key, a.verdict, a.score, a.note, a.reason, a.convert)
     if a.cmd == "pick":
         return pick(run, a.asset, a.pick, a.backup, a.backup_note, a.why)
     if a.cmd == "gap":

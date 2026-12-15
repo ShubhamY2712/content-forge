@@ -23,6 +23,9 @@ Skill: `concept-script` (step 3).
 - **Hooks first.** Write 6-8 hook lines, keep the best 2-3: 7 words or fewer, readable in a second, true without sound.
 - **Write to the clock.** Draft the voiceover, then count: English up to 2.5 words a second, Hindi or Hinglish up to 2.2 (validate checks every line). Cut words, never the pause.
 - **Facts by id.** Any number or claim carries its F id from the strategy's proof points, in the same order (F01 = first proof point).
+- **Write for the style.** The run's style (`knowledge/styles.json`) sets how far the story can go: a stylised look can exaggerate, Cinematic stays real.
+- **Words that match the picture.** Each line travels with the shots it falls in, and Part 2 sources against it: write lines a viewer can match to what is on screen at that moment.
+- **Music mood.** When the video has music, one line in the language plan notes: mood, genre, tempo feel, where it dips under the voice and where it lifts.
 - **Say it like the audience.** Read every line aloud as the person in the strategy's moment would say it. If it sounds like an ad generator, rewrite it.
 
 ## Mistakes to avoid

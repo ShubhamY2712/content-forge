@@ -20,7 +20,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools" / "mcp"))
 sys.path.insert(0, str(ROOT / "tools"))
-STOCK = {"stock as-is", "stock edited", "stock + real pack"}
+STOCK = {"stock as-is", "stock edited", "stock + real pack", "stock + stylise"}
+STYLISE = "stock + stylise"
 CONTEXT_EXTRA = 2
 
 # media -> API sources searched by default (Pexels joins video and photo when PEXELS_API_KEY is set).
@@ -187,6 +188,14 @@ def search(run, aid, n=20):
     where = {"video": "Pexels (then Mixkit, Coverr)", "photo": "Pexels", "audio": "Pixabay sound effects / Mixkit",
              "music": "Pixabay Music / Mixkit / YouTube Audio Library"}[s["media"]]
     print(f"NOTE   {aid}: browser next ({where}): a few searches, record each with 'browse', add usable results with 'add'")
+    from lines import for_run, text
+    said = text(for_run(run).get(a["shot"], {}))
+    if said:
+        print(f"LINE   {aid} ({a['shot']}): {said}: the clip has to work under these words")
+    if a.get("alt_of"):
+        print(f"NOTE   {aid}: alternate background for {a['alt_of']}: same framing and light as the main one, a different setting")
+    if a["route"] == STYLISE:
+        print(f"NOTE   {aid}: will be stylised: never put style words in the query; look for clear subjects, simple motion, clean backgrounds")
     return 0
 
 

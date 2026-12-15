@@ -206,6 +206,42 @@
          ],
          "additionalProperties": false
         }
+       },
+       "music": {
+        "type": "object",
+        "description": "music_check.py result (verdict, fixes for the edit)",
+        "properties": {
+         "bpm": {
+          "type": "number"
+         },
+         "duration_s": {
+          "type": "number"
+         },
+         "verdict": {
+          "enum": [
+           "keep",
+           "keep with note"
+          ]
+         },
+         "fixes": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         }
+        },
+        "required": [
+         "verdict",
+         "fixes"
+        ],
+        "additionalProperties": true
+       },
+       "convert": {
+        "enum": [
+         "good",
+         "fair"
+        ],
+        "description": "Convertibility to the run's style (stock + stylise assets)"
        }
       },
       "required": [
@@ -407,6 +443,42 @@
          ],
          "additionalProperties": false
         }
+       },
+       "music": {
+        "type": "object",
+        "description": "music_check.py result (verdict, fixes for the edit)",
+        "properties": {
+         "bpm": {
+          "type": "number"
+         },
+         "duration_s": {
+          "type": "number"
+         },
+         "verdict": {
+          "enum": [
+           "keep",
+           "keep with note"
+          ]
+         },
+         "fixes": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         }
+        },
+        "required": [
+         "verdict",
+         "fixes"
+        ],
+        "additionalProperties": true
+       },
+       "convert": {
+        "enum": [
+         "good",
+         "fair"
+        ],
+        "description": "Convertibility to the run's style (stock + stylise assets)"
        }
       },
       "required": [
@@ -496,6 +568,45 @@
     "at"
    ],
    "additionalProperties": false
+  },
+  "waivers": {
+   "type": "array",
+   "description": "Checks the user waived for one file at Approval 2 (download.py waive, only after the user's yes); validate shows them as WAIVED",
+   "items": {
+    "type": "object",
+    "properties": {
+     "asset": {
+      "type": "string"
+     },
+     "role": {
+      "enum": [
+       "pick",
+       "backup"
+      ]
+     },
+     "check": {
+      "enum": [
+       "licence snapshot",
+       "page snapshot"
+      ]
+     },
+     "reason": {
+      "type": "string",
+      "minLength": 1
+     },
+     "at": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "asset",
+     "role",
+     "check",
+     "reason",
+     "at"
+    ],
+    "additionalProperties": false
+   }
   }
  },
  "required": [

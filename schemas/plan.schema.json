@@ -148,6 +148,7 @@
        "stock edited",
        "stock + real pack",
        "made in edit",
+       "stock + stylise",
        "AI from reference",
        "fully AI"
       ]
@@ -240,7 +241,8 @@
         "enum": [
          "likely",
          "weak",
-         "none"
+         "none",
+         "failed"
         ]
        },
        "searched": {
@@ -261,6 +263,18 @@
           "kept": {
            "type": "integer",
            "minimum": 0
+          },
+          "via": {
+           "enum": [
+            "api",
+            "browser",
+            "web-search"
+           ],
+           "description": "api = tools/probe.py; browser = a real search on the site in a browser (Pexels, Mixkit, Pixabay music); web-search = a search engine result, which does not count as searching the site"
+          },
+          "error": {
+           "type": "string",
+           "description": "Why this search did not run (no network, source down, key missing). An error is not a finding."
           }
          },
          "required": [
@@ -451,6 +465,11 @@
        "backup"
       ],
       "additionalProperties": false
+     },
+     "alt_of": {
+      "type": "string",
+      "pattern": "^A[0-9]{2}$",
+      "description": "Alternate background: the main L1 asset of the same shot it can replace"
      }
     },
     "required": [
@@ -659,6 +678,101 @@
      "minimum": 0
     }
    },
+   "additionalProperties": false
+  },
+  "style": {
+   "enum": [
+    "cinematic",
+    "anime-handdrawn",
+    "anime-painterly",
+    "3d-family-film"
+   ],
+   "description": "Same as state.settings.style (knowledge/styles.md)"
+  },
+  "brand_light": {
+   "type": "object",
+   "description": "Brand-colour light accent (knowledge/layer_roles.md)",
+   "properties": {
+    "colour": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "kit_ref": {
+     "type": "string",
+     "pattern": "^K[0-9]{2}$"
+    },
+    "dropped": {
+     "type": "boolean"
+    },
+    "reason": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "colour"
+   ],
+   "additionalProperties": false
+  },
+  "music_brief": {
+   "type": "object",
+   "description": "What the music must do (knowledge/music_brief.md); required when the plan has music",
+   "properties": {
+    "bpm": {
+     "type": "array",
+     "items": {
+      "type": "number",
+      "minimum": 40,
+      "maximum": 220
+     },
+     "minItems": 2,
+     "maxItems": 2
+    },
+    "mood": {
+     "type": "string"
+    },
+    "genre": {
+     "type": "string"
+    },
+    "vocals": {
+     "type": "boolean"
+    },
+    "energy": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "properties": {
+       "at_s": {
+        "type": "number",
+        "minimum": 0
+       },
+       "level": {
+        "enum": [
+         "low",
+         "mid",
+         "high"
+        ]
+       },
+       "why": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "at_s",
+       "level",
+       "why"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "required": [
+    "bpm",
+    "mood",
+    "genre",
+    "vocals",
+    "energy"
+   ],
    "additionalProperties": false
   }
  },

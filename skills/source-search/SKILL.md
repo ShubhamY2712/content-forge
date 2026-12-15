@@ -16,6 +16,9 @@ You work on **one asset**. Up to four Sourcers run at once, each on its own asse
 - In the run: `plan.json` (your asset: description, search brief, probe results and note from Part 1, production note), `state.json`.
 - `knowledge/sources.md` (which sources, which route), `knowledge/licences.md` (licence per source).
 - The Part 1 probe: its `note` often says exactly where to look next. Start there.
+- The words said or shown in your asset's shot: `search` prints them as a `LINE` (also under the shot's direction in plan.md). The clip has to work under those words: a man saying "Can you hear me?" needs a phone at his ear, not a man listening to music.
+- Alternate backgrounds (`alt_of`): same framing and light as the main background, a different setting. Light and atmosphere overlays (L9 `Light / sun`, `Atmosphere`): search for the effect on a plain or black background ("light leak", "dust particles", "sun flare") so it can be laid over the shot.
+- Stylised runs (`stock + stylise` assets): search for content only, never for the look (no "anime", "cartoon" in queries); prefer one clear subject, simple motion, clean backgrounds and even light (the style's `convertible_stock` in `knowledge/styles.json`).
 
 ## Steps: search round
 
@@ -23,7 +26,7 @@ You work on **one asset**. Up to four Sourcers run at once, each on its own asse
 2. **Browser** (`browser<N>`), a few searches, never bulk:
    - video and photo: Pexels first (strongest for Indian settings), e.g. `https://www.pexels.com/search/videos/<query>/?orientation=portrait`; then Mixkit or Coverr if Pexels is thin;
    - sound effects: Pixabay sound effects, Mixkit sound effects;
-   - music: Pixabay Music, Mixkit music, YouTube Audio Library (only "no attribution required"); instrumental only.
+   - music: Pixabay Music, Mixkit music, YouTube Audio Library (only "no attribution required"); instrumental only; follow `plan.music_brief` (tempo range, mood, genre; sites with a BPM or mood filter: use it). For Pixabay tracks marked "Content ID Registered", note it in `--note` (Rights & scoring decides).
    Use 2-4 short queries per asset, different angles from the API queries (a setting word, an action word, a mood word). Record **every** search, including the empty ones: `py tools/source_search.py browse <run> <asset> --source pexels --query "mumbai local" --total 40`.
 3. **Add usable browser results** (up to 6 per asset): open the item page, read the creator, size and length, save a screenshot of the item as `sources/thumbs/<asset>/<source>_<id>.png`, then
    `py tools/source_search.py add <run> <asset> --source pexels --id <id> --page <item url> --title "<title>" --creator "<name>" --width <w> --height <h> --duration <s> --thumb sources/thumbs/<asset>/pexels_<id>.png --query "<query>" --note "<what you saw: the moment, faces, marks>"`. The title is the page's own title; your observations go in `--note`, so reports stay readable.
@@ -35,7 +38,7 @@ You work on **one asset**. Up to four Sourcers run at once, each on its own asse
 The Executive Producer asks the user once, with `py tools/download.py plan <run>` (sources and file count). Downloads start only when `state.json` has `downloads_ok_at`.
 
 1. API sources: `py tools/download.py run <run> --assets <asset>`. A clip that is the pick or backup of more than one asset is downloaded once; the others point to the same file. downloads the pick and the backup into `assets/originals/`, hashes them (SHA-256), saves the licence page and the item page (the licence snapshot) and compares a frame of the download with the frame that was scored.
-2. Browser sources: download the one file from the item page (the free licence option; for Mixkit, check it says Free License, not Restricted), then `py tools/download.py register <run> <asset> pick|backup <downloaded file>`. If the snapshot cannot be fetched (the site blocks scripts), save the licence page and the item page from the browser as files and add `--snapshot <licence page file> <item page file>`.
+2. Browser sources: download the one file from the item page (the free licence option; for Mixkit, check it says Free License, not Restricted), then `py tools/download.py register <run> <asset> pick|backup <downloaded file>`. If the snapshot cannot be fetched (the site blocks scripts), save the licence page and the item page from the browser as files and add `--snapshot <licence page file> <item page file>`. If the site will not show the page at all (a Cloudflare 403), stop and ask the Executive Producer: only on the user's yes, `py tools/download.py waive <run> <asset> pick|backup licence|page --reason "<what happened; user said go ahead>"`.
 3. If the match check fails, look at `sources/frames/<asset>/<role>_download_*.jpg` next to the scored frames. A different clip: delete it, find the right file. The same clip (for example a page screenshot that includes the player's frame): register again with `--checked-by-eye "<what you compared>"`.
 4. `py tools/download.py verify <run>` must end with `OK`.
 

@@ -4,6 +4,11 @@
  "hook": "H1",
  "length_s": 20,
  "master_format": "9:16",
+ "style": "cinematic",
+ "brand_light": {
+  "colour": "#B5502F",
+  "kit_ref": "K04"
+ },
  "shots": [
   {
    "id": "SH01",
@@ -512,6 +517,26 @@
    "truth_tag": "Text/graphics",
    "route": "made in edit",
    "production_note": "One grade per time of day so the clock story reads."
+  },
+  {
+   "id": "A21",
+   "shot": "SH03",
+   "layer": "L9 Lighting and finish",
+   "asset": "Brand-colour light",
+   "description": "Warm terracotta rim light from behind the flask, in the brand colour",
+   "truth_tag": "Mood",
+   "route": "made in edit",
+   "production_note": "Soft #B5502F glow behind the pack at 30% opacity; light only, the pack keeps its real colours."
+  },
+  {
+   "id": "A22",
+   "shot": "SH06",
+   "layer": "L1 Background",
+   "asset": "Gradient",
+   "description": "Cream to terracotta gradient behind the packshot, logo and button",
+   "truth_tag": "Text/graphics",
+   "route": "made in edit",
+   "production_note": "Brand cream #F7F1E8 at the top to terracotta #B5502F at the bottom; the packshot sits on it with a soft shadow."
   }
  ],
  "facts": [

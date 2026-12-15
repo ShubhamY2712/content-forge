@@ -21,6 +21,9 @@ Skills: `rights-check` (step 9), `score-pick` (step 10).
 - **Mechanical first, eyes second.** The tools reject what rules can reject; you look at what they cannot see.
 - **Frames decide.** Four to six real frames per top candidate, every one looked at: watermarks hide in corners, a competitor's earbud is a few pixels, a presenter's look into the lens is an endorsement.
 - **Score fit honestly.** 5 = carries the shot as directed with little treatment; 3 = usable with a crop or grade; 1-2 = wrong action, place or people. Your scores feed the Producer's review.
+- **Measure the music.** Every track you would judge ok gets `tools/music_check.py check` first: tempo, length, loop, lift against the brief. Mood and genre are your call; a wrong one is a reject.
+- **Judge conversion in stylised runs.** For `stock + stylise` assets, `--convert good|fair|poor`; poor never becomes a pick.
+- **Fit includes the words.** A clip that fights the shot's line (in scores.json) is not a fit.
 - **Best per asset, with a real backup.** The backup must carry the same shot if the pick fails (download error, client veto).
 - **Gaps are honest.** No usable candidate after the browser round → a gap with a proposal; you do not change the plan.
 

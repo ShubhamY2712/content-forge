@@ -9,7 +9,7 @@ Part 2 steps are checked once Approval 1 is given (state.status approved_1 or la
 
 Prints OK / MISSING / ERROR per step. Exit 1 if any error.
 """
-import hashlib, json, sys
+import hashlib, json, re, sys
 from pathlib import Path
 from jsonschema import Draft202012Validator, FormatChecker
 from referencing import Registry, Resource
@@ -19,12 +19,19 @@ PARAMS = {p["id"]: p for p in json.loads((ROOT / "knowledge/radar/parameters.jso
 BD = json.loads((ROOT / "knowledge/radar/breakdown.json").read_text(encoding="utf-8"))
 BEATS = [s for s in BD["shots"] if not s.startswith("All beats")]
 ASSETS = {l["layer"]: set(l["assets"]) for l in BD["layers"]}
+for _layer, _names in json.loads((ROOT / "knowledge/forge_assets.json").read_text(encoding="utf-8"))["layers"].items():
+    ASSETS[_layer] |= set(_names)  # Content Forge's own asset names (the Radar copy is never edited)
+STYLES = {x["id"]: x for x in json.loads((ROOT / "knowledge/styles.json").read_text(encoding="utf-8"))["styles"]}
 FULL = next(l for l in ASSETS if l.startswith("Full frame"))
 FOOTAGE = ASSETS["L12 Footage type"]
 NOT_ASSETS = {"L10 Ad text and platform": "goes in plan.placements / concept.ad_copy",
               "L11 Interactive stickers": "not made by Content Forge", "L12 Footage type": "goes in shot.footage_type"}
 VISIBLE = {"L1 Background", "L2 Product", "L4 People / characters", FULL}
-STOCK = {"stock as-is", "stock edited", "stock + real pack"}
+STOCK = {"stock as-is", "stock edited", "stock + real pack", "stock + stylise"}
+STYLISE = "stock + stylise"
+OVER = {"L3 Props and set", "L5 On-creative text", "L6 Graphic elements", "L7 Brand", "L8 CTA", "L9 Lighting and finish"}
+MUSIC = {"Music (licensed)", "Music (original)", "Music (trending)"}
+BRAND_LIGHT = "Brand-colour light"
 AI = {"AI from reference", "fully AI"}
 ROUTES = {"Exact": {"brand kit", "made in edit"}, "Demo": {"brand kit"} | STOCK, "Text/graphics": {"made in edit"}}
 CLAIMS = {"Stats / numbers", "Quote / testimonial text", "Offer / price text", "MRP strike-through", "Promo code",
@@ -121,6 +128,8 @@ def brief_errors(b, r):
             errs.append(f"brand_kit {k['id']}: needs a file in the run folder")
         elif not (r.dir / k["file"]).exists():
             errs.append(f"brand_kit {k['id']}: file not found: {k['file']}")
+        elif not re.match(rf"{k['id']}(?!\d)", Path(k["file"]).name):  # kit files start with their id (fetch_kit: <id>_...)
+            errs.append(f"brand_kit {k['id']}: file {k['file']} belongs to another kit id (fetch it again as {k['id']})")
     if not b["confirmed_by_user"]:
         errs.append("brief.json: waiting for the user to confirm the short brief")
     return errs
@@ -179,6 +188,79 @@ def concept_errors(c, r):
 FORMAT_WORDS = {"portrait", "landscape", "vertical", "horizontal", "square"}
 
 
+def layer_errors(p, shots, assets, by_shot):
+    """Every shot layered; product shots on their own background; alternates; brand-colour light (layer_roles.md)."""
+    errs = []
+    for sid, s in shots.items():
+        mine = by_shot[sid]
+        if not any(a["layer"] in OVER for a in mine):
+            errs.append(f"{sid}: not layered: add at least one layer over the subject (light L9, text L5, graphics L6, "
+                        "brand L7, CTA L8 or props L3)")
+        if any(a["layer"] == "L2 Product" for a in mine):
+            # the product sits on its own layer: over an L1 Background, or composited into a stock plate ('stock + real pack')
+            if not any((a["layer"] == "L1 Background" and not a.get("alt_of")) or a["route"] == "stock + real pack" for a in mine):
+                errs.append(f"{sid}: shows the product but has no L1 Background of its own: the product goes on its own layer")
+            m = assets.get(s["main_asset"])
+            if m and m["layer"] == FULL:
+                errs.append(f"{sid}: shows the product, so its main asset cannot be one Full frame clip")
+    alts = {}
+    for aid, a in assets.items():
+        if not a.get("alt_of"):
+            continue
+        main = assets.get(a["alt_of"])
+        if a["layer"] != "L1 Background":
+            errs.append(f"{aid}: only an L1 Background can be an alternate (alt_of)")
+        elif not main or main["layer"] != "L1 Background" or main["shot"] != a["shot"] or main.get("alt_of"):
+            errs.append(f"{aid}: alt_of {a['alt_of']} must be the main L1 Background of the same shot")
+        else:
+            alts.setdefault(a["alt_of"], []).append(aid)
+    errs += [f"{m}: {len(v)} alternates (at most 2)" for m, v in alts.items() if len(v) > 2]
+    bl = p.get("brand_light")
+    lights = [a for a in assets.values() if a["asset"] == BRAND_LIGHT]
+    errs += [f"{a['id']}: the brand-colour light is made in the edit (route 'made in edit')" for a in lights if a["route"] != "made in edit"]
+    if not bl:
+        errs.append("brand_light missing: give the kit colour (plan.brand_light.colour), or drop it with a reason")
+    elif bl.get("dropped"):
+        if not bl.get("reason"):
+            errs.append("brand_light dropped without a reason (the Creative Director says why)")
+    elif shots:
+        last = max(shots.values(), key=lambda x: x["start_s"])["id"]
+        product = {sid for sid, v in by_shot.items() if any(a["layer"] == "L2 Product" for a in v)}
+        if not any(a["shot"] in product | {last} for a in lights):
+            errs.append(f"no '{BRAND_LIGHT}' asset (L9) on a product shot or the end shot ({last})")
+    return errs
+
+
+def style_errors(p, r):
+    errs = []
+    style = p.get("style", "cinematic")
+    want = r.settings().get("style")
+    if want and style != want:
+        errs.append(f"plan style {style} differs from the run setting {want}")
+    stylised = [a["id"] for a in p["assets"] if a["route"] == STYLISE]
+    if stylised and not STYLES.get(style, {}).get("stylise"):
+        errs.append(f"{', '.join(stylised)}: 'stock + stylise' only in a stylised run (style is {style})")
+    return errs
+
+
+def music_brief_errors(p):
+    if not any(a["asset"] in MUSIC for a in p["assets"]):
+        return []
+    b = p.get("music_brief")
+    if not b:
+        return ["the plan has music but no music_brief (bpm range, mood, genre, vocals, energy)"]
+    errs = []
+    lo, hi = b["bpm"]
+    if lo >= hi:
+        errs.append(f"music_brief.bpm {lo}-{hi}: the low end must be under the high end")
+    at = [x["at_s"] for x in b["energy"]]
+    if at != sorted(at) or at[0] > TOL or at[-1] >= p["length_s"]:
+        errs.append("music_brief.energy: points in time order, the first at 0 s, all inside the video")
+    if b["vocals"] and any(a["asset"] == "Voice-over" for a in p["assets"]):
+        errs.append("music_brief.vocals is true but the video has a voiceover: voice-free music only")
+    return errs
+
+
 def plan_errors(p, r):
     errs = []
     shots = {s["id"]: s for s in p["shots"]}
@@ -222,6 +304,10 @@ def plan_errors(p, r):
             errs.append(f"{last}: the last shot needs an L8 CTA asset")
         if shots[last]["end_s"] - shots[last]["start_s"] < CTA_MIN_S - TOL:
             errs.append(f"{last}: the CTA shot is under {CTA_MIN_S:g} s")
+
+    errs += layer_errors(p, shots, assets, by_shot)
+    errs += style_errors(p, r)
+    errs += music_brief_errors(p)
 
     for aid, a in assets.items():
         w = f"{aid}"
@@ -271,21 +357,44 @@ def plan_errors(p, r):
     return errs
 
 
+PROBE_API = {"pixabay", "unsplash", "openverse", "freesound"}  # the sources tools/probe.py searches
+
+
+def left_stock_errors(a):
+    """An asset that was probed and then moved off stock: allowed only when the site searches really ran, the
+    browser source included (Pexels, Mixkit; a search-engine result does not count). Otherwise it stays stock and
+    Part 2 searches again."""
+    pr, ok = a["probe"], [x for x in a["probe"]["searched"] if "error" not in x]
+    why = []
+    api = [x for x in ok if x.get("via", "api" if x["source"] in PROBE_API else "") == "api"]  # older probes have no via
+    music = a.get("search", {}).get("media") == "music" or "music" in a["asset"].lower()  # music has no API source
+    if pr["status"] == "failed" or (not music and not api):
+        why.append("the API searches did not run")
+    if not any(x.get("via") == "browser" for x in ok):
+        why.append("no browser search (Pexels, Mixkit)")
+    return [f"{a['id']}: moved off stock to '{a['route']}' but {' and '.join(why)}; keep the stock route and note a GAP "
+            "so Part 2 searches again"] if why else []
+
+
 def probe_status(p, run):
-    """Done when every stock-route asset has a probe. Errors: 'none' still on a stock route, weak without a note,
-    missing thumbnails."""
+    """Done when every stock-route asset has a probe. Errors: 'none' still on a stock route, weak or failed without a
+    note, missing thumbnails, an asset moved off stock without real searches (left_stock_errors)."""
     errs, todo = [], []
     for a in p["assets"]:
         if a["route"] not in STOCK:
+            if a.get("probe"):
+                errs += left_stock_errors(a)
             continue
         pr = a.get("probe")
         if not pr:
             todo.append(a["id"]); continue
         if pr["status"] == "none":
             errs.append(f"{a['id']}: probe found nothing but the route is still '{a['route']}' (rewrite the shot or move the route)")
+        if pr["status"] == "failed" and not pr.get("note"):
+            errs.append(f"{a['id']}: every search failed; rerun the probe, or keep the stock route with a GAP note for Part 2")
         if pr["status"] == "weak" and not pr.get("note"):
             errs.append(f"{a['id']}: weak probe needs a note (what is missing, what Part 2 should try)")
-        if pr["status"] != "none" and not pr["top"]:
+        if pr["status"] not in ("none", "failed") and not pr["top"]:
             errs.append(f"{a['id']}: probe is {pr['status']} but lists no top results")
         for t in pr["top"]:
             if not (Path(run) / t["thumb"]).exists():
@@ -339,6 +448,12 @@ def sha256(path):
         for chunk in iter(lambda: f.read(1 << 20), b""):
             h.update(chunk)
     return h.hexdigest()
+
+
+def one_picture(paths):
+    """2+ frames that are byte-for-byte the same file (same rule as tools/score.py)."""
+    paths = [Path(x) for x in paths]
+    return len(paths) > 1 and all(x.is_file() for x in paths) and len({x.read_bytes() for x in paths}) == 1
 
 
 def sourced_assets(p):
@@ -439,12 +554,21 @@ def pick_status(p, run):
                     errs.append(f"{a['id']} {role} {e['key']}: frames not looked at and judged ok (score.py judge)")
                 elif a["search"]["media"] == "video" and len(t["frames"]) < MIN_FRAMES:
                     errs.append(f"{a['id']} {role} {e['key']}: judged on {len(t['frames'])} frame(s); look at 4-6 real frames")
+                elif a["search"]["media"] == "video" and one_picture([run / f for f in t["frames"]]):
+                    errs.append(f"{a['id']} {role} {e['key']}: its judged frames are all the same picture (a page screenshot); "
+                                f"take frames from the clip playing and judge again")
+                if a["asset"] in MUSIC and (not t or (t.get("music") or {}).get("verdict") not in ("keep", "keep with note")):
+                    errs.append(f"{a['id']} {role} {e['key']}: no passing music check (tools/music_check.py check)")
+                if a["route"] == STYLISE and e.get("convert") not in ("good", "fair"):
+                    errs.append(f"{a['id']} {role} {e['key']}: convertibility to the style not judged good or fair (score.py judge --convert)")
     return errs, todo
 
 
-def download_status(p, run, state):
+def download_status(p, run, state, waived=None):
+    """Errors and to-dos; a snapshot the user waived (sources.waivers) goes into `waived` instead of the errors."""
     run = Path(run)
     src = jload(run / "sources.json") or {"assets": {}}
+    waivers = {(w["asset"], w["role"], w["check"]): w["reason"] for w in src.get("waivers", [])}
     want = [(a["id"], r, src["assets"][a["id"]][r]) for a in sourced_assets(p) if a["id"] in src["assets"]
             for r in ("pick", "backup") if src["assets"][a["id"]].get(r)]
     if not (state or {}).get("downloads_ok_at"):
@@ -465,8 +589,13 @@ def download_status(p, run, state):
         for w in need:
             sn = snap.get(w) or {}
             if not sn.get("file"):
+                why = waivers.get((aid, role, f"{w} snapshot"))
+                if why is not None:
+                    if waived is not None:
+                        waived.append(f"{aid} {role}: no {w} snapshot ({sn.get('error', 'missing')}); user waived: {why}")
+                    continue
                 errs.append(f"{aid} {role}: no {w} snapshot ({sn.get('error', 'missing')}): save the page in the browser and "
-                            f"register again with --snapshot")
+                            f"register again with --snapshot (or 'download.py waive' if the user says go ahead without it)")
             elif not (run / sn["file"]).exists() or sha256(run / sn["file"]) != sn["sha256"]:
                 errs.append(f"{aid} {role}: {w} snapshot missing or changed")
     return errs, todo
@@ -560,8 +689,9 @@ def main(run):
     st = r.state or {}
     in_part2 = st.get("status") in PART2 or (st.get("status") == "running" and st.get("part", 1) >= 2)
     if resume is None and in_part2 and r.ok("plan"):
+        waived = []
         for step, fn in (("source-search", search_status), ("rights-check", rights_status), ("score-pick", pick_status),
-                         ("download", lambda p, d: download_status(p, d, r.state)), ("sources-review", sources_review_status)):
+                         ("download", lambda p, d: download_status(p, d, r.state, waived)), ("sources-review", sources_review_status)):
             if failed or resume:
                 errs, missing = [], ["earlier step first"]
             else:
@@ -570,6 +700,9 @@ def main(run):
             print(f"{status:7} {step}" + (f"  ({', '.join(missing)})" if missing and not errs else ""))
             for e in errs[:25]:
                 print("        ", e)
+            for w in waived:
+                print("WAIVED  ", w)
+            waived.clear()
             if status != "OK" and resume is None:
                 resume = step
             failed |= bool(errs)

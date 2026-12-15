@@ -16,9 +16,10 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from report_kit import kit  # noqa: E402
 
-STOCK = {"stock as-is", "stock edited", "stock + real pack"}
+STOCK = {"stock as-is", "stock edited", "stock + real pack", "stock + stylise"}
 SPLIT_COLORS = {"stock": "var(--forest)", "brand kit": "var(--ochre)", "made in edit": "var(--slate)", "AI": "var(--plum)",
-                "gap": "var(--brick)"}
+                "stylised": "var(--teal)", "gap": "var(--brick)"}
+STYLES = {x["id"]: x for x in json.loads((ROOT / "knowledge/styles.json").read_text(encoding="utf-8"))["styles"]}
 TRUTH_CLS = {"Exact": "exact", "Demo": "paid", "Mood": "organic", "Text/graphics": "format"}
 MEDIA_ICON = {"video": "video-camera", "photo": "image", "audio": "waveform", "music": "music-notes"}
 
@@ -68,7 +69,8 @@ def route_split(plan):
     out = {}
     for s in plan["shots"]:
         r = assets[s["main_asset"]]["route"]
-        b = "stock" if r in STOCK else "brand kit" if r == "brand kit" else "made in edit" if r == "made in edit" else "AI"
+        b = ("stylised" if r == "stock + stylise" else "stock" if r in STOCK else "brand kit" if r == "brand kit"
+             else "made in edit" if r == "made in edit" else "AI")
         out[b] = out.get(b, 0) + s["end_s"] - s["start_s"]
     return out
 
@@ -80,6 +82,12 @@ def plan_report(run):
                  ("shots", "Shots, layers and assets"), ("facts", "Facts and placements"), ("review", "Review"))
     split = plan.get("split") or route_split(plan)
     assets = plan["assets"]
+    sys.path.insert(0, str(ROOT / "tools"))
+    from lines import shot_lines, text
+    said = shot_lines(plan, concept)
+    style = STYLES.get(plan.get("style", "cinematic"), STYLES["cinematic"])
+    bl = plan.get("brand_light") or {}
+    mb = plan.get("music_brief")
     ctx = {
         "page_title": f"{brief['brand']} · {brief['product']}: production plan v{plan['version']}",
         "side_title": f"{brief['brand']} · plan v{plan['version']}", "side_sub": "Content Forge · Part 1 Plan",
@@ -90,6 +98,7 @@ def plan_report(run):
                   "meta": [{"icon": "storefront", "text": f"{brief['brand']} · {brief['product']}"},
                            {"icon": "timer", "text": f"{plan['length_s']:g} s · {plan['master_format']}"},
                            {"icon": "translate", "text": state["settings"].get("voice_language", "")},
+                           {"icon": "sparkle", "text": style["name"]},
                            {"icon": "seal-check", "text": f"plan v{plan['version']} · {plan.get('review', {}).get('verdict', 'not reviewed')}"}]},
         "brief": {"stats": [{"icon": "film-slate", "value": len(plan["shots"]), "label": "shots"},
                             {"icon": "stack", "value": len(assets), "label": "assets"},
@@ -99,7 +108,14 @@ def plan_report(run):
                              {"icon": "users", "label": "Audience", "text": sb["audience"]},
                              {"icon": "chat-teardrop-text", "label": "Key message", "text": sb["key_message"]},
                              {"icon": "megaphone", "label": "Call to action", "text": sb["cta"]},
-                             {"icon": "lightbulb", "label": "Content Radar idea", "text": brief.get("idea", "")}],
+                             {"icon": "lightbulb", "label": "Content Radar idea", "text": brief.get("idea", "")},
+                             {"icon": "sparkle", "label": f"Style: {style['name']}", "text": style["look"]
+                              + (" Stock shots marked 'stock + stylise' are converted in production; the real pack, logo and "
+                                 "price stay real." if style["stylise"] else "")},
+                             {"icon": "lightbulb", "label": "Brand-colour light",
+                              "text": (f"Dropped: {bl.get('reason', '')}" if bl.get("dropped") else
+                                       f"{bl['colour']} on " + (", ".join(sorted({a['shot'] for a in assets if a['asset'] == 'Brand-colour light'}))
+                                                               or "no shot yet")) if bl else "Not set"}],
                   "note": brief.get("notes", "")},
         "concept": {"lede": "Three directions were written; one was chosen at the Creative Director's gate.",
                     "concepts": [dict(c, chosen=c["id"] == concept["chosen"]) for c in concept["concepts"]],
@@ -107,17 +123,22 @@ def plan_report(run):
         "script": {"lede": "Every line with its timing; spoken words are paced for the voiceover language.",
                    "rows": [{"time": secs(r["start_s"], r["end_s"]), "beat": r["beat"], "visual": r["visual"],
                              "voice": r.get("voiceover", ""), "text": r.get("on_screen_text", "")} for r in concept["script"]],
-                   "ad_copy": [{"label": k.replace("_", " ").capitalize(), "text": v} for k, v in (concept.get("ad_copy") or {}).items()]},
+                   "ad_copy": [{"label": k.replace("_", " ").capitalize(), "text": v} for k, v in (concept.get("ad_copy") or {}).items()],
+                   "music": {"summary": f"{mb['genre']}, {mb['mood']} · {mb['bpm'][0]:g}-{mb['bpm'][1]:g} BPM · "
+                                        + ("vocals allowed" if mb["vocals"] else "no vocals"),
+                             "energy": [{"at": f"{e['at_s']:g} s", "level": e["level"], "why": e["why"]} for e in mb["energy"]]} if mb else None},
         "board": {"lede": "One rough frame per shot. Reference frames come from the probe or the brand kit; sketches only fix the framing.",
                   "tiles": [{"id": s["id"], "time": secs(s["start_s"], s["end_s"]), "summary": s["summary"],
                              "thumb": img(run, (s.get("storyboard") or {}).get("frame")),
                              "tags": [{"cls": "format", "text": s["footage_type"]}]} for s in plan["shots"]]},
         "shots": {"lede": "Each shot opens to its direction and the full layer-by-layer asset list with truth tags and routes.",
                   "items": [{"id": s["id"], "beat": s["beat"], "time": secs(s["start_s"], s["end_s"]), "footage": s["footage_type"],
-                             "direction": s["direction"], "thumb": img(run, (s.get("storyboard") or {}).get("frame"), 160),
+                             "direction": s["direction"], "words": text(said.get(s["id"], {})),
+                             "thumb": img(run, (s.get("storyboard") or {}).get("frame"), 160),
                              "assets": [{"id": a["id"], "layer": a["layer"], "description": a["description"], "truth": a["truth_tag"],
                                          "truth_cls": TRUTH_CLS.get(a["truth_tag"], "range"), "route": a["route"],
-                                         "note": a.get("production_note", "")} for a in assets if a["shot"] == s["id"]]}
+                                         "note": (f"Alternate of {a['alt_of']}. " if a.get("alt_of") else "") + a.get("production_note", "")}
+                                        for a in assets if a["shot"] == s["id"]]}
                             for s in plan["shots"]]},
         "facts": {"lede": "Every claim in the script or on screen, with the page it was checked on.",
                   "rows": [{"id": f["id"], "text": f["text"], "url": f["source_url"], "host": urlparse(f["source_url"]).netloc,
@@ -140,10 +161,12 @@ def fileinfo(run, e, scores_top):
     frames = [img(run, f, 240) for f in (t.get("frames") or [])[:5]]
     if e["source"] == "kit" and e.get("file"):
         frames = [img(run, e["file"], 240)]
+    tags = ([f"convert: {e['convert']}"] if e.get("convert") else []) + \
+           ([f"music: {e['music']['verdict']}"] if e.get("music") else [])
     return {"key": e["key"], "page_url": e["page_url"], "title": e.get("title", ""), "creator": e.get("creator", ""),
             "licence": e["licence"]["name"], "group_cls": {"A": "lead", "B": "paid", "kit": "exact"}.get(e.get("group"), "range"),
             "score": e.get("score"), "note": e.get("note", ""), "credit": e.get("credit_line", ""),
-            "frames": [f for f in frames if f], "tags": []}
+            "frames": [f for f in frames if f], "tags": tags, "fixes": (e.get("music") or {}).get("fixes", [])}
 
 
 def size_of(c):
@@ -160,6 +183,9 @@ def sources_report(run):
     rights, scores = rj(run / "rights.json", {"assets": {}}), rj(run / "sources" / "scores.json", {})
     S = sections(("summary", "Summary"), ("picks", "Picks by asset"), ("rights", "Rights record"), ("review", "Changes and review"))
     shot_of = {s["id"]: s for s in plan["shots"]}
+    sys.path.insert(0, str(ROOT / "tools"))
+    from lines import for_run, text
+    said = for_run(run)
     order = [a for a in plan["assets"] if a["id"] in src["assets"]]
     items = []
     for a in order:
@@ -184,7 +210,8 @@ def sources_report(run):
                       "status": s["status"], "media": (a.get("search") or {}).get("media") or ("brand kit" if a["route"] == "brand kit" else a["route"]),
                       "media_icon": MEDIA_ICON.get((a.get("search") or {}).get("media"), "package"), "truth": a["truth_tag"],
                       "thumb": (pick or {}).get("frames", [None])[0] if pick and pick["frames"] else None,
-                      "why": s.get("why", ""), "pick": pick, "backup": fileinfo(run, s.get("backup"), top),
+                      "why": s.get("why", ""), "pick": pick, "words": text(said.get(a["shot"], {})),
+                      "alt_of": a.get("alt_of", ""), "backup": fileinfo(run, s.get("backup"), top),
                       "backup_note": s.get("backup_note", ""),
                       "gap": f"{s['gap']['reason']} → {s['gap']['proposal']}" if s.get("gap") else "",
                       "candidates": cands, "searches": f"{api} API, {len(cfile['searched']) - api} browser" if cfile["searched"] else "brand kit, no search"})

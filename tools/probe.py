@@ -11,7 +11,8 @@ For every asset whose route is stock (as-is, edited, + real pack) and that has a
   3. up to 8 kept previews are scored with local CLIP against the asset description, plus against search.context
      when the brief sets one (e.g. "Indian city street, Indian people"), so clips in the right setting rank first;
      the top 3 thumbnails stay in probe/<asset>_<n>.jpg for the agent's frame check
-  4. probe.status: likely (5+ kept), weak (1-4), none (0) is written into plan.json; the agent then checks the
+  4. probe.status: likely (5+ kept), weak (1-4), none (0), or failed when every search errored (no network, source
+     down, key missing: an error is not a finding) is written into plan.json; the agent then checks the
      frames, adds browser results (Pexels) and may change the status, with a note. Probing an asset again redoes
      only the API results: browser searches and results and the note already in plan.json are kept
 
@@ -23,7 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools" / "mcp"))
 sys.path.insert(0, str(ROOT / "tools"))
-STOCK = {"stock as-is", "stock edited", "stock + real pack"}
+STOCK = {"stock as-is", "stock edited", "stock + real pack", "stock + stylise"}
 CLIP_CANDIDATES, TOP = 8, 3
 
 
@@ -91,18 +92,22 @@ def probe_asset(a, run, srcs, n):
     searched, pool = [], {}
     for name, fn in srcs.get(s["media"], []):
         for q in s["queries"]:
+            err = None
             try:
                 res = fn(q, orient, n)
                 total, cands = res.get("total", 0), res.get("candidates", [])
-            except Exception as e:  # a source down or a key missing: logged, others still searched
+            except Exception as e:  # a source down, no network or a key missing: logged, others still searched
                 print(f"WARN   {a['id']} {name} '{q}': {str(e)[:120]}")
-                total, cands = 0, []
+                total, cands, err = 0, [], str(e)[:200]
             kept = [c for c in cands if matches(c, s["tags"], s["avoid"])]
-            searched.append({"source": name, "query": q, "total": int(total), "kept": len(kept)})
+            searched.append({"source": name, "query": q, "total": int(total), "kept": len(kept), "via": "api",
+                             **({"error": err} if err else {})})
             for c in kept:
                 pool.setdefault((c["source"], c["source_id"]), c)
     kept = list(pool.values())
     status = "likely" if len(kept) >= 5 else "weak" if kept else "none"
+    if searched and all("error" in x for x in searched):  # nothing was really searched: not the same as nothing found
+        status = "failed"
     top = []
     if kept and s["media"] != "audio":
         folder = run / "probe"

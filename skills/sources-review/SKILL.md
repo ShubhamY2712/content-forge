@@ -21,9 +21,12 @@ Approval 2 is the user's last look before production spends time on these files.
 3. **Review**, shot by shot, with `sources.md`, the frames of each pick and backup, and the storyboard side by side:
    - **Fit:** does the pick carry the shot as directed (action, setting, framing after the crop, length)? Would the backup really work if the pick fails?
    - **Truth:** Demo stock is representative and shows no other brand's product; Exact assets are kit files only; nothing implies an endorsement.
-   - **Rights:** every file has licence, creator, snapshot and hash; Group B credit lines are correct and the plan has a place to show them; nothing Group C; no clash.
+   - **Rights:** every file has licence, creator, snapshot and hash (or a snapshot the user waived, listed under "Waived by the user"); Group B credit lines are correct and the plan has a place to show them; nothing Group C; no clash.
    - **Pool:** were the right sources searched (Pexels for Indian settings, the probe note's angle)? A thin pool with a 2/5 pick is worth one more search round.
-   - **Split:** the seconds by source read sensibly; there is no fixed target, so the question is only whether a stock-able shot went to AI or edit without reason.
+   - **Split:** the seconds by source read sensibly (stock, brand kit, made in edit, stylised, AI); there is no fixed target, so the question is only whether a stock-able shot went to AI or edit without reason.
+   - **Layers:** every background, alternate and light or atmosphere overlay has a pick that fits the shot it goes under or over (same direction of light, a plain background for overlays).
+   - **Music:** the pick keeps one tempo and style for the whole video; every `keep with note` fix is one Part 3 can really do.
+   - **Style:** in a stylised run, every `stock + stylise` pick is judged good or fair for conversion; the pack, logo and price stay real.
 4. **Gaps:** every gap left by score-pick goes to the Executive Producer with its proposal (rewrite the shot, or the AI route for a Mood asset). The Executive Producer routes it to the Creative Director and Shot planner in Part 1; the changed asset then comes back through source-search → rights-check → score-pick. Write each resulting plan change as one line in `sources.json.plan_changes` (Executive Producer) so Approval 2 shows it.
 5. **Verdict:** write `sources.review` (`verdict` ready or changes, `notes`, `at`). Notes are instructions with the asset, the change, why and the owner ("A04: search Pexels 'covering ear train' again; the pick is 2/5 and the man looks Western - Sourcer"). Run `py tools/render_sources.py <run>` again so the review is in `sources.md`, then `py tools/validate.py <run>` until it says `resume from: done (Approval 2)`.
 

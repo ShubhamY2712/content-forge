@@ -12,8 +12,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-STOCK = {"stock as-is", "stock edited", "stock + real pack"}
+STOCK = {"stock as-is", "stock edited", "stock + real pack", "stock + stylise"}
 AI = {"AI from reference", "fully AI"}
+STYLES = {x["id"]: x for x in json.loads((Path(__file__).resolve().parent.parent / "knowledge/styles.json").read_text(encoding="utf-8"))["styles"]}
 
 
 def load(run, name):
@@ -32,6 +33,8 @@ def table(head, rows):
 
 
 def bucket(route):
+    if route == "stock + stylise":
+        return "stylised"
     return "brand kit" if route == "brand kit" else "stock" if route in STOCK else "AI" if route in AI else "made in edit"
 
 
@@ -39,11 +42,14 @@ def render(run):
     brief, concept, plan, state = (load(run, f) for f in ("brief.json", "concept.json", "plan.json", "state.json"))
     st = state.get("settings", {})
     assets = {a["id"]: a for a in plan["assets"]}
+    from lines import shot_lines, text
+    said = shot_lines(plan, concept)
+    style = STYLES.get(plan.get("style", "cinematic"), STYLES["cinematic"])
     chosen = next(c for c in concept["concepts"] if c["id"] == plan["concept"])
     L = [f"# {brief['brand']} · {brief['product']}: production plan v{plan['version']}", ""]
     L += [f"Content Radar idea {brief['idea_number']}: {brief['idea']}", "",
           f"{plan['length_s']:g} s · master {plan['master_format']} · voiceover {st.get('voice_language', '')} · "
-          f"{st.get('level', '').capitalize()} level · {st.get('run_type', '')} run", ""]
+          f"{st.get('level', '').capitalize()} level · {st.get('run_type', '')} run · style {style['name']}", ""]
     if any(k["status"].startswith("test only") for k in brief["brand_kit"]):
         L += ["Brand kit taken from the brand's public pages for this test: needs brand approval before any real use.", ""]
 
@@ -57,6 +63,17 @@ def render(run):
     L += [f"Language: voiceover {lp['voiceover']}, on-screen text {lp['on_screen']}." + (f" {lp['notes']}" if lp.get("notes") else ""), ""]
     L += [f"Ad copy: headline \"{concept['ad_copy']['headline']}\"; primary text \"{concept['ad_copy']['primary_text']}\"", ""]
 
+    L += ["## Style", "", f"**{style['name']}.** {style['look']}", "",
+          f"Colour and contrast: {style['colour_contrast']} Lighting: {style['lighting']} Camera: {style['camera']}", ""]
+    if style["stylise"]:
+        L += [f"Stock shots marked `stock + stylise` are converted to this style in Part 3. Clips that convert well: "
+              f"{style['convertible_stock']} The real pack, logo and price are never stylised.", ""]
+    bl = plan.get("brand_light")
+    if bl:
+        L += [f"Brand-colour light: dropped ({bl.get('reason', '')})." if bl.get("dropped") else
+              f"Brand-colour light: {bl['colour']}" + (f" ({bl['kit_ref']})" if bl.get("kit_ref") else "")
+              + f" on {', '.join(sorted({a['shot'] for a in plan['assets'] if a['asset'] == 'Brand-colour light'})) or 'no shot yet'}.", ""]
+
     L += ["## Script", ""]
     L += table(["Time", "Beat", "Visual", "Voiceover", "On screen"],
                [[f"{s['start_s']:g}–{s['end_s']:g} s", s["beat"], s["visual"], s.get("voiceover"), s.get("on_screen_text")]
@@ -69,7 +86,9 @@ def render(run):
 
     L += ["## Direction per shot", ""]
     for s in plan["shots"]:
-        L += [f"**{s['id']} · {s['beat']}** ({s['start_s']:g}–{s['end_s']:g} s): {s['direction']}", ""]
+        words = text(said.get(s["id"], {}))
+        L += [f"**{s['id']} · {s['beat']}** ({s['start_s']:g}–{s['end_s']:g} s): {s['direction']}"
+              + (f"  \n{words}" if words else ""), ""]
 
     L += ["## Shot × layer × asset", ""]
     order = {s["id"]: i for i, s in enumerate(plan["shots"])}
@@ -77,7 +96,13 @@ def render(run):
     L += table(["Asset", "Shot", "Layer", "Asset type", "Description", "Truth tag", "Route", "Production note"],
                [[a["id"], a["shot"], a["layer"], a["asset"], a["description"],
                  a["truth_tag"] + (" (representative)" if a.get("representative") else ""),
-                 a["route"] + (f" · {a['kit_ref']}" if a.get("kit_ref") else ""), a["production_note"]] for a in rows])
+                 a["route"] + (f" · {a['kit_ref']}" if a.get("kit_ref") else ""),
+                 (f"Alternate of {a['alt_of']}. " if a.get("alt_of") else "") + a["production_note"]] for a in rows])
+    mb = plan.get("music_brief")
+    if mb:
+        L += ["## Music brief", "", f"{mb['genre']}, {mb['mood']}; {mb['bpm'][0]:g}–{mb['bpm'][1]:g} BPM; "
+              + ("vocals allowed" if mb["vocals"] else "no vocals") + ". Energy:", ""]
+        L += table(["From", "Level", "Why"], [[f"{e['at_s']:g} s", e["level"], e["why"]] for e in mb["energy"]])
 
     stock = [a for a in rows if a["route"] in STOCK]
     if stock:
@@ -106,7 +131,7 @@ def render(run):
     L += ["## Seconds by route (planned)", ""]
     L += table(["Route", "Seconds", "Share"], [[b, f"{v:g}", f"{100 * v / plan['length_s']:.0f}%"]
                                                for b, v in sorted(secs.items(), key=lambda x: -x[1])])
-    ai = [a for a in plan["assets"] if a["route"] in AI]
+    ai = [a for a in plan["assets"] if a["route"] in AI | {"stock + stylise"}]
     if ai and st.get("level") == "lite":
         L += ["**Gaps on Lite** (no local AI on this machine):", ""]
         L += [f"- {a['id']} ({a['shot']}): {a['description']}, needs {a['route']}" for a in ai] + [""]

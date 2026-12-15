@@ -3,7 +3,7 @@
   python tools/render_sources.py <run>
 
 1. plan.json: every sourced asset gets `sourced` (status, pick and backup with file, licence, credit line);
-   the plan gets `split` (seconds of the video carried by stock, brand kit, made in edit and AI, after Part 2).
+   the plan gets `split` (seconds of the video carried by stock, brand kit, made in edit, stylised stock and AI, after Part 2).
 2. plan.md: rendered again (it now shows the sources and the split).
 3. sources.json: the same split.
 4. sources.md: pool summary, picks, candidate table (top 3 per asset with flags and verdicts), rights manifest
@@ -33,7 +33,7 @@ def bucket(asset, sourced):
         return "brand kit"
     if r in STOCK:
         if sourced and sourced["status"] == "picked":
-            return "stock"
+            return "stylised" if r == "stock + stylise" else "stock"
         return "AI" if sourced and sourced.get("gap", {}).get("proposal") == "AI route" else "gap"
     return "AI" if r in AI else "made in edit"
 
@@ -80,10 +80,13 @@ def render(run):
     stock = [a for a in sourced if a["route"] in STOCK]
     L = [f"# {brief['brand']} · {brief['product']}: sources for plan v{plan['version']}", ""]
     picked = sum(src["assets"][a["id"]]["status"] == "picked" for a in sourced)
-    files = sum(1 for a in sourced for r in ("pick", "backup") if (src["assets"][a["id"]].get(r) or {}).get("sha256"))
+    hashed = [(src["assets"][a["id"]].get(r) or {}) for a in sourced for r in ("pick", "backup")]
+    hashed = [e for e in hashed if e.get("sha256")]
+    kit_files = sum(1 for e in hashed if e.get("source") == "kit")  # brand kit files are hashed, not downloaded
     gaps = [a for a in sourced if src["assets"][a["id"]]["status"] == "gap"]
     L += [f"{picked} of {len(sourced)} assets have a pick ({len(stock)} stock, {len(sourced) - len(stock)} brand kit); "
-          f"{len(gaps)} gap(s); {files} files downloaded with SHA-256 and licence snapshot.", ""]
+          f"{len(gaps)} gap(s); {len(hashed) - kit_files} files downloaded and {kit_files} brand kit files recorded, "
+          "each with SHA-256 and a snapshot.", ""]
     L += ["## Seconds by source (after Part 2)", ""]
     L += table(["Source", "Seconds", "Share"], [[k, f"{v:g}", f"{100 * v / plan['length_s']:.0f}%"] for k, v in sp.items() if v])
 
@@ -109,6 +112,24 @@ def render(run):
                [[a["id"], a["shot"], a["description"], link(s.get("pick")), link(s.get("backup")) or s.get("backup_note", ""),
                  (s.get("pick") or {}).get("clip", ""), (s.get("pick") or {}).get("score", ""), s.get("why", "")]
                 for a in sourced for s in [src["assets"][a["id"]]] if s["status"] == "picked"])
+
+    from lines import for_run, text
+    said = for_run(run)
+    notes = []
+    for a in sourced:
+        st = src["assets"][a["id"]]
+        for role in ("pick", "backup"):
+            e = st.get(role) or {}
+            if e.get("music"):
+                m = e["music"]
+                notes.append([a["id"], role, f"music: {m['verdict']} ({m.get('bpm', '')} BPM)", "; ".join(m.get("fixes", [])) or "none"])
+            if e.get("convert"):
+                notes.append([a["id"], role, f"converts {e['convert']} to the style", ""])
+        if text(said.get(a["shot"], {})):
+            notes.append([a["id"], a["shot"], "words in the shot", text(said[a["shot"]])])
+    if notes:
+        L += ["## For the edit (Part 3)", ""]
+        L += table(["Asset", "Role / shot", "Check", "Note"], notes)
 
     L += ["## Candidates looked at (top 3 per asset)", ""]
     rows = []
@@ -142,6 +163,9 @@ def render(run):
         L += [f"- {a['id']} ({a['shot']}): {src['assets'][a['id']]['gap']['reason']} → {src['assets'][a['id']]['gap']['proposal']}" for a in gaps] + [""]
     if src.get("plan_changes"):
         L += ["## Plan changes during Part 2", ""] + [f"- {c}" for c in src["plan_changes"]] + [""]
+    if src.get("waivers"):
+        L += ["## Waived by the user", ""] + [f"- {w['asset']} {w['role']}: {w['check']} ({w['reason']}; {w['at']})"
+                                              for w in src["waivers"]] + [""]
     if src.get("review"):
         rv = src["review"]
         L += ["## Producer's review", "", f"Verdict: {rv['verdict']}", ""] + [f"- {n}" for n in rv.get("notes", [])] + [""]

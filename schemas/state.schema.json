@@ -55,6 +55,15 @@
     "budget_inr": {
      "type": "number",
      "minimum": 0
+    },
+    "style": {
+     "enum": [
+      "cinematic",
+      "anime-handdrawn",
+      "anime-painterly",
+      "3d-family-film"
+     ],
+     "description": "Look of the whole video (knowledge/styles.json); missing = cinematic (runs before v1.1.0)"
     }
    },
    "required": [

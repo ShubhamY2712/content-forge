@@ -1,0 +1,6 @@
+{
+  "description": "Asset names Content Forge adds to Content Radar's layer lists (knowledge/radar/ stays an exact copy of Radar's). validate.py accepts these as well.",
+  "layers": {
+    "L9 Lighting and finish": ["Light / sun", "Time of day", "Atmosphere", "Brand-colour light"]
+  }
+}

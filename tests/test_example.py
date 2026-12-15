@@ -55,9 +55,9 @@ def test_example_part2_validates(tmp_path, capsys):
     scores = json.loads((run / "sources" / "scores.json").read_text(encoding="utf-8"))
     cands = [c for p in (run / "sources" / "candidates").glob("*.json") for c in json.loads(p.read_text(encoding="utf-8"))["candidates"]]
     stand_ins = [f for a in scores.values() for t in a["top"] for f in t["frames"]] + [c["thumb"] for c in cands if c["thumb"]]
-    for f in stand_ins:
+    for i, f in enumerate(stand_ins):  # a different picture per frame, as frames of a playing clip are
         (run / f).parent.mkdir(parents=True, exist_ok=True)
-        Image.new("RGB", (64, 64), "white").save(run / f, format="PNG")
+        Image.new("RGB", (64, 64), (i % 256, 255 - i % 256, 128)).save(run / f, format="PNG")
     for s in src["assets"].values():
         for e in (s["pick"], s["backup"]):
             if not e:

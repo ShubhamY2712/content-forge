@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 MIN_SIDE = 1080
 GROUPS = {"A", "B", "kit"}
 KNOWN_A = {"Pixabay Content License", "Pexels License"}
-USAGE_FIELDS = ["page_url", "client", "category", "run", "asset", "date"]
+USAGE_FIELDS = ["page_url", "client", "category", "run", "asset", "date", "key"]  # key = source:id (Mixkit music shares one page)
 
 
 def data_dir():
@@ -62,10 +62,15 @@ def read_usage(path=None):
         return list(csv.DictReader(f))
 
 
-def clash(page_url, client, category, rows):
-    """A row for the same page, another client, same category -> that row; else None."""
+def same_item(c, r):
+    """The same clip or track: by source:id when the row has one, else by page (rows logged before 15 Dec)."""
+    return r["key"] == c.get("key") if r.get("key") else r["page_url"] == c["page_url"]
+
+
+def clash(c, client, category, rows):
+    """A row for the same item, another client, same category -> that row; else None."""
     for r in rows:
-        if r["page_url"] == page_url and r["client"].lower() != client.lower() and r["category"].lower() == category.lower():
+        if same_item(c, r) and r["client"].lower() != client.lower() and r["category"].lower() == category.lower():
             return r
     return None
 
@@ -97,7 +102,7 @@ def judge(c, search, client, category, competitors, rows):
     comp = next((w for w in competitors if re.search(rf"\b{re.escape(w)}\b", text)), None)
     if comp and media in ("video", "photo"):
         flags.append(f"competitor name '{comp}' in title/tags: check the frames for its logo or product")
-    hit = clash(c["page_url"], client, category, rows)
+    hit = clash(c, client, category, rows)
     if hit:
         reasons.append(f"clash: used for {hit['client']} ({hit['category']}) on {hit['date']}")
     if lic.get("group") == "B":
@@ -159,7 +164,7 @@ def log_usage(run):
     src, state = read_json(run / "sources.json"), read_json(run / "state.json")
     client, category, _ = client_of(run)
     rows, path = read_usage(), usage_path()
-    have = {(r["page_url"], r["client"], r["run"], r["asset"]) for r in rows}
+    have = {(r.get("key") or r["page_url"], r["client"], r["run"], r["asset"]) for r in rows}
     new = []
     for aid, s in src["assets"].items():
         for role in ("pick", "backup"):
@@ -167,10 +172,17 @@ def log_usage(run):
             if not e or e["source"] == "kit":
                 continue
             row = {"page_url": e["page_url"], "client": client, "category": category, "run": state["run"], "asset": aid,
-                   "date": time.strftime("%Y-%m-%d")}
-            if (row["page_url"], client, row["run"], aid) not in have:
+                   "date": time.strftime("%Y-%m-%d"), "key": e["key"]}
+            if (e["key"], client, row["run"], aid) not in have:
                 new.append(row)
+                have.add((e["key"], client, row["run"], aid))
     path.parent.mkdir(parents=True, exist_ok=True)
+    header = path.read_text(encoding="utf-8").splitlines()[:1] if path.exists() else []
+    if header and "key" not in header[0].split(","):  # a log from before the key column: rewrite with the new header
+        with path.open("w", encoding="utf-8", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=USAGE_FIELDS, restval="")
+            w.writeheader()
+            w.writerows(rows)
     first = not path.exists()
     with path.open("a", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=USAGE_FIELDS)
@@ -187,7 +199,7 @@ def clashes(run):
     rows, n = read_usage(), 0
     for p in sorted((run / "sources" / "candidates").glob("*.json")):
         for c in read_json(p)["candidates"]:
-            hit = clash(c["page_url"], client, category, rows)
+            hit = clash(c, client, category, rows)
             if hit:
                 n += 1
                 print(f"CLASH  {p.stem} {c['key']}: used for {hit['client']} on {hit['date']}")

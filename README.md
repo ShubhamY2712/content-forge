@@ -1,18 +1,18 @@
 # Content Forge · Agent 2: Ad Video Production Agent
 
-**Version 1.0.0** · [Changelog](CHANGELOG.md)
+**Version 1.1.0** · [Changelog](CHANGELOG.md)
 
 Content Forge turns one content idea from a [Content Radar](https://github.com/ShubhamY2712/content-radar) run into a short ad video of about 20 seconds. It builds the video mostly from material that already exists: open stock video and images, free music and sound effects, and the brand's own assets. AI is used only for shots that nothing else can cover, and every file keeps its source and licence record.
 
-It is a plain folder of instructions, skills, schemas and Python tools, so it runs in Claude Code, OpenCode or Codex CLI.
+It is a plain folder of instructions, skills, schemas and Python tools, so it runs in Claude Code, OpenCode, Codex CLI or Antigravity CLI.
 
 ## Status
 
 | Part | What it does | Status |
 |---|---|---|
-| 1. Plan | Brief, strategy, concept and script, shot × layer × asset plan, stock probe, storyboard | Released in 1.0.0 |
-| 2. Source | Search, rights check, scoring, best pick and backup for every asset, downloads with licence records | Released in 1.0.0 |
-| 3. Produce | Treatment, AI gap fills, voice and music, edit, all sizes and cut-downs | Planned |
+| 1. Plan | Brief, strategy, concept and script, shot × layer × asset plan, stock probe, storyboard | Released in 1.0.0; layers, styles and music brief in 1.1.0 |
+| 2. Source | Search, rights check, scoring, best pick and backup for every asset, downloads with licence records | Released in 1.0.0; music check and style-aware scoring in 1.1.0 |
+| 3. Produce | Treatment, stylising, AI gap fills, voice and music, edit, all sizes and cut-downs | Planned (1.2.0) |
 
 Each part ends with a human approval. Until Part 3 is released, a run stops after the sources are approved (Approval 2).
 
@@ -24,12 +24,12 @@ The **Executive Producer** runs the job and hands each step to its owner. `tools
 
 | # | Step | Owner | Output |
 |---|---|---|---|
-| 0 | Run control | Executive Producer | `state.json`, `log.md`. Settings are asked once: idea, model profile, master format, voiceover language. |
+| 0 | Run control | Executive Producer | `state.json`, `log.md`. Settings are asked once: idea, model profile, master format, voiceover language, style. |
 | 1 | Brief intake | Strategist | `brief.json` and the brand kit in `kit/` (you confirm the brief) |
 | 2 | Strategy | Strategist | `strategy.json`: audience, insight, proposition, sourced proof points |
 | 3 | Concept and script | Copywriter | `concept.json`: three concepts, hooks, timed script |
 | 3a | Concept gate | Creative Director | One concept and one hook chosen |
-| 4 | Shot plan | Shot planner | `plan.json`: every shot, layer and asset with a truth tag and a search brief |
+| 4 | Shot plan | Shot planner | `plan.json`: every shot built from layers, each asset with a truth tag and a search brief; the music brief |
 | 5 | Stock probe | Shot planner | Checks that each stock shot can be found; shots with no match are rewritten |
 | 6 | Storyboard | Shot planner | One frame per shot and `storyboard/board.jpg` |
 | 7 | Plan review | Creative Director | Six scores and notes; `plan.md` and `report_plan.html` |
@@ -42,7 +42,7 @@ The **Executive Producer** runs the job and hands each step to its owner. `tools
 | 0 | Facts recheck | Executive Producer | Every fact's source page checked again |
 | 8 | Search | Sourcers, up to 4 at once | Candidates per asset from the free APIs and a few browser searches |
 | 9 | Rights check | Rights & scoring | Licence gate and automatic rejects; credit lines for CC BY |
-| 10 | Score and pick | Rights & scoring | Local CLIP rank, then 4-6 real frames of the top 3 looked at; best pick and a backup per asset |
+| 10 | Score and pick | Rights & scoring | Local CLIP rank, then 4-6 real frames of the top 3 looked at; every music track measured against the brief; best pick and a backup per asset |
 | | Download question | You | One yes for the listed files; nothing is downloaded before it |
 | 8b | Downloads | Sourcers | Picks and backups only, each with SHA-256 and a saved copy of its licence page |
 | 11 | Sources review | Producer | Picks and seconds by source written into the plan; `sources.md` and `report_sources.html` |
@@ -59,7 +59,10 @@ Each approval comes with one self-contained HTML report in the run folder, in th
 
 ### Rules
 
-- **Route order.** Each asset takes the first route that works: brand kit → stock as-is → stock edited → stock with the real pack → made in the edit → AI from a reference → fully AI.
+- **Route order.** Each asset takes the first route that works: brand kit → stock as-is → stock edited → stock with the real pack → made in the edit → stock converted to the run's style → AI from a reference → fully AI.
+- **Layers.** Every shot is a subject plus layers on top. A product shot sits on its own background. Sun, night, dust and haze are their own light layers, and a shot can have up to 2 alternate backgrounds when the brief needs other settings. A light in the brand's colour goes on a product shot or the end shot.
+- **Style.** One look per run: Cinematic (default), Japanese anime (hand-drawn), Painterly anime landscape or 3D animated family-film look. Stock is found for its content and converted in production; the real pack, logo and price are never stylised.
+- **Music.** The plan sets the tempo range, mood, genre and where the music dips and lifts. Each track is measured (tempo, length, loop point, lift) before it can be picked; small gaps (up to 15 % off tempo, a loop, a missing lift) go to the edit as notes.
 - **Truth tags.** Every asset is tagged **Exact** (real product, pack, logo or price, from the brand kit only), **Demo**, **Mood** or **Text/graphics**.
 - **Facts.** No number, rating, spec or price appears without a published source. Facts are copied word for word.
 - **Timing.** Hook of 7 words or fewer, voiceover pace within 2.5 words/s (English) or 2.2 (Hindi/Hinglish), call to action of at least 2 s, shots of 1 to 5 s.
@@ -76,13 +79,13 @@ agents/              Role files: Executive Producer; Creative Director, Strategi
                      Producer, Sourcer, Rights & scoring
 skills/              One SKILL.md + skill.json per step; registry.json lists them
 schemas/             JSON schemas for state, brief, strategy, concept, plan, candidates, rights and sources
-knowledge/           Truth tags, layer roles, writing guide, platform specs, review rubric, sources, licences
+knowledge/           Truth tags, layer roles, styles, music brief, writing guide, platform specs, review rubric, sources, licences
   radar/             Content Radar's 54 parameters and shot/layer/asset lists (copy)
   examples/          A complete Part 1 and Part 2 run for a made-up brand
 tools/               validate, probe, storyboard, source search, rights, scoring, downloads, renderers, setup check
   mcp/               MCP servers for Pixabay, Pexels and Freesound
 report_kit/          Report styles, fonts, icons and layouts (from Content Radar)
-setup/               Setup scripts and per-tool config for Claude Code, OpenCode, Codex CLI, Gemini CLI
+setup/               Setup scripts and per-tool config for Claude Code, OpenCode, Codex CLI, Gemini CLI, Antigravity CLI
 evaluation/          Skill test set: three Content Radar ideas to re-plan after changes
 tests/               pytest suite (no network or GPU needed)
 docs/                Run-flow diagram
@@ -119,7 +122,7 @@ To run the setup check on its own:
 
 ## Run it
 
-Open this folder in Claude Code or OpenCode and point it at a finished Content Radar run:
+Open this folder in Claude Code, OpenCode, Codex CLI or Antigravity CLI and point it at a finished Content Radar run:
 
 ```
 Follow AGENTS.md. Start Content Forge from the Content Radar run runs/<brand>-<date>.
@@ -144,9 +147,9 @@ python tools/validate.py <run folder>
 | The Met, Art Institute of Chicago, Poly Haven, ambientCG | Photos, textures | Search adapters, no key, when a shot asks for them |
 | Pexels, Mixkit, Coverr, Pixabay Music | Video, photos, music, sound effects | Browser: a few searches per asset, one download per pick |
 
-Browser searches run through the Playwright MCP on Google Chrome: a few searches per asset and one download per pick, never bulk collection. Pexels is searched this way while its new API keys are paused; the Pexels MCP server switches on when a key is added. The same MCP setup is written for Claude Code, OpenCode, Codex CLI and Gemini CLI by `tools/setup_check.py --fix`.
+Browser searches run through the Playwright MCP on Google Chrome: a few searches per asset and one download per pick, never bulk collection. Pexels is searched this way while its new API keys are paused; the Pexels MCP server switches on when a key is added. The same MCP setup is written for Claude Code, OpenCode, Codex CLI, Gemini CLI and Antigravity CLI by `tools/setup_check.py --fix`.
 
-All sources return the same result shape (`schemas/candidate.schema.json`), licence fields included. Every file used keeps its source, page, creator, licence, a saved copy of the licence and item pages, and its SHA-256. A small usage log (`<data folder>\usage_log.csv`: page, client, category, date; no media) stops one clip going to two competing brands.
+All sources return the same result shape (`schemas/candidate.schema.json`), licence fields included. Every file used keeps its source, page, creator, licence, a saved copy of the licence and item pages, and its SHA-256. A small usage log (page, client, category, date; no media) stops one clip going to two competing brands.
 
 ## Tests
 

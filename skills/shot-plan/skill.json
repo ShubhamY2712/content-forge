@@ -1,6 +1,6 @@
 {
  "name": "shot-plan",
- "version": "1.1.2",
+ "version": "1.2.0",
  "part": 1,
  "order": 4,
  "used_by": "shot-planner",
@@ -25,7 +25,10 @@
   "platforms.md",
   "sources.md",
   "radar/breakdown.json",
-  "examples/README.md"
+  "examples/README.md",
+  "styles.json",
+  "forge_assets.json",
+  "music_brief.md"
  ],
  "tools": [
   "tools/validate.py",

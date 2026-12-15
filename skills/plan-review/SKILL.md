@@ -29,8 +29,9 @@ The script checks catch what is countable; this review catches what is not: will
    - story: follows the chosen concept and the Radar idea; no filler shot; builds to proof and CTA;
    - truth: Exact only from the kit; Demo marked representative; every number sourced; no competitor product anywhere;
    - sourceability: weak probes have a real plan; rewrites make sense; no lazy AI where stock works;
-   - craft: an editor could cut from the directions; voice fits its seconds; text sizes and positions planned;
-   - brand_fit: the brand's colours, tone and kit used the way the brand itself uses them.
+   - craft: an editor could cut from the directions; voice fits its seconds; text sizes and positions planned; every shot built from layers, product shots on their own background, light and atmosphere planned as layers; the music brief holds one tempo and style with a planned lift;
+   - brand_fit: the brand's colours, tone and kit used the way the brand itself uses them; the brand-colour light helps the look (drop it with `brand_light.dropped` and a `reason` if it fights the pack or the scene);
+   - style: directions, storyboard and search briefs fit the run's style; in a stylised run, `stock + stylise` clips are ones that convert well, and the pack, logo and price stay real.
 4. **Verdict:** `ready` only if every score is 3 or more and the average is 3.8 or more (validate enforces this); otherwise `changes`.
 5. **Notes:** one per issue, as an instruction with the shot or asset, what to change, why, and the owner (Strategist, Copywriter or Shot planner). For `ready`, add notes Part 2 and Part 3 should know (where to search first, a match cut to keep).
 6. Write `plan.review` (`verdict`, `scores`, `notes`, `at`), run `py tools/render_plan.py <run>` again (the review and scores are part of plan.md), then `py tools/validate.py <run>`.

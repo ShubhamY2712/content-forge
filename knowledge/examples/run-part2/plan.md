@@ -2,7 +2,7 @@
 
 Content Radar idea 1: Proven pattern - the long-journey test: open on chai poured at dawn before a long train ride, show what usually happens to it by evening, then the flask keeping it hot, close with a clear buy step.
 
-20 s · master 9:16 · voiceover English · Full level · test run
+20 s · master 9:16 · voiceover English · Full level · test run · style Cinematic
 
 Brand kit taken from the brand's public pages for this test: needs brand approval before any real use.
 
@@ -25,6 +25,14 @@ Alternatives:
 Language: voiceover English, on-screen text English. Times written as numerals on screen, spoken as words.
 
 Ad copy: headline "Hot chai, all journey long"; primary text "Packed at 6 am, still hot at 6 pm. The Tapri flask keeps chai hot for 12 hours. Shop now."
+
+## Style
+
+**Cinematic.** Real footage that feels filmed for the brand: one camera language, one grade, no visible stock-library feel.
+
+Colour and contrast: Natural skin tones; one grade across all clips (warm or cool by brand); soft contrast, no crushed blacks. Lighting: Motivated light: window, street, practical lamps. Golden hour or soft overcast for people; a clean key light for the product. Camera: Steady or gentle handheld; close-ups for the product and reactions, wide only to set the place; one move per shot.
+
+Brand-colour light: #B5502F (K04) on SH03.
 
 ## Script
 
@@ -50,17 +58,23 @@ Ad copy: headline "Hot chai, all journey long"; primary text "Packed at 6 am, st
 
 ## Direction per shot
 
-**SH01 · SH1 Hook** (0–2.5 s): Tight close-up, slight push-in, warm dawn light from the left. Pour sound up. Clock icon top-right ticks to 6:00. Hard cut on the last drop.
+**SH01 · SH1 Hook** (0–2.5 s): Tight close-up, slight push-in, warm dawn light from the left. Pour sound up. Clock icon top-right ticks to 6:00. Hard cut on the last drop.  
+VO: "Packed at six." · On screen: "Packed at 6 am."
 
-**SH02 · SH2 Context / problem** (2.5–6 s): Three 1.1 s cuts: window with fields, passenger's face looking out, wrist with watch. Neutral daylight. Clock ticks forward fast. Train ambience rises.
+**SH02 · SH2 Context / problem** (2.5–6 s): Three 1.1 s cuts: window with fields, passenger's face looking out, wrist with watch. Neutral daylight. Clock ticks forward fast. Train ambience rises.  
+VO: "Ten hours later, chai goes lukewarm." · On screen: "10 hours later..."
 
-**SH03 · SH3 Product reveal** (6–8.5 s): Static, flask lower centre, soft window light from the right, gentle 3% push-in. Ambience dips for the line 'Not in this one.'
+**SH03 · SH3 Product reveal** (6–8.5 s): Static, flask lower centre, soft window light from the right, gentle 3% push-in. Ambience dips for the line 'Not in this one.'  
+VO: "Not in this one."
 
-**SH04 · SH4 Demo / benefit** (8.5–12.5 s): Match cut from SH01: same pour direction, golden dusk. Steam visible. Hold on the cup 1 s after the pour. Clock lands on 6 pm.
+**SH04 · SH4 Demo / benefit** (8.5–12.5 s): Match cut from SH01: same pour direction, golden dusk. Steam visible. Hold on the cup 1 s after the pour. Clock lands on 6 pm.  
+VO: "Six pm. Still steaming." · On screen: "6 pm. Still steaming."
 
-**SH05 · SH5 Proof** (12.5–16 s): Off-white field, '12' counts up, flask slides in from the right. Ambience out, a soft whoosh in.
+**SH05 · SH5 Proof** (12.5–16 s): Off-white field, '12' counts up, flask slides in from the right. Ambience out, a soft whoosh in.  
+VO: "Hot for twelve hours. Double-wall steel." · On screen: "Hot for 12 hours · Double-wall steel"
 
-**SH06 · SH7 CTA / end card** (16–20 s): Flask centre, logo top, button appears with the spoken CTA at 16.5 s and stays to the end. Music resolves.
+**SH06 · SH7 CTA / end card** (16–20 s): Flask centre, logo top, button appears with the spoken CTA at 16.5 s and stays to the end. Music resolves.  
+VO: "Tapri flask. Shop now." · On screen: "Shop now"
 
 ## Shot × layer × asset
 
@@ -74,12 +88,14 @@ Ad copy: headline "Hot chai, all journey long"; primary text "Packed at 6 am, st
 | A20 | SH02 | L9 Lighting and finish | Colour grade / filter | Warm dawn, neutral day, golden dusk across SH01-SH04 | Text/graphics | made in edit | One grade per time of day so the clock story reads. |
 | A07 | SH03 | L1 Background | Scene / location | Train table by the window, afternoon light, no objects | Mood | stock edited | Blur slightly behind the flask; grade warm to match A01. |
 | A06 | SH03 | L2 Product | Packshot | Tapri flask front view | Exact | brand kit · K02 | Cut out K02 and place it on A07, soft shadow, lower centre of frame. |
+| A21 | SH03 | L9 Lighting and finish | Brand-colour light | Warm terracotta rim light from behind the flask, in the brand colour | Mood | made in edit | Soft #B5502F glow behind the pack at 30% opacity; light only, the pack keeps its real colours. |
 | A08 | SH04 | L2 Product | Product in use | Steaming chai poured from a steel flask into a steel cup, dusk light, inside a train | Demo (representative) | stock + real pack · K03 | Composite K03 over the stock flask so only our flask shows; keep the real steam from the clip; mark 'representative' in the delivery report. |
 | A09 | SH04 | L5 On-creative text | Headline | '6 pm. Still steaming.' | Text/graphics | made in edit | Clock icon lands on 6:00 pm. |
 | A10 | SH05 | L1 Background | Solid colour | Off-white K05 field | Text/graphics | made in edit | Flat K05 with a light paper grain. |
 | A13 | SH05 | L2 Product | Packshot | Flask beside the numbers | Exact | brand kit · K02 | Right third, slight push-in. |
 | A11 | SH05 | L5 On-creative text | Stats / numbers | 'Hot for 12 hours' | Text/graphics | made in edit | Big number '12' in K04, counts up from 0 in 0.6 s. |
 | A12 | SH05 | L5 On-creative text | Benefit points | 'Double-wall steel' | Text/graphics | made in edit | Second line, smaller. |
+| A22 | SH06 | L1 Background | Gradient | Cream to terracotta gradient behind the packshot, logo and button | Text/graphics | made in edit | Brand cream #F7F1E8 at the top to terracotta #B5502F at the bottom; the packshot sits on it with a soft shadow. |
 | A14 | SH06 | L2 Product | Packshot | Tapri flask hero | Exact | brand kit · K02 | Centre, above the bottom safe line (672 px). |
 | A15 | SH06 | L7 Brand | Logo | Garam Bottle wordmark | Exact | brand kit · K01 | Top centre inside the safe zone. |
 | A16 | SH06 | L8 CTA | CTA button | 'Shop now' button | Text/graphics | made in edit | K04 button with off-white text, appears at 16.5 s with the spoken CTA. |

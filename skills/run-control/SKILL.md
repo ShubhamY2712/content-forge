@@ -22,12 +22,14 @@ A run can stop at any moment (usage limit, sleep, network). Everything you need 
    - **model profile**: A Mixed (strongest models for Creative Director, Strategist and Copywriter, balanced for the rest) or B Same for all (one balanced model; lighter on usage limits)
    - **master format**: 9:16, 1:1, 4:5 or 16:9 (suggest the one the idea's `format_platform` names)
    - **voiceover language**: English, Hindi, Hinglish or none
+   - **style**: Cinematic (default: real footage, one grade) or one of the stylised looks in `knowledge/styles.json` (Japanese anime (hand-drawn), Painterly anime landscape, 3D animated family-film look), one line each from its `look`; say that a stylised look is converted from stock in Part 3 and needs the Full level
    - one line saying this is a **test run** (₹0, public brand, free and local tools only) unless they say it is a client run
    The level (Full or Lite) is not asked: it comes from `FORGE_LEVEL` in `.env` (empty = full).
 4. **Run folder** `<FORGE_DATA_DIR>/runs/<brand-slug>-<YYYY-MM-DD>/` (slug: lowercase, hyphens; add `-2`, `-3` if it exists).
 5. **state.json** (schema `schemas/state.schema.json`): run, radar_run (absolute path), idea_number, settings, `part: 1`, `step: "run-control"`, `status: "running"`, `plan_version: 1`, `approvals: []`, started_at, updated_at.
 6. **log.md**: first lines = setup check result (and any WARN the user accepted), settings, Radar run path. Then one line per event: `HH:MM  step  who  result` (HH:MM read from the system clock at the moment you write the line, so the log stays in order), with a `start` and an `end` line for every step (the later delivery report and the user's tracker read the times), every question and answer, every assumption a worker reported, and every send-back.
-7. **Models.** Claude Code: pass each worker's model when you start it (profile map in `setup/profiles.json`). OpenCode: if the profile differs from the agent files, run `py tools/model_profile.py A|B`, then ask the user to restart OpenCode and type `Resume runs/<folder>`.
+   `settings.style` holds the style id (`cinematic` when the user does not choose).
+7. **Models.** Claude Code: pass each worker's model when you start it (profile map in `setup/profiles.json`). OpenCode: if the profile differs from the agent files, run `py tools/model_profile.py A|B`, then ask the user to restart OpenCode and type `Resume runs/<folder>`. Codex CLI: the roles in `.codex/agents/` carry the profile's models (`py tools/model_profile.py A|B` writes them); start each worker with its role name. If Codex refuses a role's model (not on the user's plan), start that worker without a role model (the session model) and log `HH:MM  models  EP  FALLBACK <role>: <model> not available, session model used`; never stop the run for it.
 
 ## 2. Run Part 1, step by step
 
@@ -54,7 +56,7 @@ For each step: start the owner with one complete prompt (the template is in `age
 When validate prints `resume from: done (Approval 1)`:
 
 1. Set `status: "awaiting_approval_1"`.
-2. Tell the user, briefly: concept and hook; shot list with timings; seconds by route (from plan.md); every weak or none probe and every Lite gap; the report to open first, `report_plan.html` (the whole plan with the storyboard, one file), then the paths of `plan.md` and `storyboard/board.jpg`; and the question "Approve the plan, or what should change?"
+2. Tell the user, briefly: concept and hook; shot list with timings; seconds by route (from plan.md); every weak, none or failed probe and every Lite gap; the report to open first, `report_plan.html` (the whole plan with the storyboard, one file), then the paths of `plan.md` and `storyboard/board.jpg`; and the question "Approve the plan, or what should change?"
 3. Stop. Do nothing else until the user answers.
 
 On the answer:
@@ -91,7 +93,7 @@ When validate prints `resume from: done (Approval 2)`:
 3. Stop. Do nothing else until the user answers.
 
 On the answer:
-- **Approved:** append `{part: 2, plan_version, verdict: "approved", at}`, set `status: "approved_2"`, run `py tools/rights.py log-usage <run>` (adds every pick and backup to the usage log for the clash check), log it. Part 3 (Produce) starts here once it is built; until then, say Part 2 is complete and stop.
+- **Approved:** append `{part: 2, plan_version, verdict: "approved", at}`, set `status: "approved_2"`, run `py tools/rights.py log-usage <run>` (adds every pick and backup to the usage log for the clash check, by source and id), log it. Part 3 (Produce) starts here once it is built; until then, say Part 2 is complete and stop.
 - **Changes:** append the approval with `verdict: "changes"` and the user's words in `notes`; route each change to its owner (a different pick: Rights & scoring; more searching: Sourcer; a shot change: Part 1 as in 4.5); come back to Approval 2.
 
 ## 6. Resume
