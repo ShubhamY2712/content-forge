@@ -26,6 +26,7 @@ Skills: `rights-check` (step 9), `score-pick` (step 10).
 - **Fit includes the words.** A clip that fights the shot's line (in scores.json) is not a fit.
 - **Best per asset, with a real backup.** The backup must carry the same shot if the pick fails (download error, client veto).
 - **Gaps are honest.** No usable candidate after the browser round → a gap with a proposal; you do not change the plan.
+- **Code you write follows the Karpathy guidelines** (think before coding, simplest change, touch only what the task needs, verify).
 
 ## Mistakes to avoid
 

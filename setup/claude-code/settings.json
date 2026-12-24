@@ -1,11 +1,19 @@
 {
   "enableAllProjectMcpServers": true,
+  "env": {
+    "BASH_MAX_TIMEOUT_MS": "3600000",
+    "HYPERFRAMES_NO_TELEMETRY": "1",
+    "DO_NOT_TRACK": "1",
+    "PYTHONUTF8": "1"
+  },
   "permissions": {
     "defaultMode": "acceptEdits",
     "additionalDirectories": ["{FORGE_DATA_DIR}\\runs"],
     "allow": [
       "Bash({PY} tools/*)",
       "Bash(\"{PY}\" tools/*)",
+      "PowerShell({PY} tools/*)",
+      "PowerShell(& \"{PY}\" tools/*)",
       "Bash(ffmpeg *)",
       "Bash(ffprobe *)",
       "WebSearch",

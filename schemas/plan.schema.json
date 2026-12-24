@@ -655,9 +655,13 @@
   },
   "split": {
    "type": "object",
-   "description": "Seconds by source after Part 2 (render_sources.py)",
+   "description": "Seconds by source after Part 2 (render_sources.py), updated after Part 3",
    "properties": {
     "stock": {
+     "type": "number",
+     "minimum": 0
+    },
+    "stylised": {
      "type": "number",
      "minimum": 0
     },

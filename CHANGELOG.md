@@ -2,10 +2,33 @@
 
 All notable changes to Content Forge are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.2.0] - 2026-12-24
 
-### Planned
-- Part 3 (Produce), v1.2.0: treatment, stylising, AI gap fills, voice, music and sound, edit and render in HyperFrames, all sizes and cut-downs, final review and delivery report.
+Part 3, Produce: a run now goes from an approved plan and approved sources to finished videos. Run folders from 1.1.0 still work and can continue into Part 3.
+
+### Added
+- **Part 3, Produce.** Skills treat-assets, fill-gaps, voice-music, compose-render, variants and final-review; run-control extended to Approval 3, shot-by-shot redo and cleanup.
+- **Treatment.** Every pick trimmed, cropped and graded to one look; kit files cut out and cleaned of baked labels, never recoloured. A `stock + real pack` clip gets the real product laid over the stock one, in every size.
+- **AI gap fills.** Only for what nothing else covers, on the user's own computer: a FLUX.1 schnell still, animated with Wan 2.2. Two tries at most, each reviewed and tagged synthetic; after that the edit's stand-in stays.
+- **Stylising.** Japanese anime (hand-drawn) and Painterly anime landscape as experimental looks, 3 s clips at most.
+- **Voice, music and sound.** Indic Parler-TTS with Kokoro as the fallback, fitted to the script's timing and checked with Whisper; music stretched, looped and lifted to the brief; -16 LUFS mix.
+- **Edit.** HyperFrames project from our own templates, text inside the strictest safe zone, cuts on the beat, rendered shot by shot so a change renders only its own shot.
+- **Variants.** 1:1 and 16:9 recomposed, 15 s and 6 s cut-downs that keep voiced lines whole and end on the call to action, and a second hook.
+- **Final review and delivery.** Eleven measured checks on every render, review frames, a produce report, a storyboard-vs-cut viewer with notes per shot, and a credits file that names AI clips and the synthetic voice.
+- **Cleanup.** After Approval 3 the working files can be deleted once the user says yes; videos, rights record and data files stay.
+- **Hook score and wording check** in Part 1 (warnings only), adapted from Instagram Agent Skill by Jake Schincariol (MIT).
+- **Team.** Post-production Supervisor, Treatment & AI-fill artist and Editor & sound, with files for Claude Code, OpenCode, Codex CLI and Antigravity CLI and models in both profiles.
+- The worked example (Garam Bottle Co.) runs through Approval 3; the run-flow diagram covers all three parts.
+- 249 tests (406 in all).
+
+### Changed
+- `styles.json` gives each style a status: ready, experimental or held.
+- Claude Code settings let one command run up to an hour (an AI fill takes about 22 minutes) and allow the tools in PowerShell as well as Bash.
+- Every role file and host file carries the rule for any code a worker writes (Karpathy guidelines).
+- Skills concept-script 1.3.0 and run-control 1.4.3.
+
+### Held back
+- 3D animated family-film look: the sample looked painted, not 3D, and added objects. Existing runs with this style still open, with a warning.
 
 ## [1.1.0] - 2026-12-15
 

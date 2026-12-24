@@ -1,0 +1,42 @@
+{
+ "name": "final-review",
+ "version": "1.0.1",
+ "part": 3,
+ "order": 17,
+ "used_by": "post-production-supervisor",
+ "depends_on": [
+  "compose-render"
+ ],
+ "inputs": [
+  "renders/",
+  "plan.json",
+  "edit.json",
+  "concept.json",
+  "generated.json",
+  "sources.json",
+  "storyboard/"
+ ],
+ "outputs": [
+  "qc/qc.json",
+  "qc/frames/",
+  "delivery/"
+ ],
+ "schemas": [
+  "edit.schema.json"
+ ],
+ "knowledge": [
+  "review_rubric.md",
+  "truth_tags.md",
+  "platforms.md",
+  "writing_guide.md"
+ ],
+ "tools": [
+  "tools/qc.py",
+  "tools/render_delivery.py",
+  "tools/validate.py"
+ ],
+ "permissions": [
+  "file_write_run"
+ ],
+ "human_approval": true
+}

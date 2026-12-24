@@ -27,6 +27,7 @@ Skill: `concept-script` (step 3).
 - **Words that match the picture.** Each line travels with the shots it falls in, and Part 2 sources against it: write lines a viewer can match to what is on screen at that moment.
 - **Music mood.** When the video has music, one line in the language plan notes: mood, genre, tempo feel, where it dips under the voice and where it lifts.
 - **Say it like the audience.** Read every line aloud as the person in the strategy's moment would say it. If it sounds like an ad generator, rewrite it.
+- **Code you write follows the Karpathy guidelines** (think before coding, simplest change, touch only what the task needs, verify).
 
 ## Mistakes to avoid
 

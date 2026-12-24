@@ -1,6 +1,6 @@
 # Content Forge · Agent 2: Ad Video Production Agent
 
-**Version 1.1.0** · [Changelog](CHANGELOG.md)
+**Version 1.2.0** · [Changelog](CHANGELOG.md)
 
 Content Forge turns one content idea from a [Content Radar](https://github.com/ShubhamY2712/content-radar) run into a short ad video of about 20 seconds. It builds the video mostly from material that already exists: open stock video and images, free music and sound effects, and the brand's own assets. AI is used only for shots that nothing else can cover, and every file keeps its source and licence record.
 
@@ -10,11 +10,11 @@ It is a plain folder of instructions, skills, schemas and Python tools, so it ru
 
 | Part | What it does | Status |
 |---|---|---|
-| 1. Plan | Brief, strategy, concept and script, shot × layer × asset plan, stock probe, storyboard | Released in 1.0.0; layers, styles and music brief in 1.1.0 |
+| 1. Plan | Brief, strategy, concept and script, shot × layer × asset plan, stock probe, storyboard | Released in 1.0.0; layers, styles and music brief in 1.1.0; hook score in 1.2.0 |
 | 2. Source | Search, rights check, scoring, best pick and backup for every asset, downloads with licence records | Released in 1.0.0; music check and style-aware scoring in 1.1.0 |
-| 3. Produce | Treatment, stylising, AI gap fills, voice and music, edit, all sizes and cut-downs | Planned (1.2.0) |
+| 3. Produce | Treatment, AI gap fills, voice and music, edit, all sizes and cut-downs, final review, delivery pack | Released in 1.2.0 |
 
-Each part ends with a human approval. Until Part 3 is released, a run stops after the sources are approved (Approval 2).
+Each part ends with a human approval.
 
 ## How a run works
 
@@ -48,20 +48,37 @@ The **Executive Producer** runs the job and hands each step to its owner. `tools
 | 11 | Sources review | Producer | Picks and seconds by source written into the plan; `sources.md` and `report_sources.html` |
 | | **Approval 2** | You | Sources approved, or sent back; then the usage log is updated |
 
-An asset with no usable source goes back to Part 1 through the Executive Producer (a rewritten shot, or AI for a mood shot); it is never forced. A diagram of both parts is in [`docs/Content_Forge_Run_Flow.html`](docs/Content_Forge_Run_Flow.html).
+An asset with no usable source goes back to Part 1 through the Executive Producer (a rewritten shot, or AI for a mood shot); it is never forced.
+
+### Part 3: Produce
+
+| # | Step | Owner | Output |
+|---|---|---|---|
+| 12 | Treat | Treatment & AI-fill artist | Every picked file trimmed, cropped and graded to one look; the real pack cut out, never recoloured |
+| 13 | Fill gaps | Treatment & AI-fill artist | Local AI clips for what nothing else covers, two tries at most, each one reviewed and tagged synthetic |
+| 14 | Voice and music | Editor & sound | Voiceover fitted to the script's timing, music at the brief's tempo and energy, sound effects |
+| 15 | Edit and render | Editor & sound | The master: one scene per shot, text inside every platform's safe zone, -16 LUFS |
+| 16 | Variants | Editor & sound | 1:1, 16:9, 15 s, 6 s and a second hook, from the same files |
+| 17 | Final review | Post-production Supervisor | Every render measured, then looked at beside the storyboard; the delivery pack |
+| | **Approval 3** | You | Videos approved, or changed shot by shot; only the changed shots are rendered again |
+
+The video is built with HyperFrames (HTML to video) from this repo's own templates. AI clips use FLUX.1 schnell and Wan 2.2 through ComfyUI; the voice is Indic Parler-TTS, with Kokoro as the fallback. All of it runs on your own computer. After Approval 3 the working files can be deleted (you are asked once); the videos, the rights record and the run's data files stay.
+
+A diagram of all three parts is in [`docs/Content_Forge_Run_Flow.html`](docs/Content_Forge_Run_Flow.html).
 
 ### Reports
 
 Each approval comes with one self-contained HTML report in the run folder, in the same style as Content Radar's (it opens offline and can be sent as a single file):
 
 - `report_plan.html`: brief, concept and hooks, script, storyboard, every shot with its layers and assets, facts with their source pages, the review scores.
+- `delivery/report_produce.html`: the videos, seconds by source, every shot with its layers and sources, the measured checks, AI items and credits. `delivery/viewer.html` plays the cut beside the storyboard, with a note box per shot.
 - `report_sources.html`: seconds by source, the pick and backup for every asset with the frames that were judged and links to both files, every candidate found with its link and rights verdict, and the rights record.
 
 ### Rules
 
 - **Route order.** Each asset takes the first route that works: brand kit → stock as-is → stock edited → stock with the real pack → made in the edit → stock converted to the run's style → AI from a reference → fully AI.
 - **Layers.** Every shot is a subject plus layers on top. A product shot sits on its own background. Sun, night, dust and haze are their own light layers, and a shot can have up to 2 alternate backgrounds when the brief needs other settings. A light in the brand's colour goes on a product shot or the end shot.
-- **Style.** One look per run: Cinematic (default), Japanese anime (hand-drawn), Painterly anime landscape or 3D animated family-film look. Stock is found for its content and converted in production; the real pack, logo and price are never stylised.
+- **Style.** One look per run: Cinematic (default), Japanese anime (hand-drawn), Painterly anime landscape or 3D animated family-film look. The two anime looks are experimental (3 s clips, about 20 to 30 minutes each on an 8 GB card); the 3D look is held back until its samples are good enough. Stock is found for its content and converted in production; the real pack, logo and price are never stylised.
 - **Music.** The plan sets the tempo range, mood, genre and where the music dips and lifts. Each track is measured (tempo, length, loop point, lift) before it can be picked; small gaps (up to 15 % off tempo, a loop, a missing lift) go to the edit as notes.
 - **Truth tags.** Every asset is tagged **Exact** (real product, pack, logo or price, from the brand kit only), **Demo**, **Mood** or **Text/graphics**.
 - **Facts.** No number, rating, spec or price appears without a published source. Facts are copied word for word.
@@ -76,14 +93,20 @@ Each approval comes with one self-contained HTML report in the run folder, in th
 ```
 AGENTS.md            Main instructions (the Executive Producer reads this first)
 agents/              Role files: Executive Producer; Creative Director, Strategist, Copywriter, Shot planner;
-                     Producer, Sourcer, Rights & scoring
+                     Producer, Sourcer, Rights & scoring; Post-production Supervisor, Treatment & AI-fill artist,
+                     Editor & sound
 skills/              One SKILL.md + skill.json per step; registry.json lists them
-schemas/             JSON schemas for state, brief, strategy, concept, plan, candidates, rights and sources
-knowledge/           Truth tags, layer roles, styles, music brief, writing guide, platform specs, review rubric, sources, licences
+schemas/             JSON schemas for state, brief, strategy, concept, plan, candidates, rights, sources
+                     and the Part 3 records treat, audio and edit
+knowledge/           Truth tags, layer roles, styles, music brief, writing guide, platform specs, review rubric, sources, licences,
+                     hook formulas, motion recipes
   radar/             Content Radar's 54 parameters and shot/layer/asset lists (copy)
-  examples/          A complete Part 1 and Part 2 run for a made-up brand
-tools/               validate, probe, storyboard, source search, rights, scoring, downloads, renderers, setup check
+  examples/          A complete run, Parts 1 to 3, for a made-up brand
+tools/               validate, probe, storyboard, source search, rights, scoring, downloads, renderers, setup check;
+                     treatment, AI fills, sound, edit, variants, checks, delivery, cleanup
   mcp/               MCP servers for Pixabay, Pexels and Freesound
+templates/hf/        HyperFrames templates for the edit
+workflows/           ComfyUI workflows for AI stills and clips
 report_kit/          Report styles, fonts, icons and layouts (from Content Radar)
 setup/               Setup scripts and per-tool config for Claude Code, OpenCode, Codex CLI, Gemini CLI, Antigravity CLI
 evaluation/          Skill test set: three Content Radar ideas to re-plan after changes
@@ -134,7 +157,7 @@ If a run stops, type `Resume runs/<folder>`. Run folders are written to `<data f
 python tools/validate.py <run folder>
 ```
 
-**Model profiles** (`setup/profiles.json`): **A** uses the strongest model for the Creative Director, Strategist and Copywriter, a fast model for the Sourcers and a balanced model for the rest. **B** uses one balanced model for every role.
+**Model profiles** (`setup/profiles.json`): **A** uses the strongest model for the Creative Director, Strategist, Copywriter and Post-production Supervisor, a fast model for the Sourcers and a balanced model for the rest. **B** uses one balanced model for every role.
 
 ## Stock sources
 
@@ -157,7 +180,11 @@ All sources return the same result shape (`schemas/candidate.schema.json`), lice
 python -m pytest tests -q
 ```
 
-The suite checks the validator, stock probe, storyboard, brand kit check, every Part 2 step (search, rights, picks, downloads, plan update, reports) and the worked example, on made-up data without network or GPU. After changing a skill, role file or knowledge guide, re-run the skill test set in `evaluation/` and compare results with `tools/scorecard.py`.
+The suite checks the validator, stock probe, storyboard, brand kit check, every Part 2 step (search, rights, picks, downloads, plan update, reports), every Part 3 step (treatment, fills, sound, edit, variants, checks, delivery, cleanup) and the worked example, on made-up data without network or GPU. After changing a skill, role file or knowledge guide, re-run the skill test set in `evaluation/` and compare results with `tools/scorecard.py`.
+
+## Credits
+
+The hook formulas and the wording check are adapted from [Instagram Agent Skill](https://github.com/Jakeschincariol/instagram-agent-skill) by Jake Schincariol (MIT); the notice is in [`knowledge/hook_formulas.md`](knowledge/hook_formulas.md).
 
 ## Never committed
 

@@ -1,0 +1,56 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "treat",
+ "description": "Part 3 treat-assets: what tools/treat.py did to each picked file to fit the edit (originals are never changed).",
+ "type": "object",
+ "properties": {
+  "size": {"enum": ["9:16", "1:1", "16:9"]},
+  "style": {"type": "string"},
+  "lut": {"type": ["string", "null"], "description": "Run look file (assets/treated/look.cube), null when no clip is graded"},
+  "items": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "asset": {"type": "string", "pattern": "^A\\d+$"},
+     "use": {"enum": ["pick", "backup"]},
+     "source": {"type": "string", "description": "Input file, relative to the run"},
+     "out": {"type": "string", "description": "Output file, relative to the run"},
+     "media": {"enum": ["video", "photo", "kit", "svg"]},
+     "seconds": {"type": ["number", "null"], "minimum": 0},
+     "ops": {"$ref": "#/$defs/ops"},
+     "sha256_in": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+     "sha256_out": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+     "notes": {"type": "array", "items": {"type": "string"}},
+     "pack": {
+      "type": "object",
+      "description": "stock + real pack: the kit file laid over the stock product",
+      "properties": {"kit_ref": {"type": "string"}, "source": {"type": "string"}, "out": {"type": "string"}, "ops": {"$ref": "#/$defs/ops"},
+                     "sha256_in": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "sha256_out": {"type": "string", "pattern": "^[0-9a-f]{64}$"}},
+      "required": ["kit_ref", "source", "out", "ops", "sha256_in", "sha256_out"],
+      "additionalProperties": false
+     }
+    },
+    "required": ["asset", "use", "source", "out", "media", "ops", "sha256_in", "sha256_out"],
+    "additionalProperties": false
+   }
+  },
+  "at": {"type": "string"}
+ },
+ "required": ["size", "style", "lut", "items", "at"],
+ "additionalProperties": false,
+ "$defs": {
+  "ops": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "op": {"enum": ["trim", "hold", "rotate", "crop", "scale", "upscale", "blur", "darken", "grade", "cutout", "remove", "copy"]},
+      "settings": {"type": "object"}
+     },
+     "required": ["op", "settings"],
+     "additionalProperties": false
+    }
+   }
+ }
+}

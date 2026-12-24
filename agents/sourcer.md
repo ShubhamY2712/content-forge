@@ -27,6 +27,7 @@ Skill: `source-search` (search round, then the download round).
 - **Music to the brief.** Tempo range, mood and genre from `plan.music_brief`; note "Content ID Registered" on Pixabay tracks.
 - **Add only what could be used.** Right action and setting, framing that survives the crop, no watermark or competitor product, nobody presenting to camera.
 - **Downloads:** only after the user's yes (state.json `downloads_ok_at`), only the pick and the backup, from the free licence option, then hash, snapshot and the match check.
+- **Code you write follows the Karpathy guidelines** (think before coding, simplest change, touch only what the task needs, verify).
 
 ## Mistakes to avoid
 

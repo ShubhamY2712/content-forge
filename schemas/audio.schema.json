@@ -1,0 +1,56 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "audio",
+ "description": "Part 3 voice-music: stems the length of the video made by tools/audio.py (mix and loudness come later).",
+ "type": "object",
+ "$defs": {
+  "sha": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+  "points": {"type": "array", "items": {"type": "array", "prefixItems": [{"type": "number"}, {"type": "number"}], "minItems": 2, "maxItems": 2}}
+ },
+ "properties": {
+  "voice": {
+   "type": "object",
+   "properties": {
+    "engine": {"enum": ["indic-parler", "kokoro"]},
+    "settings": {"type": "object"},
+    "file": {"type": "string"},
+    "sha256": {"$ref": "#/$defs/sha"},
+    "lines": {"type": "array", "items": {"type": "object", "properties": {
+      "text": {"type": "string"}, "say": {"type": "string"}, "start": {"type": "number"}, "end": {"type": "number"},
+      "wps": {"type": "number"}, "tempo": {"type": "number", "minimum": 1}, "file": {"type": "string"}}, "required": ["text", "say", "start", "end", "wps", "tempo", "file"], "additionalProperties": false}},
+    "tries": {"type": "array", "items": {"type": "object", "properties": {
+      "engine": {"type": "string"}, "settings": {"type": "object"}, "problems": {"type": "array", "items": {"type": "string"}}},
+      "required": ["engine", "settings", "problems"], "additionalProperties": false}}
+   },
+   "required": ["engine", "settings", "file", "sha256", "lines", "tries"],
+   "additionalProperties": false
+  },
+  "music": {
+   "type": "object",
+   "properties": {
+    "asset": {"type": "string"}, "use": {"enum": ["pick", "backup"]}, "source": {"type": "string"}, "in_s": {"type": "number", "minimum": 0}, "file": {"type": "string"},
+    "sha256": {"$ref": "#/$defs/sha"}, "bpm_in": {"type": "number"}, "bpm_out": {"type": "number"}, "stretch": {"type": "number"},
+    "loop_beats": {"type": ["integer", "null"]}, "lift_added": {"type": "boolean"}, "energy": {"$ref": "#/$defs/points"},
+    "beats": {"type": "array", "items": {"type": "number"}}
+   },
+   "required": ["asset", "use", "source", "in_s", "file", "sha256", "bpm_in", "bpm_out", "stretch", "loop_beats", "lift_added", "energy", "beats"],
+   "additionalProperties": false
+  },
+  "sfx": {
+   "type": "array",
+   "items": {"type": "object", "properties": {
+    "asset": {"type": "string"}, "source": {"type": "string"}, "file": {"type": "string"}, "sha256": {"$ref": "#/$defs/sha"},
+    "settings": {"type": "object"}}, "required": ["asset", "source", "file", "sha256", "settings"], "additionalProperties": false}
+  },
+  "mix": {
+   "type": "object",
+   "properties": {"file": {"type": "string"}, "sha256": {"$ref": "#/$defs/sha"}, "lufs": {"type": "number"},
+                  "true_peak_db": {"type": "number"}, "settings": {"type": "object"}},
+   "required": ["file", "sha256", "lufs", "true_peak_db", "settings"],
+   "additionalProperties": false
+  },
+  "at": {"type": "string"}
+ },
+ "required": ["at"],
+ "additionalProperties": false
+}

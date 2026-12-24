@@ -1,0 +1,38 @@
+{
+ "name": "fill-gaps",
+ "version": "1.1.1",
+ "part": 3,
+ "order": 13,
+ "used_by": "treatment-artist",
+ "depends_on": [
+  "treat-assets"
+ ],
+ "inputs": [
+  "plan.json",
+  "treat.json",
+  "assets/treated/",
+  "storyboard/",
+  "state.json"
+ ],
+ "outputs": [
+  "fill_recipe.json",
+  "assets/generated/",
+  "generated.json"
+ ],
+ "schemas": [],
+ "knowledge": [
+  "truth_tags.md",
+  "styles.json",
+  "review_rubric.md",
+  "licences.md"
+ ],
+ "tools": [
+  "tools/fill.py",
+  "tools/validate.py"
+ ],
+ "permissions": [
+  "file_write_run",
+  "local_gpu"
+ ],
+ "human_approval": false
+}

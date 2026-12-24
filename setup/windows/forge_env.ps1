@@ -23,6 +23,7 @@ $env:PIP_CACHE_DIR = "$D\cache\pip"
 $env:HF_HOME = "$D\hf"; $env:TORCH_HOME = "$D\models\torch"; $env:U2NET_HOME = "$D\models\u2net"
 $env:npm_config_cache = "$D\cache\npm"; $env:PUPPETEER_CACHE_DIR = "$D\cache\puppeteer"
 $env:HYPERFRAMES_CACHE_DIR = "$D\cache\hyperframes"; $env:HYPERFRAMES_NO_UPDATE_CHECK = '1'
+$env:HYPERFRAMES_NO_TELEMETRY = '1'; $env:DO_NOT_TRACK = '1'
 $env:TEMP = "$D\tmp"; $env:TMP = "$D\tmp"
 if ($Cfg['HF_TOKEN']) { $env:HF_TOKEN = $Cfg['HF_TOKEN'] }
 $env:PATH = "$Bin;$Venv\Scripts;$env:PATH"

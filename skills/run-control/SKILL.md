@@ -1,6 +1,6 @@
 ---
 name: run-control
-description: Start, steer, stop and resume a Content Forge run as the Executive Producer - setup check, pick the Content Radar run and idea, ask the run settings, keep state.json and log.md, hand each step to its owner (Part 1 one at a time, Part 2 up to 4 Sourcers at once), ask once before downloads, route Part 2 gaps back to Part 1, run Approvals 1 and 2 and resume after any stop. Use at the start of every run, after every step, and whenever the user says "Resume runs/<folder>".
+description: Start, steer, stop and resume a Content Forge run as the Executive Producer - setup check, pick the Content Radar run and idea, ask the run settings, keep state.json and log.md, hand each step to its owner (Part 1 one at a time, Part 2 up to 4 Sourcers at once), ask once before downloads, route Part 2 gaps back to Part 1, run Part 3 with one GPU and one CPU job at a time, run Approvals 1, 2 and 3, redo only the shots the user wants changed, offer the cleanup once, and resume after any stop. Use at the start of every run, after every step, and whenever the user says "Resume runs/<folder>".
 ---
 
 # Run control (Executive Producer)
@@ -22,7 +22,7 @@ A run can stop at any moment (usage limit, sleep, network). Everything you need 
    - **model profile**: A Mixed (strongest models for Creative Director, Strategist and Copywriter, balanced for the rest) or B Same for all (one balanced model; lighter on usage limits)
    - **master format**: 9:16, 1:1, 4:5 or 16:9 (suggest the one the idea's `format_platform` names)
    - **voiceover language**: English, Hindi, Hinglish or none
-   - **style**: Cinematic (default: real footage, one grade) or one of the stylised looks in `knowledge/styles.json` (Japanese anime (hand-drawn), Painterly anime landscape, 3D animated family-film look), one line each from its `look`; say that a stylised look is converted from stock in Part 3 and needs the Full level
+   - **style**: Cinematic (default: real footage, one grade) or one of the stylised looks in `knowledge/styles.json` whose `status` is not `held` (today Japanese anime (hand-drawn) and Painterly anime landscape), one line each from its `look`; say that a stylised look is experimental, is converted from stock in Part 3 (about 20 to 30 minutes a clip) and needs the Full level
    - one line saying this is a **test run** (₹0, public brand, free and local tools only) unless they say it is a client run
    The level (Full or Lite) is not asked: it comes from `FORGE_LEVEL` in `.env` (empty = full).
 4. **Run folder** `<FORGE_DATA_DIR>/runs/<brand-slug>-<YYYY-MM-DD>/` (slug: lowercase, hyphens; add `-2`, `-3` if it exists).
@@ -93,14 +93,57 @@ When validate prints `resume from: done (Approval 2)`:
 3. Stop. Do nothing else until the user answers.
 
 On the answer:
-- **Approved:** append `{part: 2, plan_version, verdict: "approved", at}`, set `status: "approved_2"`, run `py tools/rights.py log-usage <run>` (adds every pick and backup to the usage log for the clash check, by source and id), log it. Part 3 (Produce) starts here once it is built; until then, say Part 2 is complete and stop.
+- **Approved:** append `{part: 2, plan_version, verdict: "approved", at}`, set `status: "approved_2"`, run `py tools/rights.py log-usage <run>` (adds every pick and backup to the usage log for the clash check, by source and id), log it. Then set `part: 3`, `status: "running"` and start Part 3 (section 6).
 - **Changes:** append the approval with `verdict: "changes"` and the user's words in `notes`; route each change to its owner (a different pick: Rights & scoring; more searching: Sourcer; a shot change: Part 1 as in 4.5); come back to Approval 2.
 
-## 6. Resume
+## 6. Run Part 3 (Produce), step by step
 
-On `Resume runs/<folder>` (or a run folder name): read `state.json` and `log.md`, run `py tools/validate.py <run>`, say in one line where the run is, and continue from the step validate names. If `status` is `awaiting_approval_1` or `awaiting_approval_2`, show that approval message again instead. If validate stops at `download` with "the user's yes", ask the download question (4.4). The user may switch the model profile on resume: update `settings.model_profile` and apply it as in 1.7.
+Leader: the Post-production Supervisor. Nothing is spent on a test run. The script, the facts and the picks are fixed: Part 3 decides how they look and sound.
 
-## 7. Skill test-set runs
+| Order | Step (skill) | Owner | Done when |
+|---|---|---|---|
+| 12 | treat-assets | Treatment & AI-fill artist | validate: treat-assets OK |
+| 13 | fill-gaps | Treatment & AI-fill artist | validate: fill-gaps OK (passed, or covered by a stand-in) |
+| 14 | voice-music | Editor & sound | validate: voice-music OK |
+| 15 | compose-render (master) | Editor & sound | validate: compose-render OK |
+| 17 | final-review of the master | Post-production Supervisor | verdict `ready` |
+| 16 | variants | Editor & sound | every version rendered, or skipped with a reason |
+| 17 | final-review of every render, delivery pack | Post-production Supervisor | validate: `resume from: done (Approval 3)` |
+
+1. **Two workers at most, one GPU job and one CPU job.** Treatment (CPU) can run beside the voice (GPU); an AI fill (GPU, about 20 minutes a try) beside the mix or the edit. The tools hold the slots (`tools/jobs.py`), so a second GPU job waits instead of running out of memory.
+2. **Long jobs** (an AI fill about 22 minutes, a full render several, stills 3): run the command in the foreground with a timeout of 60 minutes. A worker never hands back while its command runs: some hosts stop the command when the worker ends. No output for a while is normal; do not start the same job again. If the host cuts the command off anyway, run it yourself in the background and wait for it to end.
+3. **The master first.** Variants are cut from it, so they start only once the Supervisor calls it ready; any later change to the master makes them out of date.
+4. **An AI shot shows a person or is realistic:** show the user the first frames and each try before it counts as passed. After two failed tries, one fresh stock search, then the edit stand-in stays.
+5. **Send-backs** from the review go to one owner, one shot at a time, at most two rounds per shot, then ask the user.
+6. **Scratch files and backups** (test frames, copies of a recipe before a change) go in `<FORGE_DATA_DIR>/tmp/<run>/`, never in the run folder: cleanup keeps everything there it does not know.
+
+## 7. Approval 3
+
+When validate prints `resume from: done (Approval 3)`:
+
+1. Set `status: "awaiting_approval_3"`.
+2. Tell the user, briefly: the videos (master, sizes, cut-downs, hook B or why it was not made), seconds by source, every AI item and the synthetic voice, Group B credit lines, anything letterboxed or left out of a cut-down, the Supervisor's notes, cost. The file to open first is `delivery/report_produce.html`; then `delivery/viewer.html`, which plays the cut beside the storyboard and has a note box per shot. Ask: "Approve the videos, or what should change, shot by shot?"
+3. Stop. Do nothing else until the user answers.
+
+On the answer:
+- **Approved:** append `{part: 3, plan_version, verdict: "approved", at}`, set `status: "approved_3"`, log it, then ask the cleanup question (section 8).
+- **Changes to shots:** append the approval with `verdict: "changes"` and the user's words in `notes` (or the rows of the `change_requests.csv` the viewer saved), then redo only those shots:
+  1. Set `status: "running"`. Each note goes to its owner: picture and position to Editor & sound (`edit_recipe.json`), crop, cut-out or AI fill to the Treatment & AI-fill artist (`--only <asset>`), voice and music to Editor & sound.
+  2. `py tools/compose.py build <run>` and `render <run>`. The render line names what was rendered and what stayed; a shot nobody asked about must be under "unchanged". If it is not, find out why before going on.
+  3. `py tools/variants.py build <run>` and `render <run>` (again only the changed shots), `py tools/qc.py measure <run>`, the Supervisor looks at the changed shots, `py tools/render_delivery.py <run>`, validate, and back to Approval 3 with one line per change.
+- **A change to what the ad says, shows or uses** (script, a new shot, another clip) is not a Part 3 change: a new clip goes back to Part 2 (score-pick or source-search, Approval 2 for the changed picks), a new line or shot to Part 1 (Creative Director, `plan_version` + 1, Approval 1 for the changed shots). Say which before starting, because it costs an approval.
+
+## 8. Cleanup, asked once after Approval 3
+
+1. Run `py tools/cleanup.py <run>` (deletes nothing) and ask, with its numbers: "Delete this run's working files? Frees <n> MB. Keeps the final videos, the rights record and all the run's data files."
+2. **Yes:** `py tools/cleanup.py <run> --yes`, log what it freed. **No, or no clear answer:** log it and leave everything. Do not ask again.
+3. A redo after a cleanup starts with `py tools/download.py run <run>`: it fetches the missing picks again and checks each against its scored frames; browser-only sources are listed for the Sourcer. Then Part 3 from treat-assets.
+
+## 9. Resume
+
+On `Resume runs/<folder>` (or a run folder name): read `state.json` and `log.md`, run `py tools/validate.py <run>`, say in one line where the run is, and continue from the step validate names. If `status` is `awaiting_approval_1`, `_2` or `_3`, show that approval message again instead. If it is `approved_2` (a run from before Part 3, or stopped right after the approval), set `part: 3` and `status: "running"` and start section 6. If it is `approved_3`, the run is finished: ask the cleanup question only if `log.md` has no answer to it. If validate stops at `download` with "the user's yes", ask the download question (4.4). The user may switch the model profile on resume: update `settings.model_profile` and apply it as in 1.7.
+
+## 10. Skill test-set runs
 
 When the user starts a run "for the test set" (`evaluation/cases.json`), use the case's Radar run, idea, length and settings without asking, stop at Approval 1 (the test set covers Part 1), and tell the user to run `py tools/scorecard.py <run folders> --save` once all cases are done (`evaluation/README.md`).
 
@@ -109,6 +152,7 @@ When the user starts a run "for the test set" (`evaluation/cases.json`), use the
 - Asking questions one at a time across several messages.
 - Moving on before validate says OK for the step.
 - Answering a worker's question for the user, or editing a worker's file yourself.
-- Continuing past Approval 1 or Approval 2 without an explicit approval.
+- Continuing past any of the three approvals without an explicit approval.
 - Downloading anything before the user's yes, or asking the download question more than once.
 - Fixing a gap inside Part 2 (a new query is fine; a new shot is a Part 1 change).
+- Running `cleanup.py --yes` on anything but a clear yes to the cleanup question. "Approved" is not that yes.

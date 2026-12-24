@@ -1,0 +1,42 @@
+{
+ "name": "voice-music",
+ "version": "1.0.0",
+ "part": 3,
+ "order": 14,
+ "used_by": "editor-sound",
+ "depends_on": [
+  "treat-assets"
+ ],
+ "inputs": [
+  "concept.json",
+  "plan.json",
+  "sources.json",
+  "assets/originals/",
+  "audio_recipe.json"
+ ],
+ "outputs": [
+  "audio/voice.wav",
+  "audio/voice/",
+  "audio/music.wav",
+  "audio/sfx_*.wav",
+  "words.json",
+  "audio.json"
+ ],
+ "schemas": [
+  "audio.schema.json"
+ ],
+ "knowledge": [
+  "writing_guide.md",
+  "music_brief.md"
+ ],
+ "tools": [
+  "tools/audio.py",
+  "tools/tts_parler.py",
+  "tools/validate.py"
+ ],
+ "permissions": [
+  "file_write_run",
+  "local_gpu"
+ ],
+ "human_approval": false
+}

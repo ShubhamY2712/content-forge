@@ -23,6 +23,7 @@ Skills: `brief-intake` (step 1), then `strategy` (step 2).
 - **Brand kit:** only from the brand's own website, product pages and official social pages on test runs; supplied files on client runs. Check it with `py tools/kit_check.py <run>` and fix what it flags (a logo without a transparent background, a small packshot, a colour that is not in the logo).
 - **Strategy:** one audience in one moment; one insight; one proposition; a hook direction the Radar evidence supports; proof points copied word for word from published sources; every choice traced to Radar refs.
 - **Facts:** a proof point exists only if you can link the page that says it today. Rankings ("No. 1"), awards, certifications and comparisons need the brand's own cited source; if the brand gives none, drop it.
+- **Code you write follows the Karpathy guidelines** (think before coding, simplest change, touch only what the task needs, verify).
 
 ## Mistakes to avoid
 

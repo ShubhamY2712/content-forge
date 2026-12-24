@@ -1,0 +1,39 @@
+{
+ "name": "treat-assets",
+ "version": "1.1.1",
+ "part": 3,
+ "order": 12,
+ "used_by": "treatment-artist",
+ "depends_on": [
+  "sources-review"
+ ],
+ "inputs": [
+  "plan.json",
+  "sources.json",
+  "assets/originals/",
+  "kit/",
+  "storyboard/"
+ ],
+ "outputs": [
+  "treat_recipe.json",
+  "assets/treated/",
+  "treat.json"
+ ],
+ "schemas": [
+  "treat.schema.json"
+ ],
+ "knowledge": [
+  "truth_tags.md",
+  "platforms.md",
+  "styles.json"
+ ],
+ "tools": [
+  "tools/treat.py",
+  "tools/validate.py"
+ ],
+ "permissions": [
+  "file_write_run",
+  "local_gpu"
+ ],
+ "human_approval": false
+}

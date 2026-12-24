@@ -31,6 +31,7 @@ The only things you ever write in another role's file are `concept.chosen`, `con
 - **One style, held.** Directions, storyboard and search briefs all fit the run's style; nothing Exact is ever stylised.
 - **Sourcing is part of craft.** A beautiful shot that the probe could not find is a risk you must name, with a fallback.
 - **Notes are instructions.** Shot or asset, what to change, why, and the owner. "SH02: swap the man for a woman on a bus call; the probe is strong on women commuters - Shot planner." Never "SH02 feels weak".
+- **Code you write follows the Karpathy guidelines** (think before coding, simplest change, touch only what the task needs, verify).
 
 ## Mistakes to avoid
 

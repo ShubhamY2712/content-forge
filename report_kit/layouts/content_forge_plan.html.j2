@@ -32,9 +32,9 @@
       {% endfor %}
     </div>
     <h3 class="rk-sub">Hooks</h3>
-    {% call table(["Hook", "On screen", "Spoken", "Visual"]) %}
+    {% call table(["Hook", "On screen", "Spoken", "Visual", "Score"]) %}
       {% for h in concept.hooks %}
-      <tr><td style="white-space:nowrap">{{ h.id }}{% if h.chosen %}<br><span class="rk-tag rk-tag-lead">Chosen</span>{% endif %}</td><td>{{ h.on_screen }}</td><td>{{ h.spoken }}</td><td>{{ h.visual }}</td></tr>
+      <tr><td style="white-space:nowrap">{{ h.id }}{% if h.chosen %}<br><span class="rk-tag rk-tag-lead">Chosen</span>{% endif %}</td><td>{{ h.on_screen }}</td><td>{{ h.spoken }}</td><td>{{ h.visual }}</td><td>{{ h.score }}</td></tr>
       {% endfor %}
     {% endcall %}
   </div>

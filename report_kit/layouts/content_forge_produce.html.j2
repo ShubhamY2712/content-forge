@@ -1,0 +1,66 @@
+{% extends "base.html.j2" %}
+{% from "components.html.j2" import section_head, stat_strip, table %}
+{% block main %}
+<header class="rk-cover">
+  <p class="rk-eyebrow">{{ cover.eyebrow }}</p>
+  <h1 class="rk-title">{{ cover.title }}</h1>
+  <p class="rk-dek">{{ cover.dek }}</p>
+  <div class="rk-meta">{% for m in cover.meta %}<span>{{ icon(m.icon) }}{{ m.text }}</span>{% endfor %}</div>
+</header>
+
+<section class="rk-section" id="{{ S.summary.id }}">
+  {{ section_head(S.summary, "One frame from the middle of every shot, then where the seconds come from.") }}
+  <div class="rk-body">
+    {{ stat_strip(summary.stats) }}
+    {% if summary.contact %}<figure style="margin:18px 0 0"><img src="{{ summary.contact }}" alt="One frame per shot" style="width:100%;border-radius:8px"></figure>{% endif %}
+    <div class="rk-chart" data-anim style="margin-top:18px">
+      <p class="rk-chart-title">Where the {{ summary.length }} seconds come from</p>
+      <p class="rk-chart-sub">Seconds of the cut by the source of each shot's main asset; stand-ins count as made in the edit</p>
+      <div class="rk-stack-bar">{% for p in summary.split %}<i class="rk-bar-fill" style="width:{{ p.pct }}%;background:{{ p.color }}" title="{{ p.label }}: {{ p.s }} s">{{ p.s }} s</i>{% endfor %}</div>
+      <div class="rk-legend">{% for p in summary.split %}<span><i style="background:{{ p.color }}"></i>{{ p.label }} ({{ p.s }} s)</span>{% endfor %}</div>
+    </div>
+    <div class="rk-note" style="margin-top:12px">{{ icon("info") }}<span>Voice: {{ summary.voice or "none" }}.{% if summary.stand %} Stand-in, not generated: {{ summary.stand | join(", ") }}.{% endif %}</span></div>
+    {% if review %}<div class="rk-note" style="margin-top:12px">{{ icon("seal-check") }}<span>Supervisor's review: <b>{{ review.verdict }}</b>{% for n in review.notes %}; {{ n.shot }}: {{ n.note }}{% endfor %}</span></div>{% endif %}
+  </div>
+</section>
+
+<section class="rk-section" id="{{ S.checks.id }}">
+  {{ section_head(S.checks, "Every render measured by qc.py: a number, not a judgement.") }}
+  <div class="rk-body">
+    {% for r in checks %}
+    <h4>{{ r.render }}</h4>
+    {% call table(["Check", "Result", "Measured", "Limit"], []) %}
+      {% for c in r.rows %}<tr><td>{{ c.name }}</td><td>{{ icon("check-circle" if c.ok else "x-circle") }} {{ "pass" if c.ok else "fail" }}</td><td>{{ c.value }}</td><td>{{ c.limit }}</td></tr>{% endfor %}
+    {% endcall %}
+    {% endfor %}
+  </div>
+</section>
+
+<section class="rk-section" id="{{ S.shots.id }}">
+  {{ section_head(S.shots, "Four frames per shot and what each layer is made of.") }}
+  <div class="rk-body">
+    {% for s in shots %}
+    <details class="rk-creative"{% if loop.first %} open{% endif %}>
+      <summary>{% if s.frames %}<img src="{{ s.frames[1] if s.frames | length > 1 else s.frames[0] }}" alt="">{% endif %}
+        <div><h3>{{ s.id }} · {{ s.time }}</h3><div style="font-size:14px;color:var(--ink-2);margin-top:4px">{{ s.beat }}</div></div>
+        <span class="rk-caret">{{ icon("caret-down") }}</span></summary>
+      <div class="rk-creative-body">
+        <div class="rk-frames" style="padding-top:10px">{% for f in s.frames %}<figure><img src="{{ f }}" alt="" style="height:240px;border-radius:6px"></figure>{% endfor %}</div>
+        {% call table(["Asset", "What", "Template", "File or text"], []) %}
+          {% for l in s.layers %}<tr><td>{{ l.asset }}</td><td>{{ l.what }}</td><td>{{ l.template }}</td><td>{{ l.text or l.file }}</td></tr>{% endfor %}
+        {% endcall %}
+      </div>
+    </details>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="rk-section" id="{{ S.rights.id }}">
+  {{ section_head(S.rights, "The credit lines of every sourced file in the cut, and every generated one.") }}
+  <div class="rk-body">
+    <pre style="white-space:pre-wrap;font-size:13px;background:var(--paper-2, #F4EFE4);padding:14px;border-radius:8px">{{ credits | join("\n") }}</pre>
+    {% if ai %}<p>{{ icon("sparkle") }} AI-generated: {% for a in ai %}{{ a.asset }} ({{ a.model }}, {{ a.licence }}){% if not loop.last %}, {% endif %}{% endfor %}.</p>
+    {% else %}<p>{{ icon("sparkle") }} No AI-generated footage in this cut.</p>{% endif %}
+  </div>
+</section>
+{% endblock %}

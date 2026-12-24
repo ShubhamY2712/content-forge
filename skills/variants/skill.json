@@ -1,0 +1,45 @@
+{
+ "name": "variants",
+ "version": "1.0.0",
+ "part": 3,
+ "order": 16,
+ "used_by": "editor-sound",
+ "depends_on": [
+  "compose-render"
+ ],
+ "inputs": [
+  "plan.json",
+  "concept.json",
+  "treat.json",
+  "audio.json",
+  "words.json",
+  "edit_recipe.json",
+  "edit.json",
+  "assets/originals/"
+ ],
+ "outputs": [
+  "variants_recipe.json",
+  "variants.json",
+  "audio/variants/",
+  "compose_variants/",
+  "renders/variants/"
+ ],
+ "schemas": [
+  "edit.schema.json"
+ ],
+ "knowledge": [
+  "platforms.md"
+ ],
+ "tools": [
+  "tools/variants.py",
+  "tools/treat.py",
+  "tools/qc.py",
+  "tools/render_delivery.py",
+  "tools/validate.py"
+ ],
+ "permissions": [
+  "file_write_run",
+  "local_gpu"
+ ],
+ "human_approval": false
+}

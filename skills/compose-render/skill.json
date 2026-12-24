@@ -1,0 +1,44 @@
+{
+ "name": "compose-render",
+ "version": "1.2.1",
+ "part": 3,
+ "order": 15,
+ "used_by": "editor-sound",
+ "depends_on": [
+  "voice-music"
+ ],
+ "inputs": [
+  "plan.json",
+  "treat.json",
+  "audio.json",
+  "words.json",
+  "generated.json",
+  "edit_recipe.json"
+ ],
+ "outputs": [
+  "audio/mix.wav",
+  "compose/",
+  "edit.json",
+  "renders/master/"
+ ],
+ "schemas": [
+  "edit.schema.json",
+  "audio.schema.json"
+ ],
+ "knowledge": [
+  "motion_recipes.md",
+  "platforms.md",
+  "truth_tags.md"
+ ],
+ "tools": [
+  "tools/compose.py",
+  "tools/audio.py",
+  "tools/hf.py",
+  "tools/template_gallery.py",
+  "tools/validate.py"
+ ],
+ "permissions": [
+  "file_write_run"
+ ],
+ "human_approval": false
+}

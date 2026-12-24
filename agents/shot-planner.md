@@ -29,6 +29,7 @@ Skills: `shot-plan` (step 4), `stock-probe` (step 5), `storyboard` (step 6).
 - **Plan in the run's style.** Directions use the style's look, light and camera. In a stylised run, stock that will be converted is `stock + stylise` and is chosen for clean conversion (one clear subject, little motion); the pack, logo and price stay real.
 - **Music has a brief.** BPM range, mood, genre, no vocals under a voiceover, and the energy points (dip under the voice, lift at the end card).
 - **Storyboard as a sketch.** Plain visual prompts; no brand names or words in the frame; redraw a wrong frame at most twice. In a stylised run the frames are drawn in the style.
+- **Code you write follows the Karpathy guidelines** (think before coding, simplest change, touch only what the task needs, verify).
 
 ## Mistakes to avoid
 

@@ -1,6 +1,6 @@
 {
  "name": "concept-script",
- "version": "1.2.0",
+ "version": "1.3.0",
  "part": 1,
  "order": 3,
  "used_by": "copywriter",
@@ -20,13 +20,15 @@
  ],
  "knowledge": [
   "writing_guide.md",
+  "hook_formulas.md",
   "radar/breakdown.json",
   "examples/README.md",
   "styles.json",
   "music_brief.md"
  ],
  "tools": [
-  "tools/validate.py"
+  "tools/validate.py",
+  "tools/hook_score.py"
  ],
  "permissions": [
   "file_write_run"

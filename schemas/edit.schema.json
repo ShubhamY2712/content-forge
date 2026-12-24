@@ -1,0 +1,29 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "edit",
+ "description": "Part 3 compose-render: the cut list tools/compose.py built (shots, layers, boxes, times). qc.py, variants and the one-shot redo read it.",
+ "type": "object",
+ "properties": {
+  "size": {"enum": ["9:16", "1:1", "16:9"]},
+  "fps": {"type": "integer", "minimum": 1},
+  "length_s": {"type": "number", "exclusiveMinimum": 0},
+  "safe": {"type": "object", "properties": {"top": {"type": "integer"}, "bottom": {"type": "integer"}, "left": {"type": "integer"}, "right": {"type": "integer"}},
+           "required": ["top", "bottom", "left", "right"], "additionalProperties": false},
+  "brand": {"type": "object"},
+  "audio": {"type": ["string", "null"]},
+  "shots": {"type": "array", "minItems": 1, "items": {"type": "object", "properties": {
+    "id": {"type": "string"}, "start": {"type": "number", "minimum": 0}, "end": {"type": "number"},
+    "layers": {"type": "array", "items": {"type": "object", "properties": {
+      "asset": {"type": "string"}, "template": {"type": "string"},
+      "box": {"type": "array", "items": {"type": "integer"}, "minItems": 4, "maxItems": 4},
+      "z": {"type": "integer"}, "in": {"type": "number"}, "out": {"type": "number"},
+      "file": {"type": "string"}, "kit": {"type": "boolean"}, "text": {"type": "string"}, "size_px": {"type": "integer"},
+      "stand_in_for": {"type": "string"}, "group": {"type": "array", "items": {"type": "string"}}, "extra": {"type": "boolean"}},
+      "required": ["asset", "template", "box", "z", "in", "out"], "additionalProperties": false}}},
+    "required": ["id", "start", "end", "layers"], "additionalProperties": false}},
+  "moved_cuts": {"type": "array"},
+  "at": {"type": "string"}
+ },
+ "required": ["size", "fps", "length_s", "safe", "brand", "audio", "shots", "moved_cuts", "at"],
+ "additionalProperties": false
+}

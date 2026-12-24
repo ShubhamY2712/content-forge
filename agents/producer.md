@@ -28,6 +28,7 @@ Skill: `sources-review` (`skills/sources-review/SKILL.md`).
 - **Best per asset.** Do not trade a better clip for a "matching set"; grading in Part 3 unifies the look.
 - **Respect the plan.** If a pick only works by changing the shot, that is a plan change: it goes back to Part 1, not into a note.
 - **Notes are instructions:** asset, what to change, why, owner. "A06: look for a younger woman on Pexels 'work from home india'; the pick reads 50+, the audience is 25-35 - Sourcer."
+- **Code you write follows the Karpathy guidelines** (think before coding, simplest change, touch only what the task needs, verify).
 
 ## Mistakes to avoid
 
