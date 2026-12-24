@@ -1,0 +1,206 @@
+{
+ "size": "16:9",
+ "style": "cinematic",
+ "lut": "assets/treated/look.cube",
+ "items": [
+  {
+   "asset": "A01",
+   "use": "pick",
+   "source": "assets/originals/A01_pick_pexels_ex-104.mp4",
+   "out": "assets/treated/A01_16x9.mp4",
+   "media": "video",
+   "seconds": 3.0,
+   "ops": [
+    {
+     "op": "trim",
+     "settings": {
+      "in_s": 0.5,
+      "seconds": 3.0
+     }
+    },
+    {
+     "op": "crop",
+     "settings": {
+      "box": [
+       0,
+       656,
+       1080,
+       608
+      ]
+     }
+    },
+    {
+     "op": "scale",
+     "settings": {
+      "to": [
+       1920,
+       1080
+      ],
+      "factor": 1.776
+     }
+    },
+    {
+     "op": "grade",
+     "settings": {
+      "lut": "assets/treated/look.cube"
+     }
+    }
+   ],
+   "sha256_in": "592269d4984be76c5a9e9c0d186af4ea973337645c36b064bb4522fdf23428e4",
+   "sha256_out": "46d174e3c5a61ed8d22ed4a838b3d944ddf21d4c07f948872b3d4659cb7a5c96"
+  },
+  {
+   "asset": "A04",
+   "use": "pick",
+   "source": "assets/originals/A04_pick_pexels_ex-203.mp4",
+   "out": "assets/treated/A04_16x9.mp4",
+   "media": "video",
+   "seconds": 4.0,
+   "ops": [
+    {
+     "op": "trim",
+     "settings": {
+      "in_s": 0.0,
+      "seconds": 4.0
+     }
+    },
+    {
+     "op": "crop",
+     "settings": {
+      "box": [
+       0,
+       656,
+       1080,
+       608
+      ]
+     }
+    },
+    {
+     "op": "scale",
+     "settings": {
+      "to": [
+       1920,
+       1080
+      ],
+      "factor": 1.776
+     }
+    },
+    {
+     "op": "grade",
+     "settings": {
+      "lut": "assets/treated/look.cube"
+     }
+    }
+   ],
+   "sha256_in": "09e8a30964d2e83ec5d0493e834783f671872fc2100cb786b7ab71b81d305325",
+   "sha256_out": "4f3a8fab30a098e1b31b5f7c1cf9fd9ce0dadcdaeb7922e5082c861ab1985818"
+  },
+  {
+   "asset": "A07",
+   "use": "pick",
+   "source": "assets/originals/A07_pick_unsplash_ex-301.jpg",
+   "out": "assets/treated/A07_16x9.png",
+   "media": "photo",
+   "seconds": null,
+   "ops": [
+    {
+     "op": "crop",
+     "settings": {
+      "box": [
+       0,
+       1406,
+       3000,
+       1688
+      ]
+     }
+    },
+    {
+     "op": "scale",
+     "settings": {
+      "to": [
+       1920,
+       1080
+      ],
+      "factor": 0.64
+     }
+    },
+    {
+     "op": "blur",
+     "settings": {
+      "radius_px": 8
+     }
+    },
+    {
+     "op": "grade",
+     "settings": {
+      "lut": "assets/treated/look.cube"
+     }
+    }
+   ],
+   "sha256_in": "9b4bdf1b6b5d6e4bdab5d4b86f17b0347613671c013a58e56d35a1abf0f29023",
+   "sha256_out": "9dbd9f20c7bfc385ba1203c6551701dd8f533a3b4790bf7b361fb39d8f84c64f"
+  },
+  {
+   "asset": "A08",
+   "use": "pick",
+   "source": "assets/originals/A08_pick_pixabay_ex-401.mp4",
+   "out": "assets/treated/A08_16x9.mp4",
+   "media": "video",
+   "seconds": 4.5,
+   "ops": [
+    {
+     "op": "trim",
+     "settings": {
+      "in_s": 0.4,
+      "seconds": 4.5
+     }
+    },
+    {
+     "op": "crop",
+     "settings": {
+      "box": [
+       0,
+       0,
+       1920,
+       1080
+      ]
+     }
+    },
+    {
+     "op": "scale",
+     "settings": {
+      "to": [
+       1920,
+       1080
+      ],
+      "factor": 1.0
+     }
+    },
+    {
+     "op": "grade",
+     "settings": {
+      "lut": "assets/treated/look.cube"
+     }
+    }
+   ],
+   "sha256_in": "0fa82c33369a73f920c665a395479123710fd30948eb5432bea9bcb60fb8de0f",
+   "sha256_out": "e0f9e9192eb83974f087cc46226cf20357718b9d1be904094e05ac3e3c00fd4f",
+   "pack": {
+    "kit_ref": "K03",
+    "source": "kit/K03_flask_pour.png",
+    "out": "assets/treated/A08_pack.png",
+    "ops": [
+     {
+      "op": "cutout",
+      "settings": {
+       "tool": "rembg u2net"
+      }
+     }
+    ],
+    "sha256_in": "2e17caf180840879892ae62ee2dffe98908f4be77c52cfe87c3e3bcf145e0390",
+    "sha256_out": "165685ece00ce2aed986b564267da956044854a761488c1e404547d4003dd7eb"
+   }
+  }
+ ],
+ "at": "2026-12-24T13:34:35+05:30"
+}

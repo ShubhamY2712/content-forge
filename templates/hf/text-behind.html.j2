@@ -1,0 +1,10 @@
+#{{id}} { position:absolute; left:{{x}}px; top:{{y}}px; width:{{w}}px; height:{{h}}px; z-index:{{z}}; overflow:hidden; }
+#{{id}} img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+#{{id}} .word { position:absolute; left:0; right:0; top:{{v.word_top|default(18)}}%; text-align:center; font-family:"{{brand.font}}", sans-serif;
+  font-weight:900; font-size:{{size}}px; line-height:1; letter-spacing:-0.03em; color:{{v.colour|default('#FFFFFF')}}; }
+<!--@markup-->
+<div id="{{id}}" class="clip" data-start="{{start}}" data-duration="{{dur}}">
+  <img id="{{id}}-plate" src="{{v.plate}}" alt=""><div class="word">{{text}}</div><img id="{{id}}-matte" src="{{v.matte}}" alt="">
+</div>
+<!--@script-->
+tl.fromTo("#{{id}} .word", {opacity:0, y:40, filter:"blur(8px)"}, {opacity:1, y:0, filter:"blur(0px)", duration:0.5, ease:"expo.out"}, {{start + 0.1}});

@@ -1,0 +1,187 @@
+{
+ "size": "9:16",
+ "fps": 30,
+ "length_s": 6,
+ "safe": {
+  "top": 288,
+  "bottom": 672,
+  "left": 65,
+  "right": 192
+ },
+ "brand": {
+  "accent": "#B5502F",
+  "ink": "#FFFFFF",
+  "ground": "#2B1D17",
+  "font": "Montserrat"
+ },
+ "audio": "audio/variants/9x16_6s_mix.wav",
+ "shots": [
+  {
+   "id": "SH01",
+   "start": 0.0,
+   "end": 1.5,
+   "layers": [
+    {
+     "asset": "A01",
+     "template": "media",
+     "box": [
+      0,
+      0,
+      1080,
+      1920
+     ],
+     "z": 1,
+     "in": 0.0,
+     "out": 1.5,
+     "file": "assets/treated/A01_9x16.mp4",
+     "kit": false
+    },
+    {
+     "asset": "A02",
+     "template": "kinetic-text",
+     "box": [
+      65,
+      300,
+      823,
+      130
+     ],
+     "z": 60,
+     "in": 0.06,
+     "out": 1.5,
+     "text": "Packed at 6 am.",
+     "size_px": 68
+    },
+    {
+     "asset": "A03",
+     "template": "ui-overlay",
+     "box": [
+      290,
+      470,
+      375,
+      96
+     ],
+     "z": 40,
+     "in": 0.18,
+     "out": 1.5
+    }
+   ]
+  },
+  {
+   "id": "SH03",
+   "start": 1.5,
+   "end": 3.2,
+   "layers": [
+    {
+     "asset": "A06",
+     "template": "camera-move",
+     "box": [
+      190,
+      480,
+      575,
+      770
+     ],
+     "z": 30,
+     "in": 0.0,
+     "out": 1.7,
+     "file": "assets/treated/A06_9x16.png",
+     "kit": true
+    },
+    {
+     "asset": "A07",
+     "template": "media",
+     "box": [
+      0,
+      0,
+      1080,
+      1920
+     ],
+     "z": 10,
+     "in": 0.0,
+     "out": 1.7,
+     "file": "assets/treated/A07_9x16.png",
+     "kit": false
+    },
+    {
+     "asset": "A21",
+     "template": "glow",
+     "box": [
+      180,
+      520,
+      600,
+      640
+     ],
+     "z": 25,
+     "in": 0.0,
+     "out": 1.7
+    }
+   ]
+  },
+  {
+   "id": "SH06",
+   "start": 3.2,
+   "end": 6.0,
+   "layers": [
+    {
+     "asset": "A14",
+     "template": "camera-move",
+     "box": [
+      230,
+      440,
+      495,
+      590
+     ],
+     "z": 30,
+     "in": 0.0,
+     "out": 2.8,
+     "file": "assets/treated/A14_9x16.png",
+     "kit": true
+    },
+    {
+     "asset": "A15",
+     "template": "media",
+     "box": [
+      240,
+      300,
+      475,
+      100
+     ],
+     "z": 65,
+     "in": 0.0,
+     "out": 2.8,
+     "file": "assets/treated/A15_9x16.png",
+     "kit": true
+    },
+    {
+     "asset": "A16",
+     "template": "kinetic-text",
+     "box": [
+      190,
+      1070,
+      575,
+      130
+     ],
+     "z": 70,
+     "in": 0.35,
+     "out": 2.8,
+     "text": "Shop now",
+     "size_px": 52
+    },
+    {
+     "asset": "A22",
+     "template": "fill",
+     "box": [
+      0,
+      0,
+      1080,
+      1920
+     ],
+     "z": 10,
+     "in": 0.0,
+     "out": 2.8
+    }
+   ]
+  }
+ ],
+ "moved_cuts": [],
+ "at": "2026-12-24T13:34:36+05:30"
+}

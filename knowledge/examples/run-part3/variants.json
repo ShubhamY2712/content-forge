@@ -1,0 +1,122 @@
+{
+ "items": [
+  {
+   "tag": "1x1_20s",
+   "kind": "size",
+   "size": "1:1",
+   "length_s": 20,
+   "file": "renders/variants/GaramBottleComadeupexamplebrand_idea1_1x1_20s.mp4",
+   "status": "built",
+   "letterboxed": []
+  },
+  {
+   "tag": "16x9_20s",
+   "kind": "size",
+   "size": "16:9",
+   "length_s": 20,
+   "file": "renders/variants/GaramBottleComadeupexamplebrand_idea1_16x9_20s.mp4",
+   "status": "built",
+   "letterboxed": []
+  },
+  {
+   "tag": "9x16_15s",
+   "kind": "cutdown",
+   "size": "9:16",
+   "length_s": 15,
+   "file": "renders/variants/GaramBottleComadeupexamplebrand_idea1_9x16_15s.mp4",
+   "status": "built",
+   "shots": [
+    "SH01",
+    "SH02",
+    "SH03",
+    "SH04",
+    "SH05",
+    "SH06"
+   ],
+   "voice_lines": [
+    "Packed at six.",
+    "Ten hours later, chai goes lukewarm.",
+    "Not in this one.",
+    "Six pm. Still steaming.",
+    "Hot for twelve hours. Double-wall steel.",
+    "Tapri flask. Shop now."
+   ],
+   "mix": {
+    "file": "audio/variants/9x16_15s_mix.wav",
+    "sha256": "5007cf169b6537a9579b9ba0e157f0503d01bd8078c2ab379cf752e860b40b8b",
+    "lufs": -16.0,
+    "true_peak_db": -10.91,
+    "settings": {
+     "voice_db": 0.0,
+     "music_db": -4.0,
+     "duck_db": -10.0,
+     "sfx_db": {
+      "A18": -14
+     },
+     "target_lufs": -16.0
+    }
+   }
+  },
+  {
+   "tag": "9x16_6s",
+   "kind": "cutdown",
+   "size": "9:16",
+   "length_s": 6,
+   "file": "renders/variants/GaramBottleComadeupexamplebrand_idea1_9x16_6s.mp4",
+   "status": "built",
+   "shots": [
+    "SH01",
+    "SH03",
+    "SH06"
+   ],
+   "voice_lines": [
+    "Packed at six.",
+    "Not in this one.",
+    "Tapri flask. Shop now."
+   ],
+   "mix": {
+    "file": "audio/variants/9x16_6s_mix.wav",
+    "sha256": "2648fc4732350d2543b0fa027493394ac626db5c8933bf144b01a816b9e58812",
+    "lufs": -16.0,
+    "true_peak_db": -11.09,
+    "settings": {
+     "voice_db": 0.0,
+     "music_db": -4.0,
+     "duck_db": -10.0,
+     "sfx_db": {
+      "A18": -14
+     },
+     "target_lufs": -16.0
+    }
+   }
+  },
+  {
+   "tag": "9x16_20s_hookB",
+   "kind": "hook",
+   "size": "9:16",
+   "length_s": 20,
+   "file": "renders/variants/GaramBottleComadeupexamplebrand_idea1_9x16_20s_hookB.mp4",
+   "status": "built",
+   "hook": "H2",
+   "text": "Will it last till Pune?",
+   "why": "The first shot shows the chai being packed; the question is the one the traveller has at that moment",
+   "voice_engine": "indic-parler",
+   "mix": {
+    "file": "audio/variants/9x16_20s_hookB_mix.wav",
+    "sha256": "eb1aceea27e98e9a555c4b48866ee76f22d766f388810e59df7dea5668a10183",
+    "lufs": -16.0,
+    "true_peak_db": -10.91,
+    "settings": {
+     "voice_db": 0.0,
+     "music_db": -4.0,
+     "duck_db": -10.0,
+     "sfx_db": {
+      "A18": -14
+     },
+     "target_lufs": -16.0
+    }
+   }
+  }
+ ],
+ "at": "2026-12-24T13:34:36+05:30"
+}

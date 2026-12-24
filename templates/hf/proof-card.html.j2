@@ -1,0 +1,19 @@
+#{{id}} { position:absolute; left:{{x}}px; top:{{y}}px; width:{{w}}px; height:{{h}}px; z-index:{{z}}; }
+#{{id}} .card { position:absolute; inset:0; background:{{v.card|default('rgba(26,32,36,.92)')}}; border-radius:28px; }
+#{{id}} .bar { position:absolute; left:0; top:0; bottom:0; width:14px; border-radius:28px 0 0 28px; background:{{brand.accent}}; transform-origin:50% 0; }
+#{{id}} .col { position:absolute; inset:{{v.pad|default(40)}}px {{v.pad|default(40)}}px {{v.pad|default(40)}}px 56px; display:flex; flex-direction:column; gap:{{v.gap|default(18)}}px;
+  font-family:"{{brand.font}}", sans-serif; color:#fff; }
+#{{id}} .claim { font-size:{{v.claim_size|default(64)}}px; font-weight:800; line-height:1.08; }
+#{{id}} .stat { font-size:{{v.stat_size|default(40)}}px; font-weight:600; line-height:1.15; }
+#{{id}} .src { margin-top:auto; font-size:{{v.src_size|default(28)}}px; font-weight:500; line-height:1.25; opacity:.8; }
+<!--@markup-->
+<div id="{{id}}" class="clip" data-start="{{start}}" data-duration="{{dur}}">
+  <div class="card"></div><div class="bar"></div>
+  <div class="col"><div class="claim">{{v.claim}}</div><div class="stat">{{v.stat}}</div><div class="src">{{v.source}}</div></div>
+</div>
+<!--@script-->
+tl.fromTo("#{{id}} .card", {opacity:0, y:40}, {opacity:1, y:0, duration:0.5, ease:"expo.out"}, {{start}});
+tl.fromTo("#{{id}} .bar", {scaleY:0}, {scaleY:1, duration:0.45, ease:"power4.out"}, {{start + 0.1}});
+tl.fromTo("#{{id}} .claim", {opacity:0, filter:"blur(8px)"}, {opacity:1, filter:"blur(0px)", duration:0.2, ease:"power2.out"}, {{start + 0.2}});
+tl.fromTo("#{{id}} .stat", {opacity:0}, {opacity:1, duration:0.25, ease:"power2.out"}, {{start + 0.35}});
+tl.fromTo("#{{id}} .src", {opacity:0}, {opacity:0.8, duration:0.25, ease:"power2.out"}, {{start + 0.45}});

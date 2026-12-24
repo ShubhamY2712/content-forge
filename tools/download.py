@@ -217,6 +217,11 @@ def run_downloads(run, only=None):
     if not state.get("downloads_ok_at"):
         print("STOP   the user has not said yes to the downloads (state.downloads_ok_at is empty)"); return 1
     src, bad = rj(run / "sources.json"), 0
+    for s in src["assets"].values():  # a file removed by cleanup.py is downloaded again
+        for e in (s.get("pick"), s.get("backup")):
+            if e and e["source"] != "kit" and e.get("sha256") and not (run / e["file"]).exists():
+                for k in ("file", "bytes", "sha256", "downloaded_at"):
+                    e.pop(k, None)
     for aid, role, e in list(todo(src)):
         if only and aid not in only:
             continue

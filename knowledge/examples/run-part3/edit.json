@@ -1,0 +1,357 @@
+{
+ "size": "9:16",
+ "fps": 30,
+ "length_s": 20,
+ "safe": {
+  "top": 288,
+  "bottom": 672,
+  "left": 65,
+  "right": 192
+ },
+ "brand": {
+  "accent": "#B5502F",
+  "ink": "#FFFFFF",
+  "ground": "#2B1D17",
+  "font": "Montserrat"
+ },
+ "audio": "audio/mix.wav",
+ "shots": [
+  {
+   "id": "SH01",
+   "start": 0,
+   "end": 2.5,
+   "layers": [
+    {
+     "asset": "A01",
+     "template": "media",
+     "box": [
+      0,
+      0,
+      1080,
+      1920
+     ],
+     "z": 1,
+     "in": 0.0,
+     "out": 2.5,
+     "file": "assets/treated/A01_9x16.mp4",
+     "kit": false
+    },
+    {
+     "asset": "A02",
+     "template": "kinetic-text",
+     "box": [
+      65,
+      300,
+      823,
+      130
+     ],
+     "z": 60,
+     "in": 0.1,
+     "out": 2.5,
+     "text": "Packed at 6 am.",
+     "size_px": 68
+    },
+    {
+     "asset": "A03",
+     "template": "ui-overlay",
+     "box": [
+      290,
+      470,
+      375,
+      96
+     ],
+     "z": 40,
+     "in": 0.3,
+     "out": 2.5
+    }
+   ]
+  },
+  {
+   "id": "SH02",
+   "start": 2.5,
+   "end": 6,
+   "layers": [
+    {
+     "asset": "A04",
+     "template": "media",
+     "box": [
+      0,
+      0,
+      1080,
+      1920
+     ],
+     "z": 1,
+     "in": 0.0,
+     "out": 3.5,
+     "file": "assets/treated/A04_9x16.mp4",
+     "kit": false
+    },
+    {
+     "asset": "A05",
+     "template": "kinetic-text",
+     "box": [
+      65,
+      300,
+      823,
+      130
+     ],
+     "z": 60,
+     "in": 0.1,
+     "out": 3.5,
+     "text": "10 hours later...",
+     "size_px": 68
+    },
+    {
+     "asset": "A20",
+     "template": "glow",
+     "box": [
+      0,
+      0,
+      1080,
+      1920
+     ],
+     "z": 50,
+     "in": 0.0,
+     "out": 3.5
+    }
+   ]
+  },
+  {
+   "id": "SH03",
+   "start": 6,
+   "end": 8.5,
+   "layers": [
+    {
+     "asset": "A06",
+     "template": "camera-move",
+     "box": [
+      190,
+      480,
+      575,
+      770
+     ],
+     "z": 30,
+     "in": 0.0,
+     "out": 2.5,
+     "file": "assets/treated/A06_9x16.png",
+     "kit": true
+    },
+    {
+     "asset": "A07",
+     "template": "media",
+     "box": [
+      0,
+      0,
+      1080,
+      1920
+     ],
+     "z": 10,
+     "in": 0.0,
+     "out": 2.5,
+     "file": "assets/treated/A07_9x16.png",
+     "kit": false
+    },
+    {
+     "asset": "A21",
+     "template": "glow",
+     "box": [
+      180,
+      520,
+      600,
+      640
+     ],
+     "z": 25,
+     "in": 0.0,
+     "out": 2.5
+    }
+   ]
+  },
+  {
+   "id": "SH04",
+   "start": 8.5,
+   "end": 12.5,
+   "layers": [
+    {
+     "asset": "A08",
+     "template": "media",
+     "box": [
+      0,
+      0,
+      1080,
+      1920
+     ],
+     "z": 30,
+     "in": 0.0,
+     "out": 4.0,
+     "file": "assets/treated/A08_9x16.mp4",
+     "kit": false
+    },
+    {
+     "asset": "A08",
+     "template": "media",
+     "box": [
+      252,
+      382,
+      576,
+      960
+     ],
+     "z": 31,
+     "in": 0.0,
+     "out": 4.0,
+     "file": "assets/treated/A08_pack.png",
+     "kit": true
+    },
+    {
+     "asset": "A09",
+     "template": "kinetic-text",
+     "box": [
+      65,
+      300,
+      823,
+      130
+     ],
+     "z": 60,
+     "in": 0.1,
+     "out": 4.0,
+     "text": "6 pm. Still steaming.",
+     "size_px": 62
+    },
+    {
+     "asset": "X1",
+     "template": "kinetic-text",
+     "box": [
+      65,
+      430,
+      823,
+      48
+     ],
+     "z": 60,
+     "in": 0.2,
+     "out": 4.0,
+     "text": "Representative demo",
+     "size_px": 36,
+     "extra": true
+    }
+   ]
+  },
+  {
+   "id": "SH05",
+   "start": 12.5,
+   "end": 16,
+   "layers": [
+    {
+     "asset": "A10",
+     "template": "fill",
+     "box": [
+      0,
+      0,
+      1080,
+      1920
+     ],
+     "z": 10,
+     "in": 0.0,
+     "out": 3.5
+    },
+    {
+     "asset": "A13",
+     "template": "media",
+     "box": [
+      340,
+      620,
+      480,
+      620
+     ],
+     "z": 30,
+     "in": 0.3,
+     "out": 3.5,
+     "file": "assets/treated/A13_9x16.png",
+     "kit": true
+    },
+    {
+     "asset": "GA11-A12",
+     "template": "proof-card",
+     "box": [
+      65,
+      300,
+      823,
+      280
+     ],
+     "z": 40,
+     "in": 0.0,
+     "out": 3.5,
+     "group": [
+      "A11",
+      "A12"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "SH06",
+   "start": 16,
+   "end": 20,
+   "layers": [
+    {
+     "asset": "A14",
+     "template": "camera-move",
+     "box": [
+      230,
+      440,
+      495,
+      590
+     ],
+     "z": 30,
+     "in": 0.0,
+     "out": 4.0,
+     "file": "assets/treated/A14_9x16.png",
+     "kit": true
+    },
+    {
+     "asset": "A15",
+     "template": "media",
+     "box": [
+      240,
+      300,
+      475,
+      100
+     ],
+     "z": 65,
+     "in": 0.0,
+     "out": 4.0,
+     "file": "assets/treated/A15_9x16.png",
+     "kit": true
+    },
+    {
+     "asset": "A16",
+     "template": "kinetic-text",
+     "box": [
+      190,
+      1070,
+      575,
+      130
+     ],
+     "z": 70,
+     "in": 0.5,
+     "out": 4.0,
+     "text": "Shop now",
+     "size_px": 52
+    },
+    {
+     "asset": "A22",
+     "template": "fill",
+     "box": [
+      0,
+      0,
+      1080,
+      1920
+     ],
+     "z": 10,
+     "in": 0.0,
+     "out": 4.0
+    }
+   ]
+  }
+ ],
+ "moved_cuts": [],
+ "at": "2026-12-24T13:34:16+05:30"
+}

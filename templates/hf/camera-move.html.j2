@@ -1,0 +1,15 @@
+#{{id}}-w { position:absolute; left:{{x}}px; top:{{y}}px; width:{{w}}px; height:{{h}}px; z-index:{{z}}; }
+#{{id}} { width:100%; height:100%; object-fit:contain; display:block; {% if v.shadow != false %}filter: drop-shadow(0 30px 38px rgba(0,0,0,.6));{% endif %} }
+#{{id}}-s { position:absolute; inset:0; pointer-events:none; mix-blend-mode:screen; opacity:0;
+  background: linear-gradient(105deg, transparent 38%, rgba(255,255,255,.42) 50%, transparent 62%);
+  -webkit-mask: url("{{src}}") center / contain no-repeat; mask: url("{{src}}") center / contain no-repeat; }
+<!--@markup-->
+<div id="{{id}}-w"><img id="{{id}}" class="clip" data-start="{{start}}" data-duration="{{dur}}" src="{{src}}" alt=""><div id="{{id}}-s"></div></div>
+<!--@script-->
+tl.fromTo("#{{id}}-w", {y:{{v.rise_px|default(160)}}, opacity:0, scale:{{v.from_scale|default(0.94)}}}, {y:0, opacity:1, scale:1, duration:{{v.enter_s|default(0.6)}}, ease:"expo.out"}, {{start}});
+tl.to("#{{id}}-w", {scale:{{v.to_scale|default(1.05)}}, duration:{{[dur - (v.enter_s|default(0.6)), 0.1]|max}}, ease:"power1.inOut"}, {{start + (v.enter_s|default(0.6))}});
+tl.set("#{{id}}-s", {opacity:0, backgroundPosition:"-120% 0"}, 0);
+{% for k in hits %}tl.set("#{{id}}-s", {backgroundPosition:"-120% 0"}, {{k}});
+tl.to("#{{id}}-s", {opacity:1, backgroundPosition:"120% 0", duration:0.45, ease:"power2.inOut"}, {{k}});
+tl.to("#{{id}}-s", {opacity:0, duration:0.15, ease:"power2.in"}, {{k + 0.45}});
+{% endfor %}

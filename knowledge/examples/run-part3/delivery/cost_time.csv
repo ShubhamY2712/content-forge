@@ -1,0 +1,5 @@
+step,finished_at,engine_or_model,rupees
+treat-assets,2026-12-24T13:34:15+05:30,"ffmpeg, OpenCV, rembg",0
+voice-music,2026-12-24T13:34:16+05:30,indic-parler,0
+compose-render,2026-12-24T13:34:16+05:30,HyperFrames,0
+final-review,2026-12-24T13:37:22+05:30,"ffmpeg, Supervisor",0

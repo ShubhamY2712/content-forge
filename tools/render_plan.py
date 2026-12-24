@@ -43,6 +43,8 @@ def render(run):
     st = state.get("settings", {})
     assets = {a["id"]: a for a in plan["assets"]}
     from lines import shot_lines, text
+    import hook_score
+    scores, warned = hook_score.review(concept, load(run, "strategy.json"), brief, plan)
     said = shot_lines(plan, concept)
     style = STYLES.get(plan.get("style", "cinematic"), STYLES["cinematic"])
     chosen = next(c for c in concept["concepts"] if c["id"] == plan["concept"])
@@ -58,7 +60,10 @@ def render(run):
     L += ["Alternatives:"] + [f"- {c['id']} · {c['title']}: {c['summary']}" for c in others] + [""]
     L += ["**Hooks** (first second, sound off)", ""]
     L += [f"- {h['id']}{' (used)' if h['id'] == plan['hook'] else ''}: \"{h['on_screen']}\" · {h['visual']}"
-          + (f" · says: \"{h['spoken']}\"" if h.get("spoken") else "") for h in concept["hooks"]] + [""]
+          + (f" · says: \"{h['spoken']}\"" if h.get("spoken") else "")
+          + f" · score {hook_score.summary(scores[h['id']])}" for h in concept["hooks"]] + [""]
+    if warned:
+        L += ["Wording to look at (a second opinion, not a rule):", ""] + [f"- {w}" for w in warned] + [""]
     lp = concept["language_plan"]
     L += [f"Language: voiceover {lp['voiceover']}, on-screen text {lp['on_screen']}." + (f" {lp['notes']}" if lp.get("notes") else ""), ""]
     L += [f"Ad copy: headline \"{concept['ad_copy']['headline']}\"; primary text \"{concept['ad_copy']['primary_text']}\"", ""]

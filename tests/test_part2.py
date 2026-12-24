@@ -362,6 +362,23 @@ def test_kit_entry_with_failed_snapshot_is_retried():
     assert [(a, r) for a, r, _ in download.todo(src)] == [("A02", "pick")]
 
 
+def test_files_removed_by_the_cleanup_are_downloaded_again(run, monkeypatch):
+    do_part2(run)
+    before = rj(run / "sources.json")["assets"]["A01"]["pick"]
+    held = {f.name: f.read_bytes() for f in (run / "assets/originals").iterdir()}
+    for f in (run / "assets/originals").iterdir():
+        f.unlink()
+
+    def fetch(r, aid, role, e):
+        name = next(n for n in held if n.startswith(f"{aid}_{role}_"))
+        (run / "assets/originals" / name).write_bytes(held[name])
+        return run / "assets/originals" / name
+    monkeypatch.setattr(download, "fetch_file", fetch)
+    assert download.run_downloads(run) == 0
+    now = rj(run / "sources.json")["assets"]["A01"]["pick"]
+    assert (run / now["file"]).exists() and now["sha256"] == before["sha256"] and now["match"]["ok"]
+
+
 def test_one_clip_for_two_assets_is_downloaded_once(run):
     do_part2(run)
     src = rj(run / "sources.json")

@@ -1,0 +1,24 @@
+{
+ "A01": {
+  "in_s": 0.5
+ },
+ "A07": {
+  "blur": 8
+ },
+ "A06": {
+  "cutout": true
+ },
+ "A08": {
+  "in_s": 0.4,
+  "grade": true,
+  "pack": {
+   "cutout": true
+  }
+ },
+ "A13": {
+  "cutout": true
+ },
+ "A14": {
+  "cutout": true
+ }
+}

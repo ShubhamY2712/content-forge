@@ -1,0 +1,9 @@
+#{{id}} { position:absolute; left:{{x}}px; top:{{y}}px; width:{{w}}px; height:{{h}}px; z-index:{{z}};
+{% if v.kind == 'radial' %}  background: radial-gradient(ellipse at {{v.at|default('50% 45%')}}, {{v.from}} 0%, {{v.to}} 100%);
+{% elif v.kind == 'linear' %}  background: linear-gradient({{v.angle|default(180)}}deg, {{v.from}} 0%, {{v.to}} 100%);
+{% else %}  background: {{v.colour|default(brand.ground)}};{% endif %}
+{% if v.grain %}  background-image: repeating-radial-gradient(circle at 17% 32%, rgba(255,255,255,.025) 0 1px, transparent 1px 3px); {% endif %}
+  border-radius:{{v.radius|default(0)}}px; }
+<!--@markup-->
+<div id="{{id}}" class="clip" data-start="{{start}}" data-duration="{{dur}}"></div>
+<!--@script-->

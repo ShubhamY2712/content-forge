@@ -5,6 +5,7 @@
     {
       "id": "cinematic",
       "name": "Cinematic",
+      "status": "ready",
       "stylise": false,
       "look": "Real footage that feels filmed for the brand: one camera language, one grade, no visible stock-library feel.",
       "colour_contrast": "Natural skin tones; one grade across all clips (warm or cool by brand); soft contrast, no crushed blacks.",
@@ -20,6 +21,7 @@
     {
       "id": "anime-handdrawn",
       "name": "Japanese anime (hand-drawn)",
+      "status": "experimental",
       "stylise": true,
       "look": "2D hand-drawn anime: clean ink lines, flat cel shading with one shadow tone, expressive faces, simple shapes.",
       "colour_contrast": "Bright, clean fills; strong but limited palette per shot; dark line art; high contrast between subject and background.",
@@ -35,6 +37,7 @@
     {
       "id": "anime-painterly",
       "name": "Painterly anime landscape",
+      "status": "experimental",
       "stylise": true,
       "look": "Soft painted anime: watercolour skies, lush detailed nature, warm nostalgic mood, gentle characters in wide calm frames.",
       "colour_contrast": "Warm greens, sky blues and sunset ambers; soft contrast; painted gradients instead of hard shadows.",
@@ -45,11 +48,13 @@
       "prompt_keywords": ["painterly anime", "watercolour sky", "lush scenery", "warm nostalgic light", "soft shading", "hand-painted background"],
       "avoid_keywords": ["photorealistic", "3d render", "harsh shadows", "neon", "text", "watermark"],
       "convertible_stock": "Landscapes, skies, nature, quiet streets, slow movement, people small in frame or doing simple actions, golden-hour light.",
-      "poor_stock": "Busy modern offices, screens with UI, fast cuts, crowds, night city neon."
+      "poor_stock": "Busy modern offices, screens with UI, fast cuts, crowds, night city neon, very dark scenes."
     },
     {
       "id": "3d-family-film",
       "name": "3D animated family-film look",
+      "status": "held",
+      "status_note": "The sample of 24 Dec 2026 looked painted, not 3D, and added objects. Offered again when a sample passes.",
       "stylise": true,
       "look": "Stylised 3D animation: rounded characters with big eyes, soft materials, warm and playful, like a family animated film.",
       "colour_contrast": "Saturated but soft colours; warm highlights; gentle contrast; clean colour separation between character and set.",

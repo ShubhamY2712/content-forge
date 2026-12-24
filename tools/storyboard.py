@@ -47,14 +47,14 @@ def comfy_up():
         return False
 
 
-def start_comfy():
+def start_comfy(log_name="comfyui_storyboard.log"):
     """Start the portable ComfyUI headless on the data drive. Returns the process, or None if it is not installed."""
     base = data_dir() / "comfyui" / "ComfyUI_windows_portable"
     py = base / "python_embeded" / "python.exe"
     if not py.exists():
         print(f"WARN   ComfyUI not found at {base}")
         return None
-    log = data_dir() / "setup" / "logs" / "comfyui_storyboard.log"
+    log = data_dir() / "setup" / "logs" / log_name
     log.parent.mkdir(parents=True, exist_ok=True)
     flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
     proc = subprocess.Popen([str(py), "-s", "ComfyUI/main.py", "--windows-standalone-build", "--disable-auto-launch",

@@ -1,0 +1,12 @@
+Credits and rights record for the files in this video.
+Group B lines must be shown where the video is posted; group A and brand kit lines are kept for the record.
+
+A01  Pexels ex-104 by Arjun S (Pexels License)  https://example.com/pexels/ex-104
+A04  Pexels ex-203 by Kabir T (Pexels License)  https://example.com/pexels/ex-203
+A07  Unsplash ex-301 by Sana M (Unsplash License)  https://example.com/unsplash/ex-301
+A08  Pixabay ex-401 by golden_hour (Pixabay Content License)  https://example.com/pixabay/ex-401
+A18  Freesound ex-501 by fieldrec_in (CC0 1.0)  https://example.com/freesound/ex-501
+A06  Brand material: test only, needs brand approval  https://example.com/tapri-flask
+A15  Brand material: test only, needs brand approval  https://example.com/press
+A08  Brand material: test only, needs brand approval  https://example.com/tapri-flask
+Voice-over  synthetic voice made with Indic Parler-TTS: say so where the platform asks about AI-generated audio at upload

@@ -434,7 +434,7 @@ def review_status(p, run):
 
 
 # ---- Part 2 (Source) ------------------------------------------------------------------------------------------------
-PART2 = {"approved_1", "awaiting_approval_2", "approved_2"}
+PART2 = {"approved_1", "awaiting_approval_2", "approved_2", "awaiting_approval_3", "approved_3"}  # Part 2 stays checked in Part 3
 MIN_FRAMES = 4
 
 
@@ -633,6 +633,179 @@ def sources_review_status(p, run):
     return errs, []
 
 
+# ---- Part 3 (Produce) ------------------------------------------------------------------------------------------------
+PART3 = {"awaiting_approval_3", "approved_3"}
+
+
+def treat_status(p, run):
+    """treat-assets: every picked visual treated from the file Part 2 recorded, outputs unchanged since."""
+    run = Path(run)
+    t = jload(run / "treat.json")
+    if t is None:
+        return [], ["treat.json (run tools/treat.py)"]
+    errs = schema_errors(t, "treat")
+    if errs:
+        return errs, []
+    src = (jload(run / "sources.json") or {}).get("assets", {})
+    done = {i["asset"]: i for i in t["items"]}
+    routes = {a["id"]: a["route"] for a in p["assets"]}
+    for a in p["assets"]:
+        s = src.get(a["id"]) or {}
+        if a["route"] in STOCK | {"brand kit"} and s.get("status") == "picked" and not a["layer"].startswith("L13") \
+                and (s["pick"].get("media") or "") != "audio" and a["id"] not in done:
+            errs.append(f"{a['id']}: picked but not treated (run tools/treat.py --only {a['id']})")
+    for aid, i in done.items():
+        out, rec = run / i["out"], (src.get(aid) or {}).get(i["use"]) or {}
+        if not out.exists() or sha256(out) != i["sha256_out"]:
+            errs.append(f"{aid}: {i['out']} is missing or changed since treat.py wrote it")
+        if rec.get("sha256") and rec.get("file") == i["source"] and rec["sha256"] != i["sha256_in"]:
+            errs.append(f"{aid}: treated from a file that is not the one Part 2 recorded")
+        pk = i.get("pack")
+        if pk and (not (run / pk["out"]).exists() or sha256(run / pk["out"]) != pk["sha256_out"]):
+            errs.append(f"{aid}: its pack file {pk['out']} is missing or changed since treat.py wrote it")
+        if not pk and routes.get(aid) == "stock + real pack":
+            errs.append(f"{aid}: the real pack is not treated yet (run tools/treat.py --only {aid})")
+        if i["source"].startswith("kit/") and any(o["op"] == "grade" for o in i["ops"]):
+            errs.append(f"{aid}: a brand kit file was graded (Exact assets are never graded or stylised)")
+    return errs, []
+
+
+def audio_status(p, run):
+    """voice-music: a voice take, the music bed and each sound effect, each file unchanged since audio.py wrote it."""
+    run = Path(run)
+    a = jload(run / "audio.json")
+    if a is None:
+        return [], ["audio.json (run tools/audio.py voice|music|sfx)"]
+    errs = schema_errors(a, "audio")
+    if errs:
+        return errs, []
+    src, todo = (jload(run / "sources.json") or {}).get("assets", {}), []
+    for x in p["assets"]:
+        if not x["layer"].startswith("L13"):
+            continue
+        picked = (src.get(x["id"]) or {}).get("status") == "picked"
+        if x.get("asset") == "Voice-over" and "voice" not in a:
+            todo.append("voice (tools/audio.py voice)")
+        elif x.get("asset") in MUSIC and picked and "music" not in a:
+            todo.append("music (tools/audio.py music)")
+        elif x.get("asset") not in MUSIC | {"Voice-over"} and picked and x["id"] not in {s["asset"] for s in a.get("sfx", [])}:
+            todo.append(f"{x['id']} (tools/audio.py sfx)")
+    stems = [("voice", a["voice"])] if "voice" in a else []
+    stems += [("music", a["music"])] if "music" in a else []
+    stems += [(s["asset"], s) for s in a.get("sfx", [])]
+    for name, s in stems:
+        f = run / s["file"]
+        if not f.exists() or sha256(f) != s["sha256"]:
+            errs.append(f"{name}: {s['file']} is missing or changed since audio.py wrote it")
+    return errs, todo
+
+
+def compose_status(p, run):
+    """compose-render: edit.json and compose/ built from the current inputs, edit.json valid, the master rendered after it."""
+    from compose import output_name
+    run = Path(run)
+    e = jload(run / "edit.json")
+    if e is None:
+        return [], ["edit.json (run tools/compose.py build)"]
+    errs = schema_errors(e, "edit")
+    if errs:
+        return errs, []
+    built = (run / "edit.json").stat().st_mtime
+    for src in ("treat.json", "audio.json", "edit_recipe.json", "generated.json"):
+        if (run / src).exists() and (run / src).stat().st_mtime > built:
+            errs.append(f"compose/ is older than {src}: run tools/compose.py build again")
+    if not (run / "compose" / "index.html").exists():
+        errs.append("compose/index.html is missing: run tools/compose.py build")
+    for s in e["shots"]:
+        if not (run / "compose" / "compositions" / f"{s['id']}.html").exists():
+            errs.append(f"{s['id']}: its scene file is missing: run tools/compose.py build")
+    out = run / "renders" / "master" / output_name(run, e["size"], p)
+    if errs:
+        return errs, []
+    if not out.exists() or out.stat().st_mtime < built:
+        return [], [f"{out.relative_to(run).as_posix()} (run tools/compose.py render)"]
+    return [], []
+
+
+def fill_status(p, run):
+    """fill-gaps: every AI-route and stock + stylise asset has a passing try, or (after two failed tries, or before any)
+    a stand_in in edit_recipe.json; every generated file exists and is tagged synthetic."""
+    run = Path(run)
+    gen = {i["asset"]: i for i in (jload(run / "generated.json") or {"items": []})["items"]}
+    stand = (jload(run / "edit_recipe.json") or {}).get("stand_in", {})
+    errs, todo = [], []
+    for a in p["assets"]:
+        aid, route = a["id"], a["route"]
+        if route not in ("AI from reference", "fully AI", "stock + stylise"):
+            continue
+        i = gen.get(aid)
+        if i and i.get("status") == "pass":
+            if not (run / i["file"]).exists():
+                errs.append(f"{aid}: {i['file']} is missing")
+            if not i.get("synthetic"):
+                errs.append(f"{aid}: generated file not tagged synthetic")
+        elif i and i.get("status") == "review":
+            todo.append(f"{aid}: try {len(i['tries'])} waits for review (tools/fill.py review)")
+        elif i and i.get("status") == "retry":
+            todo.append(f"{aid}: try {len(i['tries'])} failed review; make the next try (tools/fill.py run --only {aid})")
+        elif aid not in stand:
+            todo.append(f"{aid}: no passing AI file and no stand_in in edit_recipe.json"
+                        + (" (failed twice: search stock again or stand it in)" if i and i.get("status") == "failed" else ""))
+    return errs, todo
+
+
+def final_review_status(p, run):
+    """final-review: every render measured after it was made and passing, the Supervisor's verdict, the delivery pack
+    built after the measurements."""
+    run = Path(run)
+    qc = jload(run / "qc" / "qc.json")
+    if qc is None:
+        return [], ["qc/qc.json (run tools/qc.py measure)"]
+    errs, todo, measured = [], [], (run / "qc" / "qc.json").stat().st_mtime
+    for r in qc["renders"]:
+        f = run / r["file"]
+        if not f.exists() or f.stat().st_mtime > measured:
+            errs.append(f"{r['file']} changed after qc.py measured it: measure again")
+        for c in r["checks"]:
+            if not c["ok"]:
+                errs.append(f"{r['file'].split('/')[-1]}: {c['id']} fails ({c['value']}; limit {c['limit']})")
+    review = qc.get("review") or {}
+    if not review.get("verdict"):
+        todo.append("the Supervisor's review (tools/qc.py review <run> ready|changes)")
+    elif review["verdict"] != "ready":
+        todo.append(f"the Supervisor asked for changes ({', '.join(n['shot'] for n in review.get('notes', []))}): fix, measure and review again")
+    for f in ("credits.txt", "cost_time.csv", "change_requests.csv", "contact_sheet.jpg", "viewer.html", "report_produce.html"):
+        d = run / "delivery" / f
+        if not d.exists():
+            todo.append(f"delivery/{f} (run tools/render_delivery.py)")
+        elif f in ("viewer.html", "report_produce.html", "credits.txt") and d.stat().st_mtime < measured:
+            errs.append(f"delivery/{f} is older than qc/qc.json: run tools/render_delivery.py again")
+    return errs, todo
+
+
+def variants_status(p, run):
+    """variants: every version built from the current master, rendered and passing its own measurements, or skipped with a reason."""
+    run = Path(run)
+    v = jload(run / "variants.json")
+    if v is None:
+        return [], ["variants.json (run tools/variants.py build)"]
+    if (run / "edit.json").stat().st_mtime > (run / "variants.json").stat().st_mtime:
+        return ["variants are older than the master's edit.json: run tools/variants.py build and render again"], []
+    measured = {r["file"]: r["ok"] for r in (jload(run / "qc" / "qc.json") or {"renders": []})["renders"]}
+    errs, todo = [], []
+    for i in v["items"]:
+        f = run / i["file"]
+        if i["status"] == "skipped":
+            continue
+        if not f.exists() or f.stat().st_mtime < (run / f"edit_{i['tag']}.json").stat().st_mtime:
+            todo.append(f"{i['file']} (run tools/variants.py render)")
+        elif i["file"] not in measured:
+            todo.append(f"{i['tag']} not measured (run tools/qc.py measure)")
+        elif not measured[i["file"]]:
+            errs.append(f"{i['tag']}: a measured check fails (see qc/qc.json)")
+    return errs, todo
+
+
 CHECKS = {"brief": brief_errors, "strategy": strategy_errors, "concept": concept_errors, "plan": plan_errors}
 
 
@@ -644,6 +817,14 @@ def file_errors(r, name):
     return errs or (CHECKS[name](data, r) if name in CHECKS else [])
 
 
+def concept_warnings(r):
+    """Hook scores and machine-sounding lines: printed for the writer, never counted as errors (decision D7)."""
+    import hook_score
+    data = {n: getattr(r, n) if n not in r.broken else None for n in ("strategy", "brief", "plan")}
+    for w in hook_score.review(r.concept, **data)[1]:
+        print("WARN   ", w)
+
+
 def check_file(run, rel):
     r, name = Run(run), Path(rel).stem
     if name not in ("state", *CHECKS) or getattr(r, name) is None:
@@ -652,6 +833,8 @@ def check_file(run, rel):
     print(f"{'ERROR' if errs else 'OK':7} {rel}")
     for e in errs:
         print("        ", e)
+    if name == "concept" and not errs:
+        concept_warnings(r)
     return 1 if errs else 0
 
 
@@ -664,6 +847,18 @@ def main(run):
         print(f"{'ERROR' if errs else 'OK':7} state.json  (status: {r.state.get('status')}, step: {r.state.get('step')})")
         for e in errs:
             print("        ", e)
+        look = STYLES.get((r.state.get("settings") or {}).get("style"), {})
+        if look.get("status") == "held":
+            print(f"WARN    style {look['name']} is held back: Part 3 does not convert clips to it yet (knowledge/styles.json)")
+    done = jload(r.dir / "cleanup.json")
+    if done and (r.state or {}).get("status") == "approved_3" and not (r.dir / "assets/originals").exists():
+        # the working files are gone on purpose: only the pack is checked
+        import cleanup
+        gone = cleanup.problems(r.dir)
+        for g in gone:
+            print("ERROR  ", g)
+        print(f"resume from: done (Approval 3; working files cleaned {done['at'][:10]}, {done['freed_bytes'] / 1e6:.0f} MB freed)")
+        return 1 if gone else 0
     steps = [("brief-intake", "brief"), ("strategy", "strategy"), ("concept-script", "concept"), ("shot-plan", "plan"),
              ("stock-probe", probe_status), ("storyboard", storyboard_status), ("plan-review", review_status)]
     resume, failed, plan_ok = None, False, False
@@ -683,6 +878,8 @@ def main(run):
         print(f"{status:7} {step}" + (f"  ({', '.join(missing)})" if missing and not errs else ""))
         for e in errs[:25]:
             print("        ", e)
+        if what == "concept" and status == "OK":
+            concept_warnings(r)
         if status != "OK" and resume is None:
             resume = step
         failed |= bool(errs)
@@ -706,7 +903,20 @@ def main(run):
             if status != "OK" and resume is None:
                 resume = step
             failed |= bool(errs)
-        print("resume from:", resume or "done (Approval 2)")
+        st_part3 = st.get("status") in PART3 or (st.get("status") == "running" and st.get("part", 1) == 3)
+        if st_part3 and not (failed or resume):
+            for step, fn in (("treat-assets", treat_status), ("fill-gaps", fill_status), ("voice-music", audio_status), ("compose-render", compose_status), ("final-review", final_review_status), ("variants", variants_status)):
+                errs, missing = fn(r.plan, r.dir)
+                status = "ERROR" if errs else ("MISSING" if missing else "OK")
+                print(f"{status:7} {step}" + (f"  ({', '.join(missing)})" if missing and not errs else ""))
+                for e in errs[:25]:
+                    print("        ", e)
+                if status != "OK" and resume is None:
+                    resume = step
+                failed |= bool(errs)
+            print("resume from:", resume or "done (Approval 3)")
+        else:
+            print("resume from:", resume or "done (Approval 2)")
     else:
         print("resume from:", resume or "done (Approval 1)")
     return 1 if failed or r.state is None else 0

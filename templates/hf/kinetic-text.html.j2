@@ -1,0 +1,15 @@
+#{{id}} { position:absolute; left:{{x}}px; top:{{y}}px; width:{{w}}px; height:{{h}}px; z-index:{{z}};
+  display:flex; align-items:center; justify-content:{{v.align|default('center')}}; }
+#{{id}} .t { font-family:"{{brand.font}}", sans-serif; font-weight:{{v.weight|default(800)}}; font-size:{{size}}px; line-height:1.12;
+  color:{{v.colour|default('#FFFFFF')}}; text-align:{{v.align|default('center')}}; letter-spacing:-0.01em;
+{% if v.style == 'pill' %}  background:{{v.bg|default('rgba(10,12,14,.78)')}}; padding:{{(size*0.38)|round|int}}px {{(size*0.6)|round|int}}px; border-radius:{{(size*0.5)|round|int}}px;
+{% elif v.style == 'button' %}  background:{{v.bg|default(brand.accent)}}; padding:{{(size*0.5)|round|int}}px {{(size*0.9)|round|int}}px; border-radius:999px;
+{% elif v.shadow != false %}  text-shadow:0 2px 14px rgba(0,0,0,.55);{% endif %} }
+#{{id}} .word { display:inline-block; white-space:pre; }
+#{{id}} .hl { color:{{v.highlight_colour|default(brand.accent)}}; }
+<!--@markup-->
+<div id="{{id}}" class="clip" data-start="{{start}}" data-duration="{{dur}}"><div class="t">{% for wd in text_words %}<span class="word{% if wd.hl %} hl{% endif %}">{{wd.t}}{% if not loop.last %} {% endif %}</span>{% endfor %}</div></div>
+<!--@script-->
+{% if v.style in ('pill', 'button') %}tl.fromTo("#{{id}} .t", {opacity:0, scale:0.96}, {opacity:1, scale:1, duration:0.4, ease:"expo.out"}, {{start}});{% endif %}
+tl.fromTo("#{{id}} .word", {opacity:0, filter:"blur(6px)"}, {opacity:1, filter:"blur(0px)", duration:0.13, stagger:0.067, ease:"power2.out"}, {{start + 0.05}});
+{% if v.exit != false %}tl.to("#{{id}} .t", {opacity:0, filter:"blur(6px)", duration:0.15, ease:"power2.in"}, {{[start + dur - 0.18, start + 0.6]|max}});{% endif %}

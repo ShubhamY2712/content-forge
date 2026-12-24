@@ -1,0 +1,12 @@
+#{{id}} { position:absolute; left:{{x}}px; top:{{y}}px; width:{{w}}px; height:{{h}}px; z-index:{{z}}; pointer-events:none; }
+#{{id}} .g { position:absolute; inset:0; mix-blend-mode:{{v.blend|default('screen')}};
+{% if v.kind == 'vignette' %}  background: radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(0,0,0,{{v.strength|default(0.55)}}) 100%); mix-blend-mode:normal;
+{% elif v.kind == 'sweep' %}  background: linear-gradient(100deg, transparent 35%, {{v.colour|default('rgba(255,255,255,.35)')}} 50%, transparent 65%);
+{% elif v.kind == 'shadow' %}  background: linear-gradient({{v.angle|default(160)}}deg, rgba(0,0,0,0) 0%, rgba(0,0,0,{{v.strength|default(0.45)}}) 100%); mix-blend-mode:multiply;
+{% else %}  background: radial-gradient(ellipse at {{v.at|default('50% 50%')}}, {{v.colour|default(brand.accent)}} 0%, transparent 70%);{% endif %} }
+<!--@markup-->
+<div id="{{id}}" class="clip" data-start="{{start}}" data-duration="{{dur}}"><div class="g"></div></div>
+<!--@script-->
+{% if v.kind == 'sweep' %}tl.fromTo("#{{id}} .g", {xPercent:-110}, {xPercent:110, duration:{{v.sweep_s|default(0.9)}}, ease:"power2.inOut"}, {{start + (v.at_s|default(0.2))}});
+{% else %}tl.fromTo("#{{id}} .g", {opacity:0}, {opacity:{{v.opacity|default(0.6)}}, duration:{{v.fade_in|default(0.5)}}, ease:"power2.out"}, {{start}});{% if v.fade_out %}
+tl.to("#{{id}} .g", {opacity:0, duration:{{v.fade_out}}, ease:"power2.in"}, {{(start + dur - v.fade_out)|round(3)}});{% endif %}{% endif %}

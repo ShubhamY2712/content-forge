@@ -1,0 +1,146 @@
+{
+ "voice": {
+  "engine": "indic-parler",
+  "settings": {
+   "speaker": "Thoma",
+   "pace": "moderate",
+   "tighten_max": 1.12
+  },
+  "file": "audio/voice.wav",
+  "sha256": "04309d68320835a8fd9d498750b5eab301449c949f86e44cbe25a48defbaf087",
+  "lines": [
+   {
+    "text": "Packed at six.",
+    "say": "Packed at six.",
+    "start": 0.15,
+    "end": 1.35,
+    "wps": 2.5,
+    "tempo": 1.0,
+    "file": "audio/voice/L01.wav"
+   },
+   {
+    "text": "Ten hours later, chai goes lukewarm.",
+    "say": "Ten hours later, chai goes lukewarm.",
+    "start": 2.65,
+    "end": 5.05,
+    "wps": 2.5,
+    "tempo": 1.0,
+    "file": "audio/voice/L02.wav"
+   },
+   {
+    "text": "Not in this one.",
+    "say": "Not in this one.",
+    "start": 6.15,
+    "end": 7.75,
+    "wps": 2.5,
+    "tempo": 1.0,
+    "file": "audio/voice/L03.wav"
+   },
+   {
+    "text": "Six pm. Still steaming.",
+    "say": "Six pm. Still steaming.",
+    "start": 8.65,
+    "end": 10.25,
+    "wps": 2.5,
+    "tempo": 1.0,
+    "file": "audio/voice/L04.wav"
+   },
+   {
+    "text": "Hot for twelve hours. Double-wall steel.",
+    "say": "Hot for twelve hours. Double-wall steel.",
+    "start": 12.65,
+    "end": 15.05,
+    "wps": 2.92,
+    "tempo": 1.0,
+    "file": "audio/voice/L05.wav"
+   },
+   {
+    "text": "Tapri flask. Shop now.",
+    "say": "Tapri flask. Shop now.",
+    "start": 16.15,
+    "end": 17.75,
+    "wps": 2.5,
+    "tempo": 1.0,
+    "file": "audio/voice/L06.wav"
+   }
+  ],
+  "tries": [
+   {
+    "engine": "indic-parler",
+    "settings": {
+     "speaker": "Thoma",
+     "pace": "moderate",
+     "tighten_max": 1.12
+    },
+    "problems": []
+   }
+  ]
+ },
+ "at": "2026-12-24T13:34:16+05:30",
+ "sfx": [
+  {
+   "asset": "A18",
+   "source": "assets/originals/A18_pick_freesound_ex-501.wav",
+   "file": "audio/sfx_A18.wav",
+   "sha256": "1758b75c5b603db453ce5e41dc6d3c00d6d8752c532c28bb18ea95b3ba117f5a",
+   "settings": {
+    "in_s": 3,
+    "start_s": 0,
+    "end_s": 13,
+    "points": [
+     [
+      0,
+      -6
+     ],
+     [
+      2.5,
+      0
+     ],
+     [
+      6,
+      0
+     ],
+     [
+      6.3,
+      -8
+     ],
+     [
+      8.5,
+      -8
+     ],
+     [
+      8.8,
+      -2
+     ],
+     [
+      12.5,
+      -4
+     ],
+     [
+      13,
+      -20
+     ]
+    ],
+    "lowpass_at": null,
+    "lowpass_hz": 800,
+    "fade_in": 0.3,
+    "fade_out": 0.6
+   }
+  }
+ ],
+ "mix": {
+  "file": "audio/mix.wav",
+  "sha256": "cd3e6a9cbc0ee5203bcdd0219f0f4e7f2e68a22fac5442f07d32a936e197e91b",
+  "lufs": -16.0,
+  "true_peak_db": -10.88,
+  "settings": {
+   "voice_db": 0.0,
+   "music_db": -4.0,
+   "duck_db": -10.0,
+   "sfx_db": {
+    "A18": -14
+   },
+   "target_lufs": -16.0
+  }
+ }
+}

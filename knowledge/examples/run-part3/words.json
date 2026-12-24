@@ -1,0 +1,185 @@
+[
+ {
+  "line": 1,
+  "text": "Packed at six.",
+  "start": 0.15,
+  "end": 1.35,
+  "words": [
+   {
+    "w": "Packed",
+    "start": 0.15,
+    "end": 0.55
+   },
+   {
+    "w": "at",
+    "start": 0.55,
+    "end": 0.95
+   },
+   {
+    "w": "six.",
+    "start": 0.95,
+    "end": 1.35
+   }
+  ]
+ },
+ {
+  "line": 2,
+  "text": "Ten hours later, chai goes lukewarm.",
+  "start": 2.65,
+  "end": 5.05,
+  "words": [
+   {
+    "w": "Ten",
+    "start": 2.65,
+    "end": 3.05
+   },
+   {
+    "w": "hours",
+    "start": 3.05,
+    "end": 3.45
+   },
+   {
+    "w": "later,",
+    "start": 3.45,
+    "end": 3.85
+   },
+   {
+    "w": "chai",
+    "start": 3.85,
+    "end": 4.25
+   },
+   {
+    "w": "goes",
+    "start": 4.25,
+    "end": 4.65
+   },
+   {
+    "w": "lukewarm.",
+    "start": 4.65,
+    "end": 5.05
+   }
+  ]
+ },
+ {
+  "line": 3,
+  "text": "Not in this one.",
+  "start": 6.15,
+  "end": 7.75,
+  "words": [
+   {
+    "w": "Not",
+    "start": 6.15,
+    "end": 6.55
+   },
+   {
+    "w": "in",
+    "start": 6.55,
+    "end": 6.95
+   },
+   {
+    "w": "this",
+    "start": 6.95,
+    "end": 7.35
+   },
+   {
+    "w": "one.",
+    "start": 7.35,
+    "end": 7.75
+   }
+  ]
+ },
+ {
+  "line": 4,
+  "text": "Six pm. Still steaming.",
+  "start": 8.65,
+  "end": 10.25,
+  "words": [
+   {
+    "w": "Six",
+    "start": 8.65,
+    "end": 9.05
+   },
+   {
+    "w": "pm.",
+    "start": 9.05,
+    "end": 9.45
+   },
+   {
+    "w": "Still",
+    "start": 9.45,
+    "end": 9.85
+   },
+   {
+    "w": "steaming.",
+    "start": 9.85,
+    "end": 10.25
+   }
+  ]
+ },
+ {
+  "line": 5,
+  "text": "Hot for twelve hours. Double-wall steel.",
+  "start": 12.65,
+  "end": 15.05,
+  "words": [
+   {
+    "w": "Hot",
+    "start": 12.65,
+    "end": 13.05
+   },
+   {
+    "w": "for",
+    "start": 13.05,
+    "end": 13.45
+   },
+   {
+    "w": "twelve",
+    "start": 13.45,
+    "end": 13.85
+   },
+   {
+    "w": "hours.",
+    "start": 13.85,
+    "end": 14.25
+   },
+   {
+    "w": "Double-wall",
+    "start": 14.25,
+    "end": 14.65
+   },
+   {
+    "w": "steel.",
+    "start": 14.65,
+    "end": 15.05
+   }
+  ]
+ },
+ {
+  "line": 6,
+  "text": "Tapri flask. Shop now.",
+  "start": 16.15,
+  "end": 17.75,
+  "words": [
+   {
+    "w": "Tapri",
+    "start": 16.15,
+    "end": 16.55
+   },
+   {
+    "w": "flask.",
+    "start": 16.55,
+    "end": 16.95
+   },
+   {
+    "w": "Shop",
+    "start": 16.95,
+    "end": 17.35
+   },
+   {
+    "w": "now.",
+    "start": 17.35,
+    "end": 17.75
+   }
+  ]
+ }
+]

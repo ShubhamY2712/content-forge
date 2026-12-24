@@ -84,6 +84,8 @@ def plan_report(run):
     assets = plan["assets"]
     sys.path.insert(0, str(ROOT / "tools"))
     from lines import shot_lines, text
+    import hook_score
+    scores, _ = hook_score.review(concept, rj(run / "strategy.json"), brief, plan)
     said = shot_lines(plan, concept)
     style = STYLES.get(plan.get("style", "cinematic"), STYLES["cinematic"])
     bl = plan.get("brand_light") or {}
@@ -119,7 +121,7 @@ def plan_report(run):
                   "note": brief.get("notes", "")},
         "concept": {"lede": "Three directions were written; one was chosen at the Creative Director's gate.",
                     "concepts": [dict(c, chosen=c["id"] == concept["chosen"]) for c in concept["concepts"]],
-                    "hooks": [dict(h, chosen=h["id"] == concept["chosen_hook"]) for h in concept["hooks"]]},
+                    "hooks": [dict(h, chosen=h["id"] == concept["chosen_hook"], score=hook_score.summary(scores[h["id"]])) for h in concept["hooks"]]},
         "script": {"lede": "Every line with its timing; spoken words are paced for the voiceover language.",
                    "rows": [{"time": secs(r["start_s"], r["end_s"]), "beat": r["beat"], "visual": r["visual"],
                              "voice": r.get("voiceover", ""), "text": r.get("on_screen_text", "")} for r in concept["script"]],

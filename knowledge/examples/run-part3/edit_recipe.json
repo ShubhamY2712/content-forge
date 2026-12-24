@@ -1,0 +1,210 @@
+{
+ "brand": {
+  "accent": "#B5502F",
+  "ground": "#2B1D17",
+  "font": "Montserrat"
+ },
+ "cuts_on_beat": false,
+ "assets": {
+  "A02": {
+   "box": [
+    65,
+    300,
+    823,
+    130
+   ],
+   "in": 0.1,
+   "v": {
+    "size": 72
+   }
+  },
+  "A07": {
+   "v": {
+    "push": 0.08
+   }
+  },
+  "A03": {
+   "template": "ui-overlay",
+   "text": "6:00 am",
+   "box": [
+    290,
+    470,
+    375,
+    96
+   ],
+   "in": 0.3,
+   "v": {
+    "kind": "note",
+    "title": "6:00 am"
+   }
+  },
+  "A05": {
+   "box": [
+    65,
+    300,
+    823,
+    130
+   ],
+   "in": 0.1,
+   "v": {
+    "size": 68
+   }
+  },
+  "A06": {
+   "template": "camera-move",
+   "box": [
+    190,
+    480,
+    575,
+    770
+   ],
+   "hit_words": [
+    "this"
+   ]
+  },
+  "A08": {
+   "box": "full",
+   "pack": {
+    "box": [
+     252,
+     382,
+     576,
+     960
+    ]
+   }
+  },
+  "A09": {
+   "box": [
+    65,
+    300,
+    823,
+    130
+   ],
+   "in": 0.1,
+   "v": {
+    "size": 68
+   }
+  },
+  "A10": {
+   "v": {
+    "colour": "#F7F1E8"
+   }
+  },
+  "A13": {
+   "box": [
+    340,
+    620,
+    480,
+    620
+   ],
+   "in": 0.3,
+   "v": {
+    "fit": "contain",
+    "shadow": true,
+    "enter": "rise",
+    "push": 0.16
+   }
+  },
+  "A14": {
+   "template": "camera-move",
+   "box": [
+    230,
+    440,
+    495,
+    590
+   ],
+   "hit_words": [
+    "shop"
+   ]
+  },
+  "A15": {
+   "box": [
+    240,
+    300,
+    475,
+    100
+   ],
+   "v": {
+    "fit": "contain"
+   }
+  },
+  "A16": {
+   "box": [
+    190,
+    1070,
+    575,
+    130
+   ],
+   "in": 0.5,
+   "v": {
+    "exit": false
+   }
+  },
+  "A20": {
+   "v": {
+    "kind": "vignette",
+    "strength": 0.3,
+    "opacity": 0.8
+   }
+  },
+  "A21": {
+   "box": [
+    180,
+    520,
+    600,
+    640
+   ],
+   "z": 25,
+   "v": {
+    "opacity": 0.3
+   }
+  },
+  "A22": {
+   "v": {
+    "kind": "linear",
+    "from": "#F7F1E8",
+    "to": "#B5502F"
+   }
+  }
+ },
+ "groups": [
+  {
+   "template": "proof-card",
+   "assets": [
+    "A11",
+    "A12"
+   ],
+   "box": [
+    65,
+    300,
+    823,
+    280
+   ],
+   "in": 0,
+   "v": {
+    "claim": "Hot for 12 hours",
+    "stat": "Double-wall steel",
+    "source": "Source: Garam Bottle product page",
+    "colour": "#2B1D17"
+   }
+  }
+ ],
+ "extra": {
+  "SH04": [
+   {
+    "text": "Representative demo",
+    "box": [
+     65,
+     430,
+     823,
+     48
+    ],
+    "in": 0.2,
+    "v": {
+     "size": 36,
+     "weight": 500
+    }
+   }
+  ]
+ }
+}

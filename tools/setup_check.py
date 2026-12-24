@@ -16,6 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools" / "mcp"))
+import hf as hfcli  # noqa: E402  (tools/ is on the path; main() has its own local `hf`)
 WIN = os.name == "nt"
 results = []  # (status, item, cost, fix)
 LITE = False  # set from FORGE_LEVEL in .env
@@ -173,6 +174,8 @@ def main(fix):
     add(hf_cli.exists(), "HyperFrames CLI (local install)", "no editing or rendering", "run setup/windows/2_base.ps1")
     add(bool(first("**/chrome-headless-shell*", D / "cache" / "hyperframes")), "HyperFrames render browser",
         "renders fail until the browser is downloaded", f"{hf_cli} browser ensure")
+    add(hf_cli.exists() and hfcli.telemetry_saved_off(), "HyperFrames telemetry off (saved setting)",
+        "agents that run the CLI themselves would send usage events", f"{hf_cli} telemetry disable")
     add((D / "node" / "node_modules" / "lottie-web").exists(), "lottie-web (overlays)", "no Lottie overlays",
         "run setup/windows/2_base.ps1", required=False)
     icons = all((D / "node" / "node_modules" / p).exists() for p in ("@phosphor-icons/core", "lucide-static"))

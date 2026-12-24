@@ -1,0 +1,15 @@
+#{{id}} { position:absolute; left:{{x}}px; top:{{y}}px; width:{{w}}px; height:{{h}}px; z-index:{{z}};
+  background:{{v.card|default('rgba(10,12,14,.62)')}}; border-radius:22px; }
+#{{id}} .lab { position:absolute; left:28px; font-family:"{{brand.font}}", sans-serif; font-size:{{v.label_size|default(28)}}px; font-weight:700; letter-spacing:.06em; color:#fff; opacity:.9; }
+#{{id}} .b { position:absolute; width:{{bar_w}}px; border-radius:{{(bar_w/2)|round|int}}px; transform-origin:50% 50%; }
+{% if v.kind == 'bars' %}#{{id}} .n { position:absolute; font-family:"{{brand.font}}", sans-serif; font-weight:800; color:#fff; font-size:{{v.value_size|default(44)}}px; }{% endif %}
+<!--@markup-->
+<div id="{{id}}" class="clip" data-start="{{start}}" data-duration="{{dur}}">
+{% if v.kind == 'bars' %}{% for b in bars %}<div class="b" id="{{id}}-b{{loop.index}}" style="left:{{b.x}}px; top:{{b.top}}px; height:{{b.h}}px; background:{{b.colour}};"></div><div class="n" id="{{id}}-n{{loop.index}}" style="left:{{b.x}}px; top:{{b.top - 56}}px;">0</div><div class="lab" style="left:{{b.x}}px; top:{{h - 40}}px;">{{b.label}}</div>{% endfor %}
+{% else %}{% for row in rows %}{% set r = loop.index %}<div class="lab" style="top:{{row.label_top}}px;">{{row.label}}</div>{% for b in row.bars %}<div class="b" id="{{id}}-r{{r}}b{{loop.index}}" style="left:{{b.x}}px; top:{{row.mid - row.amp}}px; height:{{row.amp * 2}}px; background:{{row.colour}};"></div>{% endfor %}{% endfor %}{% endif %}
+</div>
+<!--@script-->
+{% if v.kind == 'bars' %}{% for b in bars %}tl.fromTo("#{{id}}-b{{loop.index}}", {scaleY:0, transformOrigin:"50% 100%"}, {scaleY:1, duration:0.6, ease:"expo.out"}, {{start + 0.1 * loop.index0}});
+(function(){ const o={v:0}; tl.to(o, {v:{{b.value}}, duration:0.6, ease:"expo.out", onUpdate:function(){ document.getElementById("{{id}}-n{{loop.index}}").textContent = Math.round(o.v) + "{{b.suffix}}"; }}, {{start + 0.1 * loop.index0}}); })();
+{% endfor %}{% else %}{% for row in rows %}{% set r = loop.index %}{% for b in row.bars %}tl.fromTo("#{{id}}-r{{r}}b{{loop.index}}", {scaleY:{{b.ks[0].s}}}, {keyframes:[{% for k in b.ks %}{scaleY:{{k.s}}, duration:{{k.d}}, ease:"sine.inOut"}{% if not loop.last %},{% endif %}{% endfor %}]}, {{start}});
+{% endfor %}{% endfor %}{% endif %}

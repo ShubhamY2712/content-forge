@@ -1,0 +1,118 @@
+{
+ "version": "1.0",
+ "note": "Hook formulas for short brand ads, matched in this order (most specific first). Adapted from Instagram Agent Skill (ig-reel/hooks.json) by Jake Schincariol, MIT; see hook_formulas.md.",
+ "formulas": [
+  {
+   "name": "Statistic",
+   "template": "{N}% of {people like them} {surprising fact}.",
+   "example": "4 in 5 flasks leak by winter.",
+   "best_for": "Proof-led ads with a published source on screen.",
+   "trap": "A figure you cannot source: leave it out.",
+   "match": "\\d[\\d,.]*\\s?%|\\b\\d+ (?:in|out of) \\d+\\b"
+  },
+  {
+   "name": "Head to head",
+   "template": "{A} or {B}? / {A} vs {B}",
+   "example": "Steel or plastic?",
+   "best_for": "Two options they are already weighing.",
+   "trap": "Naming a competitor: compare types, never brands.",
+   "match": "\\bvs\\.?\\b|\\bversus\\b|^\\W*\\w+ or \\w+\\?"
+  },
+  {
+   "name": "The objection",
+   "template": "\"{What they say when they don't buy}\"",
+   "example": "\"Flasks always leak.\"",
+   "best_for": "People who said no before.",
+   "trap": "An objection you made up. Take it from reviews or comments.",
+   "match": "^\\s*[\\\"“]"
+  },
+  {
+   "name": "You do not need",
+   "template": "You don't need {what they think they need}.",
+   "example": "You don't need a canteen stop.",
+   "best_for": "Removing a cost or a step.",
+   "trap": "Taking something away and not saying what replaces it.",
+   "match": "\\b(?:you )?(?:do not|don'?t) need\\b"
+  },
+  {
+   "name": "Stop doing this",
+   "template": "Stop {the habit they recognise}.",
+   "example": "Stop drinking cold chai.",
+   "best_for": "A habit with an easy replacement.",
+   "trap": "A habit nobody has, or a scolding tone.",
+   "match": "^\\W*(?:stop|quit|no more|don'?t|never)\\b"
+  },
+  {
+   "name": "If this is you",
+   "template": "If {specific situation}, {promise}.",
+   "example": "If your chai goes cold by noon...",
+   "best_for": "Cutting a wide audience down to the buyers.",
+   "trap": "A situation so wide it fits everyone.",
+   "match": "^\\W*(?:if|when) (?:you|your|the|it)\\b"
+  },
+  {
+   "name": "Old way, new way",
+   "template": "{Old way}. {New way}.",
+   "example": "Then: lukewarm. Now: steaming.",
+   "best_for": "A change that shows in two frames.",
+   "trap": "Two changes at once. Show one.",
+   "match": "\\b(?:then|before|old)\\b.*\\b(?:now|after|new)\\b|\\bused to\\b|\\binstead of\\b"
+  },
+  {
+   "name": "The callout",
+   "template": "{Specific group}: {one line for them}.",
+   "example": "Night-train regulars: this one's yours.",
+   "best_for": "Placements where the audience is broad.",
+   "trap": "A group as wide as 'everyone'.",
+   "match": "^[^:]{3,40}:\\s|^\\W*for (?:people|anyone|everyone|those)\\b"
+  },
+  {
+   "name": "The reveal",
+   "template": "This is {the new thing} {what it changes}.",
+   "example": "This is 12-hour steel.",
+   "best_for": "A product whose look carries the ad.",
+   "trap": "A reveal with nothing at stake: that is only a packshot.",
+   "match": "^\\W*(?:this|here|meet)\\b"
+  },
+  {
+   "name": "Watch this",
+   "template": "Watch {what happens}.",
+   "example": "Watch the steam at 6 pm.",
+   "best_for": "A demo with a result inside two seconds.",
+   "trap": "A result that comes late: cut to it.",
+   "match": "^\\W*(?:watch|look|listen|hear)\\b"
+  },
+  {
+   "name": "Bold number",
+   "template": "{Number and unit}. {What it gives}.",
+   "example": "12 hours. Still hot.",
+   "best_for": "A spec that surprises. Reads fastest with the sound off.",
+   "trap": "A number without a source, or one that means nothing without a second number beside it.",
+   "match": "^\\W*(?!\\d{1,2}(?::\\d\\d)?\\s?(?:am|pm)\\b)\\d"
+  },
+  {
+   "name": "The question they already have",
+   "template": "{The worry, asked the way they would ask it}?",
+   "example": "Will it last till Pune?",
+   "best_for": "People who already know the problem.",
+   "trap": "A question nobody asks, or one answered by 'no'.",
+   "match": "\\?\\s*$"
+  },
+  {
+   "name": "Contrarian flip",
+   "template": "{A saying they know, turned round}.",
+   "example": "Slow trains win.",
+   "best_for": "Stopping a thumb: they check whether they misread it.",
+   "trap": "Turning round a saying nobody knows.",
+   "match": "^\\W*[A-Za-z' ]{3,30}\\b(?:wins?|loses?|beats?)\\b"
+  },
+  {
+   "name": "Moment and problem",
+   "template": "{The moment}. {What goes wrong in it}.",
+   "example": "Long train day. Cold chai.",
+   "best_for": "Problem call-out with no product yet: the viewer recognises the scene before the ad asks for anything.",
+   "trap": "Two lines that say the same thing. The second one has to turn the first.",
+   "match": "^[^.!?]{3,40}[.!?]\\s+[^.!?]{3,40}[.!?]?$"
+  }
+ ]
+}

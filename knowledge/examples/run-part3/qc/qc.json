@@ -1,0 +1,476 @@
+{
+ "renders": [
+  {
+   "file": "renders/master/GaramBottleComadeupexamplebrand_idea1_9x16_20s.mp4",
+   "kind": "master",
+   "ok": true,
+   "checks": [
+    {
+     "id": "duration",
+     "ok": true,
+     "value": 20.0,
+     "limit": "20 s +-1 frame"
+    },
+    {
+     "id": "fps",
+     "ok": true,
+     "value": 30.0,
+     "limit": 30
+    },
+    {
+     "id": "loudness",
+     "ok": true,
+     "value": -16.0,
+     "limit": "-16 LUFS +-1"
+    },
+    {
+     "id": "true_peak",
+     "ok": true,
+     "value": -11.0,
+     "limit": "<= -1 dBTP"
+    },
+    {
+     "id": "black_frames",
+     "ok": true,
+     "value": [],
+     "limit": "no run over 2 frames"
+    },
+    {
+     "id": "frozen",
+     "ok": true,
+     "value": [],
+     "limit": "no still picture over 0.5 s before the end card"
+    },
+    {
+     "id": "safe_zone",
+     "ok": true,
+     "value": [],
+     "limit": "every text box inside the safe zone"
+    },
+    {
+     "id": "pack_size",
+     "ok": true,
+     "value": [],
+     "limit": "product box at least 12% of the frame height"
+    },
+    {
+     "id": "cta",
+     "ok": true,
+     "value": 3.5,
+     "limit": "CTA on screen >= 2 s at the end"
+    },
+    {
+     "id": "synthetic_tags",
+     "ok": true,
+     "value": [],
+     "limit": "every generated asset tagged synthetic"
+    },
+    {
+     "id": "split",
+     "ok": true,
+     "value": {
+      "stock": 10.0,
+      "brand kit": 6.5,
+      "made in edit": 3.5
+     },
+     "limit": "adds up to 20 s"
+    }
+   ]
+  },
+  {
+   "file": "renders/variants/GaramBottleComadeupexamplebrand_idea1_16x9_20s.mp4",
+   "kind": "variant",
+   "ok": true,
+   "checks": [
+    {
+     "id": "duration",
+     "ok": true,
+     "value": 20.0,
+     "limit": "20 s +-1 frame"
+    },
+    {
+     "id": "fps",
+     "ok": true,
+     "value": 30.0,
+     "limit": 30
+    },
+    {
+     "id": "loudness",
+     "ok": true,
+     "value": -16.0,
+     "limit": "-16 LUFS +-1"
+    },
+    {
+     "id": "true_peak",
+     "ok": true,
+     "value": -11.0,
+     "limit": "<= -1 dBTP"
+    },
+    {
+     "id": "black_frames",
+     "ok": true,
+     "value": [],
+     "limit": "no run over 2 frames"
+    },
+    {
+     "id": "frozen",
+     "ok": true,
+     "value": [],
+     "limit": "no still picture over 0.5 s before the end card"
+    },
+    {
+     "id": "safe_zone",
+     "ok": true,
+     "value": [],
+     "limit": "every text box inside the safe zone"
+    },
+    {
+     "id": "pack_size",
+     "ok": true,
+     "value": [],
+     "limit": "product box at least 12% of the frame height"
+    },
+    {
+     "id": "cta",
+     "ok": true,
+     "value": 3.5,
+     "limit": "CTA on screen >= 2 s at the end"
+    },
+    {
+     "id": "synthetic_tags",
+     "ok": true,
+     "value": [],
+     "limit": "every generated asset tagged synthetic"
+    },
+    {
+     "id": "split",
+     "ok": true,
+     "value": {
+      "stock": 10.0,
+      "brand kit": 6.5,
+      "made in edit": 3.5
+     },
+     "limit": "adds up to 20 s"
+    }
+   ]
+  },
+  {
+   "file": "renders/variants/GaramBottleComadeupexamplebrand_idea1_1x1_20s.mp4",
+   "kind": "variant",
+   "ok": true,
+   "checks": [
+    {
+     "id": "duration",
+     "ok": true,
+     "value": 20.0,
+     "limit": "20 s +-1 frame"
+    },
+    {
+     "id": "fps",
+     "ok": true,
+     "value": 30.0,
+     "limit": 30
+    },
+    {
+     "id": "loudness",
+     "ok": true,
+     "value": -16.0,
+     "limit": "-16 LUFS +-1"
+    },
+    {
+     "id": "true_peak",
+     "ok": true,
+     "value": -11.0,
+     "limit": "<= -1 dBTP"
+    },
+    {
+     "id": "black_frames",
+     "ok": true,
+     "value": [],
+     "limit": "no run over 2 frames"
+    },
+    {
+     "id": "frozen",
+     "ok": true,
+     "value": [],
+     "limit": "no still picture over 0.5 s before the end card"
+    },
+    {
+     "id": "safe_zone",
+     "ok": true,
+     "value": [],
+     "limit": "every text box inside the safe zone"
+    },
+    {
+     "id": "pack_size",
+     "ok": true,
+     "value": [],
+     "limit": "product box at least 12% of the frame height"
+    },
+    {
+     "id": "cta",
+     "ok": true,
+     "value": 3.5,
+     "limit": "CTA on screen >= 2 s at the end"
+    },
+    {
+     "id": "synthetic_tags",
+     "ok": true,
+     "value": [],
+     "limit": "every generated asset tagged synthetic"
+    },
+    {
+     "id": "split",
+     "ok": true,
+     "value": {
+      "stock": 10.0,
+      "brand kit": 6.5,
+      "made in edit": 3.5
+     },
+     "limit": "adds up to 20 s"
+    }
+   ]
+  },
+  {
+   "file": "renders/variants/GaramBottleComadeupexamplebrand_idea1_9x16_15s.mp4",
+   "kind": "variant",
+   "ok": true,
+   "checks": [
+    {
+     "id": "duration",
+     "ok": true,
+     "value": 15.0,
+     "limit": "15 s +-1 frame"
+    },
+    {
+     "id": "fps",
+     "ok": true,
+     "value": 30.0,
+     "limit": 30
+    },
+    {
+     "id": "loudness",
+     "ok": true,
+     "value": -16.0,
+     "limit": "-16 LUFS +-1"
+    },
+    {
+     "id": "true_peak",
+     "ok": true,
+     "value": -10.8,
+     "limit": "<= -1 dBTP"
+    },
+    {
+     "id": "black_frames",
+     "ok": true,
+     "value": [],
+     "limit": "no run over 2 frames"
+    },
+    {
+     "id": "frozen",
+     "ok": true,
+     "value": [],
+     "limit": "no still picture over 0.5 s before the end card"
+    },
+    {
+     "id": "safe_zone",
+     "ok": true,
+     "value": [],
+     "limit": "every text box inside the safe zone"
+    },
+    {
+     "id": "pack_size",
+     "ok": true,
+     "value": [],
+     "limit": "product box at least 12% of the frame height"
+    },
+    {
+     "id": "cta",
+     "ok": true,
+     "value": 3.5,
+     "limit": "CTA on screen >= 2 s at the end"
+    },
+    {
+     "id": "synthetic_tags",
+     "ok": true,
+     "value": [],
+     "limit": "every generated asset tagged synthetic"
+    },
+    {
+     "id": "split",
+     "ok": true,
+     "value": {
+      "stock": 6.7,
+      "brand kit": 5.8,
+      "made in edit": 2.5
+     },
+     "limit": "adds up to 15 s"
+    }
+   ]
+  },
+  {
+   "file": "renders/variants/GaramBottleComadeupexamplebrand_idea1_9x16_20s_hookB.mp4",
+   "kind": "variant",
+   "ok": true,
+   "checks": [
+    {
+     "id": "duration",
+     "ok": true,
+     "value": 20.0,
+     "limit": "20 s +-1 frame"
+    },
+    {
+     "id": "fps",
+     "ok": true,
+     "value": 30.0,
+     "limit": 30
+    },
+    {
+     "id": "loudness",
+     "ok": true,
+     "value": -16.0,
+     "limit": "-16 LUFS +-1"
+    },
+    {
+     "id": "true_peak",
+     "ok": true,
+     "value": -11.0,
+     "limit": "<= -1 dBTP"
+    },
+    {
+     "id": "black_frames",
+     "ok": true,
+     "value": [],
+     "limit": "no run over 2 frames"
+    },
+    {
+     "id": "frozen",
+     "ok": true,
+     "value": [],
+     "limit": "no still picture over 0.5 s before the end card"
+    },
+    {
+     "id": "safe_zone",
+     "ok": true,
+     "value": [],
+     "limit": "every text box inside the safe zone"
+    },
+    {
+     "id": "pack_size",
+     "ok": true,
+     "value": [],
+     "limit": "product box at least 12% of the frame height"
+    },
+    {
+     "id": "cta",
+     "ok": true,
+     "value": 3.5,
+     "limit": "CTA on screen >= 2 s at the end"
+    },
+    {
+     "id": "synthetic_tags",
+     "ok": true,
+     "value": [],
+     "limit": "every generated asset tagged synthetic"
+    },
+    {
+     "id": "split",
+     "ok": true,
+     "value": {
+      "stock": 10.0,
+      "brand kit": 6.5,
+      "made in edit": 3.5
+     },
+     "limit": "adds up to 20 s"
+    }
+   ]
+  },
+  {
+   "file": "renders/variants/GaramBottleComadeupexamplebrand_idea1_9x16_6s.mp4",
+   "kind": "variant",
+   "ok": true,
+   "checks": [
+    {
+     "id": "duration",
+     "ok": true,
+     "value": 6.0,
+     "limit": "6 s +-1 frame"
+    },
+    {
+     "id": "fps",
+     "ok": true,
+     "value": 30.0,
+     "limit": 30
+    },
+    {
+     "id": "loudness",
+     "ok": true,
+     "value": -16.0,
+     "limit": "-16 LUFS +-1"
+    },
+    {
+     "id": "true_peak",
+     "ok": true,
+     "value": -11.0,
+     "limit": "<= -1 dBTP"
+    },
+    {
+     "id": "black_frames",
+     "ok": true,
+     "value": [],
+     "limit": "no run over 2 frames"
+    },
+    {
+     "id": "frozen",
+     "ok": true,
+     "value": [],
+     "limit": "no still picture over 0.5 s before the end card"
+    },
+    {
+     "id": "safe_zone",
+     "ok": true,
+     "value": [],
+     "limit": "every text box inside the safe zone"
+    },
+    {
+     "id": "pack_size",
+     "ok": true,
+     "value": [],
+     "limit": "product box at least 12% of the frame height"
+    },
+    {
+     "id": "cta",
+     "ok": true,
+     "value": 2.45,
+     "limit": "CTA on screen >= 2 s at the end"
+    },
+    {
+     "id": "synthetic_tags",
+     "ok": true,
+     "value": [],
+     "limit": "every generated asset tagged synthetic"
+    },
+    {
+     "id": "split",
+     "ok": true,
+     "value": {
+      "stock": 1.5,
+      "brand kit": 4.5
+     },
+     "limit": "adds up to 6 s"
+    }
+   ]
+  }
+ ],
+ "split": {
+  "stock": 10.0,
+  "brand kit": 6.5,
+  "made in edit": 3.5
+ },
+ "review": {
+  "verdict": "ready",
+  "notes": [],
+  "at": "2026-12-24T13:41:13+05:30"
+ },
+ "at": "2026-12-24T13:37:22+05:30"
+}
